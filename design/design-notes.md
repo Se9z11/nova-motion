@@ -1,4 +1,4 @@
-# .NovaMotion — Design Notes
+# .Nova Motion: Design Notes
 
 - Final desktop design layout completed.
 - Hero, Motion, and Process sections refined for balance and visual impact.

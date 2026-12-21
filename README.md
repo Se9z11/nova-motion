@@ -24,7 +24,7 @@ The goal of this landing page is to master **GSAP** and **ScrollTrigger** by bui
 - How to structure animations with `gsap.timeline()`
 - How to use `ScrollTrigger` for scroll-based animations
 - How to create smooth, fluid visual flow
-- How to make motion *feel* intentional — not random
+- How to make motion *feel* intentional, not random
 
 ---
 
@@ -55,4 +55,4 @@ Each project in this series builds specific skills:
 ---
 
 ### Author
-**Aleksandar** — Frontend & No-Code Developer, focused on functional design and smooth user experience.
+**Aleksandar**, Frontend & No-Code Developer, focused on functional design and smooth user experience.

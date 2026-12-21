@@ -1,4 +1,4 @@
-# NovaMotion — GSAP Animation Plan
+# Nova Motion: GSAP Animation Plan
 
 ## Global Motion System
 - Smooth scroll with ScrollTrigger for all sections.
