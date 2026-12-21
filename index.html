@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NovaMotion</title>
+    <title>Nova Motion</title>
+    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
@@ -12,7 +13,7 @@
     <div class="navbar">
         <div class="logo">
             <img src="assets/images/logo.svg" alt="logo">
-            <p>.NovaMotion</p>
+            <p>.Nova Motion</p>
         </div>
         <div class="nav-links">
             <ul><a href="">.studio</a></ul>
@@ -35,7 +36,7 @@
                 <div class="hero-content">
                     <div class="logo">
                         <img src="assets/images/logo.svg" alt="logo">
-                        <p>.NovaMotion</p>
+                        <p>.Nova Motion</p>
                     </div>
                     <h1>
                         .we bring motion to life
@@ -43,18 +44,7 @@
                     <p id="hero-p">
                         A creative animation studio crafting immersive digital experience.
                     </p>
-
-                    <div class="people-wrapper">
-                        <div class="people-group">
-                            <div class="people-circle"></div>
-                            <div class="people-circle"></div>
-                            <div class="people-circle"></div>
-                            <div class="people-circle"></div>
-                            <div class="people-circle"></div>
-                        </div>
-                        <p id="people-text">trusted by more than 5,000 people. </p>
-                    </div>
-                    <button class="btn" id="hero-btn">expolore</button>
+                    <button class="btn" id="hero-btn">explore</button>
                 </div>
             </div>
         </div>
@@ -63,7 +53,7 @@
         <div class="motion-section">
             <div class="container">
                 <div class="motion-content">
-                    <video id="motion-video" src="assets/videos/Compressed Video Green.mp4" autoplay loop muted playsinline></video>
+                    <video id="motion-video" data-video="motion" poster="/assets/videos/motion-poster.webp" preload="none" loop muted playsinline></video>
                     <div class="motion-text">
                         <div class="logo-and-section">
                             <img src="assets/images/logo.svg" alt="logo">
@@ -72,7 +62,7 @@
                         <h2 id="motion-h2">
                             <span class="shine">.design that moves beyond imagination</span>
                         </h2>
-                        <p id="motion-p">NovaMotion creates visual narratives that breathe life into every frame. We believe animation is more than movement it's storytelling without words.</p>
+                        <p id="motion-p">Nova Motion creates visual narratives that breathe life into every frame. We believe animation is more than movement: it's storytelling without words.</p>
                         <button class="btn">learn more</button>
                     </div>
                 </div>
@@ -189,19 +179,19 @@
 
                 <div class="craft-cards">
                     <div class="card">
-                        <img src="/assets/images/card_img1.jpg" alt="cardimg">
+                        <img src="/assets/images/card-landing-960.webp" srcset="/assets/images/card-landing-480.webp 480w, /assets/images/card-landing-960.webp 960w" sizes="324px" width="960" height="540" loading="lazy" alt="Blue and violet light over a glowing grid">
                         <h3>landing animations</h3>
                         <p>Seamless entry points that capture attention instantly.</p>
                     </div>
                     <div class="card">
-                        <img src="/assets/images/card_img2.jpg" alt="cardimg">
+                        <img src="/assets/images/card-brand-960.webp" srcset="/assets/images/card-brand-480.webp 480w, /assets/images/card-brand-960.webp 960w" sizes="324px" width="960" height="539" loading="lazy" alt="Cyan light trails forming rings">
                         <h3>brand motion</h3>
-                        <p>Seamless entry points that capture attention instantly.</p>
+                        <p>Logos, type and color that move with one clear personality.</p>
                     </div>
                     <div class="card">
-                        <img src="/assets/images/card_img3.jpg" alt="cardimg">
+                        <img src="/assets/images/card-prototype-960.webp" srcset="/assets/images/card-prototype-480.webp 480w, /assets/images/card-prototype-960.webp 960w" sizes="324px" width="960" height="640" loading="lazy" alt="Dark control interface with teal outlines">
                         <h3>interactive prototypes</h3>
-                        <p>Seamless entry points that capture attention instantly.</p>
+                        <p>Clickable motion that lets you feel an idea before it is built.</p>
                     </div>
                 </div>
                 <button class="btn">contact</button>
@@ -271,8 +261,8 @@
 
 
         <div class="NovaMotion-video">
-            <video id="Nova-video" src="assets/videos/14576637_1920_1080_30fps.mp4" autoplay loop muted playsinline></video>
-            <h2>Made with motion & precision — NovaMotion © 2025</h2>
+            <video id="Nova-video" data-video="closing" poster="/assets/videos/closing-poster.webp" preload="none" loop muted playsinline></video>
+            <h2>Made with motion & precision. Nova Motion © 2025</h2>
         </div>
 
 
@@ -281,7 +271,7 @@
                     <div class="logo">
                         <div class="logo-and-section">
                             <img src="assets/images/logo.svg" alt="logo">
-                            <h4>.NovaMotion</h4>
+                            <h4>.Nova Motion</h4>
                         </div>
                     </div>
                     <div class="links-wrapper" id="nova-links">
@@ -322,7 +312,7 @@
                     <div class="footer-line"></div>
                     <div class="footer-wrapper">
                         <div class="policy-div">
-                            <p>© 2025 NovaMotion. All rights reserved.</p>
+                            <p>© 2025 Nova Motion. All rights reserved.</p>
                             <a href="">Privacy policy</a>
                             <a href="">Terms of service</a>
                             <a href="">Cookie settings</a>
@@ -339,8 +329,8 @@
         </div>
     </div>
     </footer>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollSmoother.min.js"></script>
 
     <script src="js/script.js"></script>

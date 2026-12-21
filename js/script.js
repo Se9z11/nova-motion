@@ -44,7 +44,7 @@ tl.from(".hero h1",{
     ease: "power3.out"
 },0.5);
 
-tl.from(["#hero-p", ".people-wrapper", "#hero-btn"],{
+tl.from(["#hero-p", "#hero-btn"],{
     y:20,
     opacity: 0,
     duration: 1.2,
@@ -81,7 +81,7 @@ gsap.from(".motion-text",{
   scrollTrigger:{
     trigger: ".motion-section",
     start: "top 70%",
-    toggleACtions: "play none none reverse",
+    toggleActions: "play none none reverse",
   },
 
   x: 50,
@@ -181,7 +181,7 @@ processLines.forEach(line => {
 
 const processTL = gsap.timeline({
   scrollTrigger: {
-   trigger: ".craft-section",
+   trigger: ".process-section",
     start: "top bottom",
     end: "bottom top",
     scrub: true
@@ -290,3 +290,22 @@ gsap.fromTo(
     yoyo: true,
   }
 );
+
+
+// === LAZY VIDEO ===
+// Loads each video near the viewport and pauses it off screen
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const videoObserver = new IntersectionObserver((entries) => {
+  entries.forEach(({ target, isIntersecting }) => {
+    if (!isIntersecting) return target.pause();
+    if (!target.src) {
+      const size = window.innerWidth <= 768 ? 640 : 1280;
+      target.src = `/assets/videos/${target.dataset.video}-${size}.mp4`;
+    }
+    target.play().catch(() => {});
+  });
+}, { rootMargin: "200px" });
+
+if (!reduceMotion) {
+  document.querySelectorAll("video[data-video]").forEach((video) => videoObserver.observe(video));
+}

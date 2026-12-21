@@ -237,74 +237,6 @@ h1 {
 /*-- HERO-blobs-end--*/
 
 
-/*-- HERO-people--*/
-.people-wrapper{
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 32px auto;
-}
-
-.people-group{
-    display: flex;
-    align-self: auto;
-}
-
-
-#people-text{
-    width: 126px;
-    font-size: 12px;
-    margin: 0 12px;
-}
-
-.people-circle{
-    border-radius: 360px;
-    width: 32px;
-    height: 32px;
-    background-color: white;
-    border: 0.2px solid white;
-}
-
-.people-circle:nth-child(1){
-    background-image: url("/assets/images/img1.jpg");
-    background-size: cover;
-    background-position: center;
-}
-
-.people-circle:nth-child(2){
-    background-image: url("/assets/images/img2.jpg");
-    background-size: cover;
-    background-position: center;
-}
-
-.people-circle:nth-child(3){
-    background-image: url("/assets/images/img3.jpg");
-    background-size: cover;
-    background-position: center;
-}
-
-.people-circle:nth-child(4){
-    background-image: url("/assets/images/img4.jpg");
-    background-size: cover;
-    background-position: center;
-}
-
-.people-circle:nth-child(5){
-    background-image: url("/assets/images/img5.jpg");
-    background-size: cover;
-    background-position: center;
-}
-
-.people-circle:not(:first-child){
-    margin-left: -16px;
-}
-
-.people-circle:hover {
-    transform: scale(1.1);
-    z-index: 10;
-    transition: transform 0.2s ease;
-}
-/*-- HERO-people-end--*/
 
 /*-- Motion--*/
 
@@ -518,7 +450,7 @@ h1 {
 }
 
 .step-1 {
-  background-image: url('/assets/images/process1.png');
+  background-image: url('/assets/images/process-concept-960.webp');
   width: 832px;
   height: 600px;
   top: 0;
@@ -527,7 +459,7 @@ h1 {
 }
 
 .step-2 {
-  background-image: url('/assets/images/process2.png');
+  background-image: url('/assets/images/process-design-960.webp');
   width: 352px;
   height: 460px;
   right: 10%;
@@ -535,7 +467,7 @@ h1 {
 }
 
 .step-3 {
-  background-image: url('/assets/images/process3.png');
+  background-image: url('/assets/images/process-refine-477.webp');
   width: 330px;
   height: 246px;
   left: 5%;
@@ -742,6 +674,15 @@ footer a:hover {
 
 /*---Footer end---*/
 
+.logo p,
+.logo-and-section h4{
+    white-space: nowrap;
+}
+
+#hero-btn{
+    margin-top: 32px;
+}
+
 @media (max-width: 768px){
 
 html{
@@ -751,6 +692,8 @@ html{
 /*===== Phone nav =====*/
 .navbar {
         margin: 0;
+        left: 0;
+        box-sizing: border-box;
         width: 100%;
         height: 64px;
         padding: 0 16px;
@@ -823,9 +766,6 @@ h1 {
     font-size: 18px;
 }
 
-.people-wrapper{
-    justify-content: center;
-}
 
 .blobs {
     position: fixed;
@@ -993,7 +933,8 @@ h1 {
     .NovaMotion-video h2 {
         font-size: 24px; 
         bottom: 20px; 
-        padding: 0 32px; 
+        padding: 0 32px;
+        box-sizing: border-box;
     }
 /* ===== NovaMotion Video (mobile) end ===== */
 
