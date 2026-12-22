@@ -78,6 +78,8 @@
 
       // Melt into the page at the bottom
       light *= smoothstep(0., .34, uv.y);
+      // Calmer behind the menu, so its links stay readable
+      light *= mix(.4, 1., smoothstep(1., .84, uv.y));
       light = 1. - exp(-light * 1.25);
       light += (hash(dot(gl_FragCoord.xy, vec2(.129, .782))) - .5) / 255.;
       gl_FragColor = vec4(vec3(.039) + light * .961, 1.);
