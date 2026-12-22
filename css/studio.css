@@ -1,0 +1,189 @@
+/* Studio page */
+
+/*-- Approach --*/
+
+.approach{
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 5fr 8fr;
+    column-gap: 64px;
+    row-gap: 32px;
+    align-items: end;
+}
+
+.approach h2{
+    grid-column: 1 / -1;
+    max-width: 760px;
+    margin: 0 0 32px;
+    font-size: 64px;
+}
+
+.approach-text p{
+    margin-bottom: 24px;
+}
+
+.approach-text .btn{
+    margin-top: 8px;
+}
+
+.approach video{
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border: 1px solid white;
+    border-radius: var(--radius);
+}
+
+/*-- Principles --*/
+
+.principles{
+    list-style: none;
+    margin: 64px 0 0;
+    padding: 0;
+}
+
+.principles li{
+    display: grid;
+    grid-template-columns: 8fr 5fr;
+    gap: 40px;
+    align-items: baseline;
+    padding: 40px 0;
+    border-top: 1px solid white;
+}
+
+.principles li:last-child{
+    border-bottom: 1px solid white;
+}
+
+.principles h3{
+    margin: 0;
+    font-weight: 300;
+    font-size: clamp(32px, 3.6vw, 52px);
+    line-height: 110%;
+    text-wrap: balance;
+}
+
+/*-- Services --*/
+
+/* the light line belongs to the intro, so it is drawn while the title is read */
+.services-intro{
+    position: relative;
+}
+
+.service{
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 64px;
+    align-items: center;
+    margin-top: 124px;
+}
+
+.service:first-child{
+    margin-top: 64px;
+}
+
+.service .frame{
+    aspect-ratio: 3 / 2;
+}
+
+/* the middle service swaps sides and sits a little smaller */
+.service-flip{
+    grid-template-columns: 1fr 1fr;
+}
+
+.service-flip .frame{
+    order: 2;
+    aspect-ratio: 1;
+}
+
+.service-flip .service-text{
+    justify-self: end;
+}
+
+.service-text{
+    max-width: 460px;
+}
+
+.service-text h3{
+    margin: 0 0 16px;
+    font-size: 36px;
+}
+
+.service-text h4{
+    margin: 32px 0 8px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.service-text ul{
+    list-style: none;
+    margin: 0 0 32px;
+    padding: 0;
+}
+
+.service-text li{
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    line-height: 150%;
+}
+
+/*-- Concept note --*/
+
+.about{
+    display: grid;
+    grid-template-columns: 5fr 8fr;
+    gap: 64px;
+}
+
+.about h2{
+    margin: 0;
+}
+
+.about p{
+    max-width: 640px;
+    margin-bottom: 24px;
+}
+
+@media (max-width: 1100px){
+    .approach, .about, .service{ column-gap: 40px; }
+    .approach h2{ font-size: 48px; }
+    .service-text h3{ font-size: 28px; }
+}
+
+@media (max-width: 768px){
+    .approach, .about, .service, .principles li{
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .approach{ text-align: center; }
+    .approach h2{ font-size: 32px; margin: 0; }
+    .approach video{ grid-row: 2; aspect-ratio: 16 / 9; }
+    .approach-text{ padding: 0 16px; }
+
+    .principles{ margin-top: 48px; }
+    .principles li{ gap: 12px; padding: 28px 0; }
+    .principles h3{ font-size: 28px; }
+
+    .service, .service:first-child{
+        gap: 24px;
+        margin-top: 64px;
+    }
+
+    .service-flip .frame{ order: 0; aspect-ratio: 3 / 2; }
+
+    .service-text{
+        max-width: none;
+        padding: 0 16px;
+        text-align: center;
+    }
+
+    .service-text h3{ font-size: 24px; }
+
+    .about{ gap: 24px; text-align: center; }
+    .about p{ margin-left: auto; margin-right: auto; }
+}

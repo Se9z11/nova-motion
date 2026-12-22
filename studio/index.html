@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio | Nova Motion</title>
+    <meta name="description" content="How Nova Motion thinks about movement, and the three services it offers.">
+    <link rel="canonical" href="https://novamotion.netlify.app/studio/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Studio | Nova Motion">
+    <meta property="og:description" content="How Nova Motion thinks about movement, and the three services it offers.">
+    <meta property="og:image" content="https://novamotion.netlify.app/assets/images/og-cover.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#0A0A0A">
+    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Space+Grotesk:wght@300..700&display=swap">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/studio.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
+    <script src="/js/script.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="navbar">
+        <a class="logo" href="/" aria-label="Nova Motion, home">
+            <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+            <span>.Nova Motion</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="nav-links" id="site-nav" aria-label="Main">
+            <a href="/studio/" aria-current="page">.studio</a>
+            <a href="/work/">.work</a>
+            <a href="/process/">.process</a>
+            <a class="btn" href="/contact/">contact</a>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="page-hero">
+            <div class="blobs" aria-hidden="true">
+                <div class="blob blob-1"></div>
+                <div class="blob blob-2"></div>
+                <div class="blob blob-3"></div>
+            </div>
+            <div class="container" data-intro>
+                <div class="logo-and-section">
+                        <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+                        <span>.studio</span>
+                    </div>
+                <h1>.motion with a reason</h1>
+                <p class="lead">We design movement that explains, guides and stays with people after the page is closed.</p>
+            </div>
+        </section>
+
+        <section class="section approach-section">
+            <div class="background-petals" aria-hidden="true">
+                <img class="petal" src="/assets/images/petal.svg" width="142" height="189" alt="">
+                <img class="petal" src="/assets/images/petal.svg" width="142" height="189" alt="">
+                <img class="petal" src="/assets/images/petal.svg" width="142" height="189" alt="">
+            </div>
+            <div class="container approach">
+                <h2 class="shine">.if it moves, it should tell you something</h2>
+                <div class="approach-text" data-reveal>
+                    <p>A menu that slides in from the right tells you where it went when it closes. A number that counts up tells you it just changed. That is the kind of motion we care about.</p>
+                    <p>We start with what a visitor needs to notice, then decide what moves, how far and how fast. Everything else stays still, so the important part is easy to see.</p>
+                    <a class="btn" href="/process/">see the process</a>
+                </div>
+                <video data-video="motion" poster="/assets/videos/motion-poster.webp" preload="none" width="1280" height="720" loop muted playsinline aria-label="Green ribbons of light flowing around a curve"></video>
+            </div>
+        </section>
+
+        <section class="section principles-section">
+            <div class="container">
+                <h2 class="shine">.four rules we design by</h2>
+                <ul class="principles" data-stagger>
+                    <li>
+                        <h3>movement needs a job</h3>
+                        <p>Every animation has to guide, explain or confirm something. If we can remove it and nothing is lost, we remove it.</p>
+                    </li>
+                    <li>
+                        <h3>one rhythm per page</h3>
+                        <p>A page gets one small set of speeds and curves. Buttons, titles and pictures all share it, so they feel related.</p>
+                    </li>
+                    <li>
+                        <h3>built for the phone in your hand</h3>
+                        <p>We move position, scale and opacity, the properties a browser handles best. Loops pause when they leave the screen.</p>
+                    </li>
+                    <li>
+                        <h3>still works when motion is off</h3>
+                        <p>Some people ask their device for less movement. They get the same content and the same buttons, without the animation.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section services-section" id="services">
+            <div class="services-intro">
+                <div class="line" aria-hidden="true"><img src="/assets/images/line-green.svg" width="1440" height="656" alt=""></div>
+                <div class="container section-content" data-reveal>
+                    <div class="logo-and-section">
+                        <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+                        <span>.services</span>
+                    </div>
+                    <h2 class="shine">.three ways to work with us</h2>
+                    <p class="content-p">Each service has its own concept project, so you can see it move before you ask for it.</p>
+                </div>
+            </div>
+
+            <div class="container">
+                <article class="service">
+                    <div class="frame" data-reveal><img src="/assets/images/card-landing-960.webp" srcset="/assets/images/card-landing-480.webp 480w, /assets/images/card-landing-960.webp 960w, /assets/images/card-landing-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 740px" width="960" height="540" loading="lazy" alt="Blue and violet light over a glowing grid"></div>
+                    <div class="service-text" data-reveal>
+                        <h3>landing animations</h3>
+                        <p>The first screen of a site, choreographed. The title, picture and button arrive in the order you want them read.</p>
+                        <h4>what you get</h4>
+                        <ul>
+                            <li>An animated hero, ready for your site</li>
+                            <li>Scroll reveals for the sections below it</li>
+                            <li>A lighter version for phones</li>
+                        </ul>
+                        <a class="btn" href="/work/prism/">see prism</a>
+                    </div>
+                </article>
+
+                <article class="service service-flip">
+                    <div class="frame" data-reveal><img src="/assets/images/card-brand-960.webp" srcset="/assets/images/card-brand-480.webp 480w, /assets/images/card-brand-960.webp 960w, /assets/images/card-brand-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 560px" width="960" height="539" loading="lazy" alt="Cyan light trails forming rings"></div>
+                    <div class="service-text" data-reveal>
+                        <h3>brand motion</h3>
+                        <p>How your brand behaves when it moves. We take the logo, type and color you already have and give them one shared way of moving.</p>
+                        <h4>what you get</h4>
+                        <ul>
+                            <li>A logo animation, long and short</li>
+                            <li>Speeds and curves your team can reuse</li>
+                            <li>A short guide with examples to copy</li>
+                        </ul>
+                        <a class="btn" href="/work/orbit/">see orbit</a>
+                    </div>
+                </article>
+
+                <article class="service">
+                    <div class="frame" data-reveal><img src="/assets/images/card-prototype-960.webp" srcset="/assets/images/card-prototype-480.webp 480w, /assets/images/card-prototype-960.webp 960w, /assets/images/card-prototype-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 740px" width="960" height="640" loading="lazy" alt="Dark control interface with teal outlines"></div>
+                    <div class="service-text" data-reveal>
+                        <h3>interactive prototypes</h3>
+                        <p>A working piece of an interface you can click, drag and type in. It answers the question a static screen cannot: does this feel right?</p>
+                        <h4>what you get</h4>
+                        <ul>
+                            <li>A prototype that opens in any browser</li>
+                            <li>Every state: hover, pressed, loading, error</li>
+                            <li>Code a developer can build from</li>
+                        </ul>
+                        <a class="btn" href="/work/console/">see console</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section about-section">
+            <div class="container about" data-reveal>
+                <h2>.a concept studio</h2>
+                <div>
+                    <p>Nova Motion is not a company with clients. It is a portfolio project by Aleksandar, a frontend developer, and every piece of work on this site is a concept.</p>
+                    <p>The design, the motion and the code are real. You can read more of that code on <a class="text-link" href="https://github.com/Se9z11" target="_blank" rel="noopener">Aleksandar's GitHub</a>.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="particle-field" aria-hidden="true"></div>
+            <div class="container" data-reveal>
+                <h2>let's create something breathtaking</h2>
+                <p>Ready to transform your vision into a powerful visual narrative? We're here to make it happen.</p>
+                <div class="buttons-wrapper">
+                    <a class="btn" href="/contact/">start project</a>
+                    <a class="btn btn-solid" href="/contact/?type=quote">get quote &gt;</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="/" aria-label="Nova Motion, home">
+                    <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+                    <span>.Nova Motion</span>
+                </a>
+            </div>
+            <div class="links-wrapper">
+                <p class="footer-title">Company</p>
+                <a href="/studio/">Studio</a>
+                <a href="/studio/#services">Services</a>
+                <a href="/process/">Process</a>
+                <a href="/contact/">Contact</a>
+            </div>
+            <div class="links-wrapper">
+                <p class="footer-title">Work</p>
+                <a href="/work/">All work</a>
+                <a href="/work/prism/">Prism</a>
+                <a href="/work/orbit/">Orbit</a>
+                <a href="/work/console/">Console</a>
+            </div>
+            <div class="links-wrapper">
+                <p class="footer-title">Connect</p>
+                <a href="mailto:hello@novamotion.example">Email</a>
+                <a href="https://github.com/Se9z11/nova-motion" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <div class="footer-start">
+                <p class="footer-title">Start a project</p>
+                <p>Tell us what should move, and we will reply with a first idea.</p>
+                <a class="btn" href="/contact/">contact</a>
+            </div>
+        </div>
+        <div class="footer-line"></div>
+        <div class="footer-wrapper">
+            <div class="policy-div">
+                <p>© 2026 Nova Motion</p>
+                <a href="/privacy/">Privacy policy</a>
+            </div>
+            <p>A concept studio, designed and built by Aleksandar.</p>
+        </div>
+    </footer>
+</body>
+</html>
