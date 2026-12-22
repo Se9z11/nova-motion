@@ -1,58 +1,45 @@
-### Animated Landing Page (GSAP Mastery Project)
-This project is part of my 60-day challenge to level up my front-end and motion design skills.
+# Nova Motion
 
-The goal of this landing page is to master **GSAP** and **ScrollTrigger** by building a smooth, interactive experience that feels alive, not static.
+A concept motion design studio site, built by hand with HTML, CSS, JavaScript and GSAP.
+It started as a single landing page for practising timelines and ScrollTrigger, and grew into a complete portfolio project.
 
----
+**Live:** https://novamotion.netlify.app/
 
-### Objectives
+Nova Motion is not a real company. All work on the site is self-initiated and labelled as concept.
 
-- Learn how to build complex animation **timelines** using GSAP.
-- Implement **ScrollTrigger** to animate sections on scroll.
-- Create a smooth **parallax** and **transition flow** between sections.
-- Polish timing, easing, and visual hierarchy for professional motion.
+## Pages
 
----
+| Path | What is there |
+|------|---------------|
+| `/` | Hero, motion, craft, process and call to action |
+| `/studio/` | Approach, principles and services |
+| `/work/` | Three concept projects |
+| `/work/prism/` | Landing animation: a scroll-driven product story |
+| `/work/orbit/` | Brand motion: a logo that plays in four moods |
+| `/work/console/` | Interactive prototype: a playable control surface |
+| `/process/` | Concept, design, refine, handoff and FAQ |
+| `/contact/` | Contact form through Netlify Forms |
+| `/privacy/`, `404.html` | Privacy policy and error page |
 
-### Tech Stack
-- **HTML5**
-- **CSS3 / Flexbox**
-- **JavaScript (ES6)**
-- **GSAP 3** + **ScrollTrigger Plugin**
+## Structure
 
-### What I’ll Learn
-- How to structure animations with `gsap.timeline()`
-- How to use `ScrollTrigger` for scroll-based animations
-- How to create smooth, fluid visual flow
-- How to make motion *feel* intentional, not random
+- `css/style.css` and `js/script.js` are shared by every page: menu, footer, type, buttons, reveals and light effects.
+- Each page can add one stylesheet, and one script when it has its own demo.
+- `assets/` holds compressed media. Videos have a phone and a desktop size.
+- `design/` keeps the original layouts and the animation plan.
 
----
+## Motion rules
 
-## Progress Plan
-| Phase | Focus | Status |
-|-------|--------|--------|
-| 1 | Setup project structure + GSAP         | ✅ Done |
-| 2 | Build static HTML/CSS layout           | ✅ Done |
-| 3 | Add hero intro animations              | ✅ Done |
-| 4 | Add scroll-trigger animations          | ✅ Done |
-| 5 | Polish transitions + deploy on Netlify | ✅ Done |
+- Only `transform` and `opacity` are animated.
+- Endless loops pause when they are off screen.
+- Videos load when they come close to the viewport.
+- `prefers-reduced-motion` turns all of it off, and the page still works without JavaScript.
 
----
+## Run it
 
-### Deployment
+There is no build step. Serve the folder with any static server, for example `python3 -m http.server`.
+Netlify publishes the root folder, as set in `netlify.toml`.
 
-https://novamotion.netlify.app/
----
+## Author
 
-### Notes
-
-Each project in this series builds specific skills:
-- This one → GSAP & motion flow
-- Next → JS logic and state management
-- Then → Webflow + custom code integration
-- Finally → Full dynamic web tool with JS + animations
-
----
-
-### Author
-**Aleksandar**, Frontend & No-Code Developer, focused on functional design and smooth user experience.
+**Aleksandar**, Frontend and No-Code Developer.
