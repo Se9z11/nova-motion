@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Nova Motion</title>
+    <meta name="description" content="Tell Nova Motion what should move: a landing page, a brand or a prototype. A few lines are enough to start.">
+    <link rel="canonical" href="https://novamotion.netlify.app/contact/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Contact | Nova Motion">
+    <meta property="og:description" content="Tell Nova Motion what should move: a landing page, a brand or a prototype. A few lines are enough to start.">
+    <meta property="og:image" content="https://novamotion.netlify.app/assets/images/og-cover.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#0A0A0A">
+    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Space+Grotesk:wght@300..700&display=swap">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/contact.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
+    <script src="/js/script.js" defer></script>
+    <script src="/js/contact.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="navbar">
+        <a class="logo" href="/" aria-label="Nova Motion, home">
+            <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+            <span>.Nova Motion</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="nav-links" id="site-nav" aria-label="Main">
+            <a href="/studio/">.studio</a>
+            <a href="/work/">.work</a>
+            <a href="/process/">.process</a>
+            <a class="btn" href="/contact/" aria-current="page">contact</a>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="page-hero">
+            <div class="blobs" aria-hidden="true">
+                <div class="blob blob-1"></div>
+                <div class="blob blob-2"></div>
+                <div class="blob blob-3"></div>
+            </div>
+            <div class="container" data-intro>
+                <div class="logo-and-section">
+                        <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+                        <span>.contact</span>
+                    </div>
+                <h1>.tell us what should move</h1>
+                <p class="lead">A few lines are enough to start.</p>
+            </div>
+        </section>
+
+        <section class="section contact-section">
+            <div class="container contact-grid">
+                <form class="contact-form" name="contact" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="bot-field" aria-labelledby="form-title" data-reveal>
+                    <input type="hidden" name="form-name" value="contact">
+                    <div class="honeypot" aria-hidden="true">
+                        <label for="bot-field">Leave this field empty</label>
+                        <input type="text" id="bot-field" name="bot-field" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <h2 id="form-title">.your idea, in short</h2>
+
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="name">name</label>
+                            <input type="text" id="name" name="name" autocomplete="name" required>
+                            <p class="field-error" id="name-error"></p>
+                        </div>
+                        <div class="field">
+                            <label for="email">email</label>
+                            <input type="email" id="email" name="email" autocomplete="email" required>
+                            <p class="field-error" id="email-error"></p>
+                        </div>
+                    </div>
+
+                    <fieldset class="field" role="radiogroup" aria-required="true">
+                        <legend>project type</legend>
+                        <div class="pills">
+                            <label class="pill"><input type="radio" name="type" value="landing" required><span>landing animation</span></label>
+                            <label class="pill"><input type="radio" name="type" value="brand" required><span>brand motion</span></label>
+                            <label class="pill"><input type="radio" name="type" value="prototype" required><span>interactive prototype</span></label>
+                            <label class="pill"><input type="radio" name="type" value="quote" required><span>quote</span></label>
+                        </div>
+                        <p class="field-error" id="type-error"></p>
+                    </fieldset>
+
+                    <div class="field">
+                        <label for="message">message</label>
+                        <textarea id="message" name="message" rows="7" autocomplete="off" required></textarea>
+                        <p class="field-error" id="message-error"></p>
+                    </div>
+
+                    <div class="form-end">
+                        <button class="btn" type="submit">send message</button>
+                        <p>All fields are required. See the <a class="text-link" href="/privacy/">privacy policy</a>.</p>
+                    </div>
+
+                    <p class="sr-only" role="status" data-form-status></p>
+                    <div class="form-error" role="alert" data-form-error></div>
+                </form>
+
+                <aside class="contact-aside" aria-label="Before you write" data-stagger>
+                    <div>
+                        <h3>what to include</h3>
+                        <p>What should move, where people will see it, and when you need it. A link to a page or a piece of motion you like helps more than a long brief.</p>
+                    </div>
+                    <div>
+                        <h3>what happens next</h3>
+                        <p>Your message is read by a person. If the idea is a fit, the reply is a first motion idea and any open questions.</p>
+                    </div>
+                    <div>
+                        <h3>who reads it</h3>
+                        <p>Nova Motion is a concept studio, not a trading company. Messages reach Aleksandar, who designed and built this site.</p>
+                    </div>
+                    <div>
+                        <h3>email</h3>
+                        <p><a class="text-link" href="mailto:hello@novamotion.example">hello@novamotion.example</a></p>
+                        <p class="small-print">This address is a placeholder and cannot receive mail. Please use the form.</p>
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="/" aria-label="Nova Motion, home">
+                    <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+                    <span>.Nova Motion</span>
+                </a>
+            </div>
+            <div class="links-wrapper">
+                <p class="footer-title">Company</p>
+                <a href="/studio/">Studio</a>
+                <a href="/studio/#services">Services</a>
+                <a href="/process/">Process</a>
+                <a href="/contact/">Contact</a>
+            </div>
+            <div class="links-wrapper">
+                <p class="footer-title">Work</p>
+                <a href="/work/">All work</a>
+                <a href="/work/prism/">Prism</a>
+                <a href="/work/orbit/">Orbit</a>
+                <a href="/work/console/">Console</a>
+            </div>
+            <div class="links-wrapper">
+                <p class="footer-title">Connect</p>
+                <a href="mailto:hello@novamotion.example">Email</a>
+                <a href="https://github.com/Se9z11/nova-motion" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <div class="footer-start">
+                <p class="footer-title">Start a project</p>
+                <p>Tell us what should move, and we will reply with a first idea.</p>
+                <a class="btn" href="/contact/">contact</a>
+            </div>
+        </div>
+        <div class="footer-line"></div>
+        <div class="footer-wrapper">
+            <div class="policy-div">
+                <p>© 2026 Nova Motion</p>
+                <a href="/privacy/">Privacy policy</a>
+            </div>
+            <p>A concept studio, designed and built by Aleksandar.</p>
+        </div>
+    </footer>
+</body>
+</html>

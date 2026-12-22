@@ -1,0 +1,308 @@
+/* Contact and thank you pages */
+
+/* shorter hero, so the form shows in the first screen */
+.page-hero:has(+ .contact-section),
+.page-hero:has(+ .thanks-section){
+    min-height: 0;
+    padding: 148px 0 0;
+}
+
+/* keeps the title on one line on wide screens */
+.page-hero:has(+ .contact-section) h1{
+    max-width: none;
+}
+
+.contact-section{
+    padding-top: 48px;
+}
+
+.contact-grid{
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    gap: 40px 96px;
+    align-items: start;
+}
+
+/*-- Form --*/
+
+.contact-form{
+    color-scheme: dark;
+}
+
+.contact-form h2{
+    margin-top: 0;
+}
+
+.field-row{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 24px;
+}
+
+.field{
+    min-width: 0;
+    margin: 0 0 28px;
+    padding: 0;
+    border: none;
+}
+
+.field > label,
+.field legend{
+    display: block;
+    margin-bottom: 10px;
+    padding: 0;
+    font-size: 18px;
+    line-height: 150%;
+}
+
+.field input:not([type="radio"]),
+.field textarea{
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+    border: 1px solid white;
+    border-radius: var(--radius);
+    background-color: var(--bg);
+    color: white;
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: 18px;
+}
+
+.field textarea{
+    height: auto;
+    min-height: 160px;
+    padding: 14px 16px;
+    line-height: 150%;
+    resize: vertical;
+}
+
+.field input:not([type="radio"]):focus,
+.field textarea:focus{
+    border-color: var(--cyan);
+    outline: 1px solid var(--cyan);
+    outline-offset: 0;
+    border-radius: var(--radius);
+}
+
+/* keep browser autofill dark */
+.field input:-webkit-autofill{
+    -webkit-text-fill-color: white;
+    caret-color: white;
+    box-shadow: 0 0 0 60px var(--bg) inset;
+}
+
+/*-- Project type --*/
+
+.pills{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.pill{
+    position: relative;
+    display: inline-flex;
+    cursor: pointer;
+}
+
+/* the real radio covers the pill, so it stays clickable and focusable */
+.pill input{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.pill span{
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 0 20px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 360px;
+    background-color: var(--bg);
+    font-size: 16px;
+}
+
+.pill:hover span{
+    border-color: white;
+}
+
+.pill input:checked + span{
+    border-color: var(--cyan);
+    background-color: var(--cyan);
+    color: var(--bg);
+    font-weight: 400;
+}
+
+.pill input:focus-visible + span{
+    outline: 2px solid var(--cyan);
+    outline-offset: 4px;
+}
+
+/*-- Messages --*/
+
+.field-error{
+    margin-top: 10px;
+    font-size: 16px;
+}
+
+.field-error::before{
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 10px;
+    border-radius: 50%;
+    background: var(--magenta);
+}
+
+.field-error:empty,
+.form-error:empty{
+    display: none;
+}
+
+.field [aria-invalid="true"]:not(:focus),
+.field[aria-invalid="true"] .pill span{
+    border-color: var(--magenta);
+}
+
+.form-error{
+    margin-top: 28px;
+    scroll-margin-bottom: 24px;
+    padding: 20px;
+    border: 1px solid var(--magenta);
+    border-radius: var(--radius);
+    background-color: var(--bg);
+}
+
+.form-error p + p{
+    margin-top: 8px;
+}
+
+.form-end{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+}
+
+.form-end p{
+    font-size: 16px;
+}
+
+.contact-form .btn[aria-disabled="true"]{
+    background-color: var(--grey);
+    cursor: progress;
+}
+
+/* clipped in place: hidden from view, never outside the page */
+.honeypot,
+.sr-only{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.honeypot input{
+    display: block;
+    width: 1px;
+    padding: 0;
+}
+
+/*-- Aside --*/
+
+.contact-aside{
+    display: grid;
+    gap: 36px;
+    padding-top: 8px;
+}
+
+.contact-aside h3{
+    margin: 0 0 12px;
+    font-size: 22px;
+}
+
+/* 44px touch area around the address */
+.contact-aside a{
+    position: relative;
+}
+
+.contact-aside a::before{
+    content: "";
+    position: absolute;
+    inset: -11px 0;
+}
+
+.contact-aside .small-print{
+    margin-top: 10px;
+    font-size: 16px;
+}
+
+/*-- Thank you --*/
+
+.thanks-section{
+    padding-top: 0;
+}
+
+.thanks-section .content-p{
+    max-width: 560px;
+}
+
+@media (max-width: 1100px){
+    .contact-grid{
+        column-gap: 56px;
+    }
+}
+
+@media (max-width: 768px){
+    .page-hero:has(+ .contact-section),
+    .page-hero:has(+ .thanks-section){
+        padding-top: 112px;
+    }
+
+    .contact-section{
+        padding-top: 32px;
+    }
+
+    .contact-grid{
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 64px;
+    }
+
+    .form-end{
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .form-end .btn{
+        width: 100%;
+        max-width: 420px;
+    }
+
+    .thanks-section{
+        text-align: center;
+    }
+
+    .thanks-section .content-p{
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+@media (max-width: 560px){
+    .field-row{
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
