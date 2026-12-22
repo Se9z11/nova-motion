@@ -38,6 +38,15 @@
       gsap.timeline({ scrollTrigger, defaults: { ease: "none" } })
         .to(panel.querySelector(".panel-inner"), { scale: 0.9 }, 0)
         .to(panel.querySelector(".panel-shade"), { opacity: 0.75 }, 0);
+
+      // A covered video is still "in view" for the browser, so stop it by hand
+      const video = panel.querySelector("video");
+      ScrollTrigger.create({
+        trigger: panels[i + 1],
+        start: "top 10%",
+        onEnter: () => video.pause(),
+        onLeaveBack: () => video.play().catch(() => {})
+      });
     });
   });
 })();
