@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lab | Nova Motion</title>
-    <meta name="description" content="Small motion experiments you can play with in the browser: easing, stagger, springs and type.">
+    <meta name="description" content="Small motion experiments you can play with in the browser: easing curves, stagger, springs, type and light.">
     <link rel="canonical" href="https://novamotion.netlify.app/lab/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Lab | Nova Motion">
-    <meta property="og:description" content="Small motion experiments you can play with in the browser: easing, stagger, springs and type.">
+    <meta property="og:description" content="Small motion experiments you can play with in the browser: easing curves, stagger, springs, type and light.">
     <meta property="og:image" content="https://novamotion.netlify.app/assets/images/og-cover.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#0A0A0A">
@@ -61,7 +61,160 @@
             </div>
         </section>
 
-        <!-- PAGE CONTENT -->
+        <p class="container lab-off" id="lab-off" hidden>The toys need a script that did not load. Check your connection and reload the page.</p>
+        <noscript><p class="container lab-off">The toys on this page need JavaScript. Everything else on the site works without it.</p></noscript>
+
+        <section class="section lab-curve" id="curve">
+            <div class="container lab-curve-grid">
+                <div class="lab-graph" id="curve-graph">
+                    <canvas aria-hidden="true"></canvas>
+                    <div class="lab-handle" id="handle-1" role="slider" tabindex="0" aria-label="First handle, the start of the move" aria-describedby="curve-help" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0.16"></div>
+                    <div class="lab-handle" id="handle-2" role="slider" tabindex="0" aria-label="Second handle, the end of the move" aria-describedby="curve-help" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0.3"></div>
+                </div>
+                <div class="lab-curve-head">
+                    <h2 data-split>.curve</h2>
+                    <p>A curve is a character. Drag the two handles and watch the logo change its mind.</p>
+                    <p class="lab-hint" id="curve-help">With a keyboard: focus a handle, then use the arrow keys. Hold Shift for bigger steps.</p>
+                </div>
+                <div class="lab-presets" role="group" aria-label="Curves to start from">
+                    <button type="button" data-curve="0.16,1,0.3,1"><span>quick, then calm</span><small>0.16, 1, 0.3, 1</small></button>
+                    <button type="button" data-curve="0.76,0,0.24,1"><span>takes a breath</span><small>0.76, 0, 0.24, 1</small></button>
+                    <button type="button" data-curve="0.34,1.5,0.64,1"><span>shows off a little</span><small>0.34, 1.5, 0.64, 1</small></button>
+                    <button type="button" data-curve="0.6,-0.4,0.2,1"><span>winds up first</span><small>0.6, -0.4, 0.2, 1</small></button>
+                    <button type="button" data-curve="0.7,0,0.84,0"><span>late for a train</span><small>0.7, 0, 0.84, 0</small></button>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="lab-race" id="curve-race" data-clip aria-hidden="true">
+                    <div class="lab-lane">
+                        <span class="lab-lane-name">your curve</span>
+                        <div class="lab-ticks"></div>
+                        <img class="lab-runner" src="/assets/images/logo.svg" width="118" height="46" alt="">
+                    </div>
+                    <div class="lab-lane lab-lane-ghost">
+                        <span class="lab-lane-name">no curve</span>
+                        <div class="lab-ticks"></div>
+                        <img class="lab-runner" src="/assets/images/logo.svg" width="118" height="46" alt="">
+                    </div>
+                </div>
+                <label class="lab-range lab-duration">
+                    <span>duration</span>
+                    <input type="range" id="curve-duration" min="200" max="3000" step="50" value="1200">
+                    <output for="curve-duration">1.20 s</output>
+                </label>
+                <div class="lab-code">
+                    <code id="curve-code">cubic-bezier(0.16, 1, 0.3, 1)</code>
+                    <button class="btn" type="button" id="curve-copy">copy</button>
+                </div>
+                <p class="lab-status" id="curve-status" role="status"></p>
+            </div>
+        </section>
+
+        <section class="section lab-stagger" id="stagger">
+            <div class="container section-content">
+                <h2 data-split>.stagger</h2>
+                <p class="content-p">Everyone makes the same move. Nobody starts at the same time. Tap the field, then tap again before the first wave is gone.</p>
+            </div>
+            <div class="lab-field" id="stagger-field" data-clip role="application" tabindex="0" aria-label="Field of small bars" aria-describedby="stagger-help">
+                <div class="lab-bars" aria-hidden="true"></div>
+                <div class="lab-origin" aria-hidden="true"></div>
+            </div>
+            <div class="container lab-stagger-controls">
+                <fieldset class="lab-choice">
+                    <legend>who goes first</legend>
+                    <label><input type="radio" name="origin" value="point" checked><span>where I tap</span></label>
+                    <label><input type="radio" name="origin" value="left"><span>left side</span></label>
+                    <label><input type="radio" name="origin" value="edges"><span>the edges</span></label>
+                </fieldset>
+                <label class="lab-range">
+                    <span>gap</span>
+                    <input type="range" id="stagger-gap" min="10" max="100" step="5" value="50">
+                    <output for="stagger-gap">50 ms</output>
+                </label>
+                <button class="btn" type="button" id="stagger-go">send a wave</button>
+            </div>
+            <p class="container lab-note"><code id="stagger-code"></code></p>
+            <p class="container lab-hint lab-note" id="stagger-help">With a keyboard: focus the field, move the ring with the arrow keys and press Enter.</p>
+        </section>
+
+        <section class="section lab-spring" id="spring">
+            <div class="container lab-spring-grid">
+                <div class="lab-spring-text">
+                    <h2 data-split>.spring</h2>
+                    <p>A spring has no duration. It has a pull and some friction, and it stops when it is done. Grab the disc and throw it.</p>
+                    <label class="lab-range lab-range-stack">
+                        <span>stiffness</span>
+                        <output for="spring-k">170</output>
+                        <input type="range" id="spring-k" min="20" max="500" step="5" value="170">
+                    </label>
+                    <label class="lab-range lab-range-stack">
+                        <span>damping</span>
+                        <output for="spring-c">9</output>
+                        <input type="range" id="spring-c" min="2" max="50" step="1" value="9">
+                    </label>
+                    <p class="lab-verdict" id="spring-verdict" role="status"></p>
+                    <button class="btn" type="button" id="spring-go">throw it for me</button>
+                </div>
+                <div class="lab-spring-stage frame" id="spring-stage" data-clip>
+                    <canvas aria-hidden="true"></canvas>
+                    <button class="lab-disc" type="button" aria-label="Disc on a spring. Drag to throw it, or push it with the arrow keys"><span></span></button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section lab-type" id="type">
+            <div class="container lab-type-head">
+                <h2 data-split>.type wave</h2>
+                <p>Letters are shy. Come close and they lean away, leave and they go back to swaying.</p>
+            </div>
+            <div class="lab-word-stage" id="type-stage" data-clip>
+                <p class="lab-word" aria-hidden="true">.come closer</p>
+            </div>
+            <div class="container lab-type-controls">
+                <label class="lab-field-text">
+                    <span>your words, up to 14 characters</span>
+                    <input type="text" id="type-input" maxlength="14" value=".come closer" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done">
+                </label>
+                <label class="lab-range">
+                    <span>shyness</span>
+                    <input type="range" id="type-reach" min="1" max="10" step="1" value="6">
+                    <output for="type-reach">6</output>
+                </label>
+            </div>
+        </section>
+
+        <section class="section lab-paint" id="light">
+            <div class="container">
+                <div class="lab-paint-stage frame" id="paint-stage" data-clip>
+                    <canvas tabindex="0" role="application" aria-label="Dark canvas. Paint light with the pointer or the arrow keys"></canvas>
+                    <span class="lab-brush" aria-hidden="true"></span>
+                    <div class="lab-paint-text">
+                        <h2 data-split>.light</h2>
+                        <p>Move across the dark and leave light behind. Slow makes a thread, fast makes a ribbon.</p>
+                    </div>
+                    <div class="lab-paint-controls">
+                        <button class="btn" type="button" id="paint-color">change color</button>
+                        <button class="btn" type="button" id="paint-clear">clear</button>
+                    </div>
+                </div>
+                <p class="lab-hint lab-paint-hint"><span class="lab-touch-only">Paint sideways. Swiping up and down still scrolls the page.</span><span class="lab-mouse-only">With a keyboard: focus the canvas and hold the arrow keys.</span></p>
+            </div>
+        </section>
+
+        <section class="section lab-end">
+            <div class="container lab-end-grid">
+                <h2 data-split>.no magic in here</h2>
+                <div data-reveal>
+                    <p>These toys run on plain JavaScript and GSAP. GSAP keeps the clock, works out the stagger and moves the handles between presets. The curve, the wave, the spring and the light are small pieces of code written for this page.</p>
+                    <p>The code is open. Our note on timing explains which curve and length we pick, and when.</p>
+                    <div class="buttons-wrapper">
+                        <a class="btn" href="/notes/timing/">read the note</a>
+                        <a class="btn" href="https://github.com/Se9z11/nova-motion" target="_blank" rel="noopener">source on GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </section>
 
         <section class="cta-section">
             <div class="particle-field" aria-hidden="true"></div>
