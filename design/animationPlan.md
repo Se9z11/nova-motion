@@ -31,7 +31,7 @@
   - Animate-in from right (X: 50 → 0, opacity 0 → 1)
   - Infinite “light wave” animation across text for subtle motion.
 - **Floating particles (“petals”):**  
-  - Constant rightward drift (X + random 100–200px)
+  - Constant rightward drift (X + random 100-200px)
   - Loop with small random offsets (infinite timeline)
 
 ---
@@ -53,7 +53,7 @@
 
 - **Purple line animation:**  
   - Reverse direction of green line (0% → 100%)
-- **Step cards (01–03):**  
+- **Step cards (01-03):**  
   - Parallax motion: depth layers move at different speeds.
   - Sequential reveal (GSAP stagger)
   - Fade + translateY entrance
