@@ -1,0 +1,277 @@
+/* Process page */
+
+/*-- Stages --*/
+
+/* the light line belongs to the intro, so it is drawn while the title is read */
+.stages-intro{
+    position: relative;
+}
+
+.stages{
+    --stage-gap: 104px;
+    position: relative;
+    display: grid;
+    gap: 124px;
+    margin-top: 64px;
+}
+
+.stage-track{
+    display: none;
+}
+
+.stage{
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    column-gap: var(--stage-gap);
+}
+
+.stage-picture{
+    position: sticky;
+    top: max(104px, calc(50vh - 220px));
+    align-self: start;
+    aspect-ratio: 4 / 3;
+    background: var(--bg);
+}
+
+.stage-text h3{
+    margin: 0 0 24px;
+    font-weight: 300;
+    font-size: 64px;
+}
+
+.stage-text h4{
+    margin: 32px 0 8px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 20px;
+}
+
+/* Desktop: one sticky stage. The pictures share a grid cell and the next one
+   fades in while its text scrolls into view. Browsers without scroll timelines,
+   and people who prefer less motion, keep one sticky picture per stage. */
+@media (min-width: 769px) and (prefers-reduced-motion: no-preference){
+    @supports (animation-timeline: view()) and (timeline-scope: --a){
+        .stages{
+            grid-template-columns: 7fr 5fr;
+            column-gap: var(--stage-gap);
+            row-gap: 0;
+            timeline-scope: --stage-2, --stage-3;
+            view-timeline: --stages block;
+        }
+
+        .stage{
+            display: contents;
+        }
+
+        .stage-picture{
+            grid-column: 1;
+            grid-row: 1 / 4;
+        }
+
+        .stage-text{
+            grid-column: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 80vh;
+            box-sizing: border-box;
+            padding: 48px 0;
+        }
+
+        .stage:nth-of-type(1) .stage-text{
+            grid-row: 1;
+            justify-content: flex-start;
+            padding-top: 0;
+        }
+
+        .stage:nth-of-type(2) .stage-text{ grid-row: 2; view-timeline: --stage-2 block; }
+        .stage:nth-of-type(3) .stage-text{ grid-row: 3; view-timeline: --stage-3 block; }
+
+        .stage:nth-of-type(n + 2) .stage-picture{
+            animation: stage-in linear both;
+            animation-range: entry 45% entry 80%;
+        }
+
+        .stage:nth-of-type(2) .stage-picture{ animation-timeline: --stage-2; }
+        .stage:nth-of-type(3) .stage-picture{ animation-timeline: --stage-3; }
+
+        /* hairline between picture and text, filled as the stages pass */
+        .stage-track{
+            display: block;
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: calc((100% - var(--stage-gap)) * 7 / 12 + var(--stage-gap) / 2);
+            width: 1px;
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .stage-track span{
+            position: absolute;
+            inset: 0 -1px;
+            background: linear-gradient(var(--violet), var(--magenta));
+            transform-origin: top;
+            animation: track-fill linear both;
+            animation-timeline: --stages;
+            animation-range: entry 50vh exit 0%;
+        }
+    }
+}
+
+@keyframes stage-in{
+    from{ opacity: 0; }
+}
+
+@keyframes track-fill{
+    from{ transform: scaleY(0); }
+}
+
+/*-- Handoff --*/
+
+.handoff{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 64px;
+}
+
+.handoff > div{
+    padding: 32px 40px 40px;
+}
+
+.handoff > div + div{
+    border-left: 1px solid white;
+}
+
+.handoff ul{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.handoff li{
+    padding: 8px 0;
+    line-height: 150%;
+}
+
+/*-- Questions --*/
+
+.faq{
+    display: grid;
+    grid-template-columns: 5fr 8fr;
+    gap: 64px;
+    align-items: start;
+}
+
+.faq-intro h2{
+    margin-top: 12px;
+}
+
+.faq-list details{
+    border-top: 1px solid white;
+}
+
+.faq-list details:last-child{
+    border-bottom: 1px solid white;
+}
+
+.faq-list summary{
+    position: relative;
+    padding: 24px 56px 24px 0;
+    font-family: var(--font-display);
+    font-size: 24px;
+    line-height: 130%;
+    list-style: none;
+    cursor: pointer;
+}
+
+.faq-list summary::-webkit-details-marker{
+    display: none;
+}
+
+/* plus sign that turns into a minus */
+.faq-list summary::before,
+.faq-list summary::after{
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    width: 18px;
+    height: 2px;
+    margin-top: -1px;
+    background: var(--cyan);
+    transition: transform 0.25s ease-out;
+}
+
+.faq-list summary::after{
+    transform: rotate(90deg);
+}
+
+.faq-list details[open] summary::after{
+    transform: none;
+}
+
+.faq-list details p{
+    max-width: 640px;
+    padding: 0 56px 32px 0;
+}
+
+.faq-list details[open] p{
+    animation: answer-in 0.4s ease-out;
+}
+
+@keyframes answer-in{
+    from{ opacity: 0; transform: translateY(-8px); }
+}
+
+@media (max-width: 1100px){
+    .stages{ --stage-gap: 64px; }
+    .stage-text h3{ font-size: 44px; }
+    .handoff > div{ padding: 24px 24px 32px; }
+    .faq{ gap: 40px; }
+}
+
+@media (max-width: 768px){
+    .stages{
+        gap: 64px;
+        margin-top: 48px;
+    }
+
+    .stage{
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 24px;
+    }
+
+    .stage-picture{
+        position: static;
+        aspect-ratio: 100 / 65;
+    }
+
+    .stage-text{
+        padding: 0 16px;
+        text-align: center;
+    }
+
+    .stage-text h3{ font-size: 32px; margin-bottom: 16px; }
+    .stage-text h4{ margin-top: 24px; font-size: 18px; }
+
+    .handoff{
+        grid-template-columns: minmax(0, 1fr);
+        margin-top: 48px;
+    }
+
+    .handoff > div{ padding: 16px 24px 24px; }
+
+    .handoff > div + div{
+        border-left: none;
+        border-top: 1px solid white;
+    }
+
+    .faq{
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+    }
+
+    .faq-intro{ text-align: center; }
+    .faq-list summary{ padding: 20px 48px 20px 0; font-size: 20px; }
+    .faq-list details p{ padding-right: 0; padding-bottom: 24px; }
+}
