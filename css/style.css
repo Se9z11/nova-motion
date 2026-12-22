@@ -115,6 +115,10 @@ p{
     border-bottom: 1px solid var(--cyan);
 }
 
+h1, h2{
+    text-wrap: balance;
+}
+
 /*-- Buttons --*/
 
 .btn{
