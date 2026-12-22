@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nova Motion | Motion design studio for the web</title>
-    <meta name="description" content="Nova Motion is a concept animation studio for landing animations, brand motion and interactive prototypes.">
+    <meta name="description" content="A concept motion studio. Landing animations, brand motion and prototypes you can play with, all live in your browser.">
     <link rel="canonical" href="https://novamotion.netlify.app/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Nova Motion | Motion design studio for the web">
-    <meta property="og:description" content="Nova Motion is a concept animation studio for landing animations, brand motion and interactive prototypes.">
+    <meta property="og:description" content="A concept motion studio. Landing animations, brand motion and prototypes you can play with, all live in your browser.">
     <meta property="og:image" content="https://novamotion.netlify.app/assets/images/og-cover.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#0A0A0A">
@@ -24,6 +24,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js" defer></script>
     <script src="/js/script.js" defer></script>
     <script src="/js/light.js" defer></script>
+    <script src="/js/home.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -51,66 +52,114 @@
         <section class="hero">
             <canvas class="light" data-light="home" aria-hidden="true"></canvas>
             <div class="container" data-intro>
-                <div class="logo">
-                    <img src="/assets/images/logo.svg" width="59" height="23" alt="">
-                    <span>.Nova Motion</span>
-                </div>
                 <h1 data-split>.we bring motion to life</h1>
-                <p class="hero-p">A creative animation studio crafting immersive digital experiences.</p>
-                <a class="btn" href="/work/">explore</a>
+                <div class="hero-row">
+                    <p class="hero-p">Nova Motion is a concept studio for landing animations, brand motion and prototypes you can play with.</p>
+                    <div class="buttons-wrapper">
+                        <a class="btn" href="/work/">see the work</a>
+                        <a class="btn btn-plain" href="/lab/">play in the lab &gt;</a>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <section class="section motion-section">
+        <section class="section statement-section">
             <div class="background-petals" aria-hidden="true">
                 <img class="petal" src="/assets/images/petal.svg" width="142" height="189" alt="">
                 <img class="petal" src="/assets/images/petal.svg" width="142" height="189" alt="">
                 <img class="petal" src="/assets/images/petal.svg" width="142" height="189" alt="">
                 <img class="petal" src="/assets/images/petal.svg" width="142" height="189" alt="">
             </div>
-            <div class="container motion-content">
-                <video data-video="motion" poster="/assets/videos/motion-poster.webp" preload="none" width="1280" height="720" loop muted playsinline aria-label="Green ribbons of light flowing around a curve"></video>
-                <div class="motion-text" data-reveal="right">
-                    <div class="logo-and-section">
-                        <img src="/assets/images/logo.svg" width="59" height="23" alt="">
-                        <span>.motion</span>
+            <div class="container">
+                <h2 class="statement" data-words>A page has a tone of voice before anyone reads a word. The way it opens, waits and answers your hand is the voice. We design that part.</h2>
+            </div>
+        </section>
+
+        <section class="work-section" aria-labelledby="work-title">
+            <div class="container work-head">
+                <h2 id="work-title" data-split>.invented brands, real motion</h2>
+                <p data-reveal>None of these companies exist. Every piece runs live in your browser, so open one and try to break it.</p>
+            </div>
+            <div class="panels">
+                <article class="panel panel-prism" data-cursor="open">
+                    <div class="panel-inner frame">
+                        <div class="panel-text">
+                            <p><span class="label">concept</span> landing animation</p>
+                            <h3><a href="/work/prism/">.prism</a></h3>
+                            <p class="panel-about">A lamp that does not exist, introduced by one beam of light. Your scroll carries the beam through the glass.</p>
+                        </div>
+                        <video data-video="prism" poster="/assets/videos/prism-poster.webp" preload="none" width="1280" height="800" loop muted playsinline aria-label="The Prism demo: a beam of light splits into four colors and lights a lamp"></video>
+                        <span class="panel-shade" aria-hidden="true"></span>
                     </div>
-                    <h2 data-split>.design that moves beyond imagination</h2>
-                    <p>Nova Motion creates visual narratives that breathe life into every frame. We believe animation is more than movement: it's storytelling without words.</p>
-                    <a class="btn" href="/studio/">learn more</a>
+                </article>
+                <article class="panel panel-orbit" data-cursor="open">
+                    <div class="panel-inner frame">
+                        <div class="panel-text">
+                            <p><span class="label">concept</span> brand motion</p>
+                            <h3><a href="/work/orbit/">.orbit</a></h3>
+                            <p class="panel-about">One logo, four moods. The drawing never changes, and still you can tell when it is asleep.</p>
+                        </div>
+                        <video data-video="orbit" poster="/assets/videos/orbit-poster.webp" preload="none" width="1280" height="800" loop muted playsinline aria-label="The Orbit demo: broken rings turning around a white core"></video>
+                        <span class="panel-shade" aria-hidden="true"></span>
+                    </div>
+                </article>
+                <article class="panel panel-console" data-cursor="open">
+                    <div class="panel-inner frame">
+                        <div class="panel-text">
+                            <p><span class="label">concept</span> interactive prototype</p>
+                            <h3><a href="/work/console/">.console</a></h3>
+                            <p class="panel-about">A sequencer you can play. Tap the pads, turn the dials and it keeps time with you.</p>
+                        </div>
+                        <video data-video="console" poster="/assets/videos/console-poster.webp" preload="none" width="1280" height="800" loop muted playsinline aria-label="The Console demo: a grid of lit pads with a playhead running across"></video>
+                        <span class="panel-shade" aria-hidden="true"></span>
+                    </div>
+                </article>
+                <article class="panel panel-volume" data-cursor="open">
+                    <div class="panel-inner frame">
+                        <div class="panel-text">
+                            <p><span class="label">concept</span> kinetic type</p>
+                            <h3><a href="/work/volume/">.volume</a></h3>
+                            <p class="panel-about">Festival posters where the letters react to the volume. Turn it up and the word hits harder.</p>
+                        </div>
+                        <video data-video="volume" poster="/assets/videos/volume-poster.webp" preload="none" width="1280" height="800" loop muted playsinline aria-label="The Volume demo: large letters moving on a poster"></video>
+                        <span class="panel-shade" aria-hidden="true"></span>
+                    </div>
+                </article>
+            </div>
+            <div class="container work-foot"><a class="btn" href="/work/">all work</a></div>
+        </section>
+
+        <section class="section feel-section">
+            <div class="line" aria-hidden="true"><img src="/assets/images/line-green.svg" width="1440" height="656" alt=""></div>
+            <div class="container">
+                <div class="feel-head">
+                    <h2 data-split>.same distance, same second</h2>
+                    <p data-reveal>Three dots leave together and arrive together. The only difference is how they spend the time, and you already have a favorite.</p>
+                </div>
+                <div class="feel" data-feel>
+                    <div class="lane"><span class="lane-name">like a machine</span><span class="lane-track" data-clip><span class="lane-dot"></span></span></div>
+                    <div class="lane"><span class="lane-name">like a person</span><span class="lane-track" data-clip><span class="lane-dot"></span></span></div>
+                    <div class="lane"><span class="lane-name">like a dog at the door</span><span class="lane-track" data-clip><span class="lane-dot"></span></span></div>
+                </div>
+                <div class="buttons-wrapper feel-actions">
+                    <button class="btn" type="button" data-feel-play>send them back</button>
+                    <a class="btn btn-plain" href="/lab/">bend your own curve &gt;</a>
                 </div>
             </div>
         </section>
 
-        <section class="section craft-section">
-            <div class="line" aria-hidden="true"><img src="/assets/images/line-green.svg" width="1440" height="656" alt=""></div>
+        <section class="section services-section">
             <div class="container">
-                <div class="section-content" data-reveal>
-                    <div class="logo-and-section">
+                <div class="logo-and-section">
                         <img src="/assets/images/logo.svg" width="59" height="23" alt="">
-                        <span>.craft</span>
+                        <span>.services</span>
                     </div>
-                    <h2 data-split>.our creative approach</h2>
-                    <p class="content-p">Transforming complex ideas into visual experiences that communicate and inspire.</p>
-                </div>
-                <div class="cards" data-stagger>
-                    <a class="card" href="/work/prism/">
-                        <span class="frame"><img src="/assets/images/card-landing-960.webp" srcset="/assets/images/card-landing-480.webp 480w, /assets/images/card-landing-960.webp 960w" sizes="324px" width="960" height="540" loading="lazy" alt="Blue and violet light over a glowing grid"></span>
-                        <h3>landing animations</h3>
-                        <p>Seamless entry points that capture attention instantly.</p>
-                    </a>
-                    <a class="card" href="/work/orbit/">
-                        <span class="frame"><img src="/assets/images/card-brand-960.webp" srcset="/assets/images/card-brand-480.webp 480w, /assets/images/card-brand-960.webp 960w" sizes="324px" width="960" height="539" loading="lazy" alt="Cyan light trails forming rings"></span>
-                        <h3>brand motion</h3>
-                        <p>Logos, type and color that move with one clear personality.</p>
-                    </a>
-                    <a class="card" href="/work/console/">
-                        <span class="frame"><img src="/assets/images/card-prototype-960.webp" srcset="/assets/images/card-prototype-480.webp 480w, /assets/images/card-prototype-960.webp 960w" sizes="324px" width="960" height="640" loading="lazy" alt="Dark control interface with teal outlines"></span>
-                        <h3>interactive prototypes</h3>
-                        <p>Clickable motion that lets you feel an idea before it is built.</p>
-                    </a>
-                </div>
-                <a class="btn" href="/work/">see the work</a>
+                <h2 data-split>.what we would make for you</h2>
+                <ul class="service-rows">
+                    <li><a href="/studio/#services"><span class="service-name">landing animations</span><span class="service-about">The first screen, choreographed in the order you want it read.</span></a></li>
+                    <li><a href="/studio/#services"><span class="service-name">brand motion</span><span class="service-about">One way of moving for your logo, type and color, written down so a team can use it.</span></a></li>
+                    <li><a href="/studio/#services"><span class="service-name">interactive prototypes</span><span class="service-about">The part of the product people touch, working, before anyone builds the rest.</span></a></li>
+                </ul>
             </div>
         </section>
 
@@ -122,12 +171,9 @@
                         <img src="/assets/images/logo.svg" width="59" height="23" alt="">
                         <span>.process</span>
                     </div>
-                    <h2 data-split>.the motion process</h2>
-                    <p class="content-p">Every project is a journey from concept to cinematic reality. We blend creativity with technical precision.</p>
-                    <div class="buttons-wrapper">
-                        <a class="btn" href="/contact/">contact</a>
-                        <a class="btn btn-plain" href="/process/">see the process &gt;</a>
-                    </div>
+                    <h2 data-split>.three stages, no fog</h2>
+                    <p class="content-p">Concept, design, refine. Each one ends with something you can open, click and argue with.</p>
+                    <a class="btn" href="/process/">see the process</a>
                 </div>
                 <div class="process-wrapper">
                     <div class="process-step step-1 frame" data-parallax="80">
@@ -146,21 +192,15 @@
             </div>
         </section>
 
-        <section class="cta-section">
-            <div class="particle-field" aria-hidden="true"></div>
-            <div class="container" data-reveal>
-                <h2>let's create something breathtaking</h2>
-                <p>Ready to transform your vision into a powerful visual narrative? We're here to make it happen.</p>
-                <div class="buttons-wrapper">
-                    <a class="btn" href="/contact/">start project</a>
-                    <a class="btn btn-solid" href="/contact/?type=quote">get quote &gt;</a>
-                </div>
-            </div>
-        </section>
+        <!-- NOTES -->
 
-        <section class="closing-video">
-            <video data-video="closing" poster="/assets/videos/closing-poster.webp" preload="none" width="1280" height="720" loop muted playsinline aria-label="Pink strands of light weaving into a symmetrical shape"></video>
-            <h2 data-pulse>Made with motion &amp; precision. Nova Motion © 2026</h2>
+        <section class="end-section">
+            <video data-clip data-video="closing" poster="/assets/videos/closing-poster.webp" preload="none" width="1280" height="720" loop muted playsinline aria-hidden="true"></video>
+            <div class="container">
+                <h2 data-split>.your turn. what should move?</h2>
+                <p data-reveal>A page, a logo, a button nobody notices. Two lines are enough to start.</p>
+                <a class="btn" href="/contact/">start a project</a>
+            </div>
         </section>
     </main>
 
