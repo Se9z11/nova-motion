@@ -17,10 +17,9 @@ html{
 }
 
 /* Moving between pages: the old one lifts away, the new one rises.
+   The switch itself sits in every <head>, because the browser needs it early.
    Browsers without support simply open the page */
 @media (prefers-reduced-motion: no-preference){
-    @view-transition{ navigation: auto; }
-
     .navbar{ view-transition-name: navbar; }
 
     ::view-transition-old(root){
