@@ -1,0 +1,328 @@
+/* Prism case page */
+
+.prism-picture .frame{
+    aspect-ratio: 2 / 1;
+}
+
+/*-- Idea --*/
+
+.idea-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 80px;
+    align-items: end;
+}
+
+.idea-grid h2{
+    margin-bottom: 0;
+}
+
+/*-- Live demo --*/
+
+/* The CSS here is the finished frame. prism.js adds .is-live to the track,
+   which makes it tall and holds the stage in place while it plays. */
+.demo-track{
+    --nav: 80px;
+    --stage-height: min(820px, calc(100vh - var(--nav) - 32px));
+    --stage-height: min(820px, calc(100svh - var(--nav) - 32px));
+    margin-top: 40px;
+}
+
+.stage{
+    height: max(560px, var(--stage-height));
+    container: stage / size;
+    background: var(--bg);
+}
+
+/* scroll instructions only make sense while the demo is live */
+.when-live,
+.demo-section:has(.is-live) .when-still{
+    display: none;
+}
+
+.demo-section:has(.is-live) .when-live{
+    display: block;
+}
+
+.demo-track.is-live{
+    height: 320vh;
+    height: 320svh;
+}
+
+.is-live .stage{
+    position: sticky;
+    top: calc(var(--nav) + (100vh - var(--nav) - var(--stage-height)) / 2);
+    top: calc(var(--nav) + (100svh - var(--nav) - var(--stage-height)) / 2);
+    height: var(--stage-height);
+}
+
+.stage-inner{
+    position: relative;
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / 66fr 34fr;
+    height: 100%;
+}
+
+.stage-light{
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(45% 60% at 58% 78%, rgba(123, 47, 247, 0.34), transparent),
+        radial-gradient(35% 50% at 66% 30%, rgba(241, 7, 163, 0.2), transparent);
+}
+
+.stage-bar{
+    position: relative;
+    z-index: 1;
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 20px 28px;
+    font-size: 14px;
+}
+
+.stage-brand{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 22px;
+}
+
+.stage-art{
+    position: relative;
+    container-type: size;
+}
+
+.stage-art svg{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 96%;
+    overflow: visible;
+}
+
+/* captions and headline share one place, one after the other */
+.stage-text{
+    position: relative;
+    display: grid;
+    align-items: center;
+    padding: 0 32px 24px 24px;
+}
+
+.stage-caption,
+.stage-final{
+    grid-area: 1 / 1;
+}
+
+.stage-caption{
+    display: none;
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3cqw, 40px);
+    line-height: 120%;
+}
+
+.is-live .stage-caption{
+    display: block;
+}
+
+.stage-final h3{
+    margin: 0 0 20px;
+    font-size: clamp(36px, 5cqw, 64px);
+    line-height: 108%;
+}
+
+.stage-final h3 span{
+    display: block;
+}
+
+.stage-final p{
+    max-width: 340px;
+}
+
+.stage-progress{
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--cyan);
+    transform-origin: left;
+    display: none;
+}
+
+.is-live .stage-progress{
+    display: block;
+}
+
+/* Tall stage: the drawing turns a quarter and the light falls down */
+@container stage (max-aspect-ratio: 1 / 1){
+    .stage-inner{
+        grid-template: auto minmax(0, 1fr) auto / 1fr;
+    }
+
+    .stage-bar{
+        padding: 14px 16px;
+    }
+
+    .stage-art svg{
+        /* a little longer, so the beam starts behind the top bar */
+        top: 44.5%;
+        left: 50%;
+        width: 111cqh;
+        height: 100cqw;
+        transform: translate(-50%, -50%) rotate(90deg);
+    }
+
+    .lamp-foot{
+        display: none;
+    }
+
+    .stage-light{
+        background:
+            radial-gradient(70% 40% at 35% 66%, rgba(123, 47, 247, 0.34), transparent),
+            radial-gradient(60% 32% at 80% 62%, rgba(241, 7, 163, 0.2), transparent);
+    }
+
+    .stage-text{
+        padding: 12px 16px 28px;
+        text-align: center;
+    }
+
+    .stage-final h3{
+        margin-bottom: 12px;
+        font-size: clamp(32px, 7cqw, 52px);
+    }
+
+    /* two lines are enough here */
+    .stage-final h3 span:not(:last-child){
+        display: inline-block;
+    }
+
+    .stage-final p{
+        margin: 0 auto;
+    }
+}
+
+/* Short stage: smaller type, so the drawing keeps its room */
+@container stage (max-height: 480px){
+    .stage-final h3{ font-size: 28px; margin-bottom: 8px; }
+    .stage-caption{ font-size: 24px; }
+    .stage-bar{ padding-top: 10px; padding-bottom: 6px; }
+    .stage-text{ padding-top: 4px; padding-bottom: 16px; }
+}
+
+/*-- Motion notes --*/
+
+.notes{
+    margin-top: 64px;
+}
+
+.note{
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr;
+    gap: 16px 40px;
+    align-items: baseline;
+    padding: 32px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.note h3{
+    margin: 0;
+}
+
+.note-value{
+    font-family: var(--font-display);
+    color: var(--cyan);
+}
+
+/*-- Next concept --*/
+
+.next-row{
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1.9fr;
+    gap: 64px;
+    align-items: center;
+}
+
+.next-row h2{
+    margin: 12px 0;
+}
+
+/* the heading link covers the whole row */
+.next-row h2 a::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.next-row h2 a:focus-visible{
+    outline: none;
+}
+
+.next-row h2 a:focus-visible::after{
+    outline: 2px solid var(--cyan);
+    outline-offset: 12px;
+    border-radius: var(--radius);
+}
+
+.next-row .btn{
+    margin-top: 32px;
+}
+
+.next-row .frame{
+    aspect-ratio: 5 / 2;
+}
+
+.next-row .frame img{
+    transition: transform 0.4s ease-out;
+}
+
+.next-row:hover .frame img{
+    transform: scale(1.03);
+}
+
+.next-row:hover .btn::before{
+    opacity: 1;
+}
+
+@media (max-width: 1100px){
+    .note{ grid-template-columns: 1fr 1.6fr; }
+    .note-value{ grid-column: 2; }
+}
+
+@media (max-width: 768px){
+    .prism-picture .frame{ aspect-ratio: 1; }
+    .prism-picture .frame img{ object-position: 62% 50%; }
+
+    .idea-grid{
+        grid-template-columns: 1fr;
+        gap: 24px;
+        text-align: center;
+    }
+
+    #motion-notes{ text-align: center; }
+
+    .idea-grid .logo-and-section,
+    #motion-notes .logo-and-section{
+        justify-content: center;
+    }
+
+    .demo-track{ --nav: 64px; margin-top: 24px; }
+    .demo-track.is-live{ height: 270vh; height: 270svh; }
+
+    .notes{ margin-top: 40px; }
+    .note{ grid-template-columns: 1fr; gap: 12px; padding: 28px 0; }
+    .note-value{ grid-column: auto; }
+
+    .next-row{
+        grid-template-columns: 1fr;
+        gap: 32px;
+        text-align: center;
+    }
+
+    .next-row .frame{ order: -1; aspect-ratio: 16 / 9; }
+    .next-row .btn{ margin-top: 24px; }
+}

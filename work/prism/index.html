@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prism, landing animation concept | Nova Motion</title>
+    <meta name="description" content="Concept project: a scroll-driven product landing page built from light.">
+    <link rel="canonical" href="https://novamotion.netlify.app/work/prism/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Prism, landing animation concept | Nova Motion">
+    <meta property="og:description" content="Concept project: a scroll-driven product landing page built from light.">
+    <meta property="og:image" content="https://novamotion.netlify.app/assets/images/og-cover.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#0A0A0A">
+    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Space+Grotesk:wght@300..700&display=swap">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/prism.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
+    <script src="/js/script.js" defer></script>
+    <script src="/js/prism.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="navbar">
+        <a class="logo" href="/" aria-label="Nova Motion, home">
+            <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+            <span>.Nova Motion</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="nav-links" id="site-nav" aria-label="Main">
+            <a href="/studio/">.studio</a>
+            <a href="/work/" aria-current="true">.work</a>
+            <a href="/process/">.process</a>
+            <a class="btn" href="/contact/">contact</a>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="page-hero">
+            <div class="blobs" aria-hidden="true">
+                <div class="blob blob-1"></div>
+                <div class="blob blob-2"></div>
+                <div class="blob blob-3"></div>
+            </div>
+            <div class="container" data-intro>
+                <div class="logo-and-section">
+                        <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+                        <span>.work</span>
+                    </div>
+                <h1>.prism</h1>
+                <p class="lead">A landing page concept for an imaginary lighting brand, told through one beam of light.</p>
+                <div><span class="label">concept project</span></div>
+            </div>
+        </section>
+
+        <section class="prism-picture container">
+            <div class="frame" data-reveal><img src="/assets/images/card-landing-960.webp" srcset="/assets/images/card-landing-480.webp 480w, /assets/images/card-landing-960.webp 960w, /assets/images/card-landing-1600.webp 1600w" sizes="(max-width: 768px) 180vw, 1300px" width="1600" height="900" loading="lazy" alt="Columns of blue and violet light falling onto a curved grid"></div>
+        </section>
+
+        <section class="section">
+            <div class="container idea-grid">
+                <div data-reveal>
+                    <div class="logo-and-section">
+                        <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+                        <span>.the idea</span>
+                    </div>
+                    <h2 class="shine">.show the light, then the lamp</h2>
+                </div>
+                <div class="idea-text" data-reveal="right">
+                    <p class="content-p">Most product pages open with the product. Prism makes you wait for it. The page starts almost dark, with one white beam and a piece of glass.</p>
+                    <p>As you scroll, the beam finds the glass, breaks into four colors and carries them to a lamp. By the time the headline arrives, you already know what the lamp does.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="demo-section">
+            <div class="container">
+                <div class="section-content" data-reveal>
+                    <div class="logo-and-section">
+                        <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+                        <span>.live demo</span>
+                    </div>
+                    <h2 class="shine">.scroll through the beam</h2>
+                    <p class="content-p when-live">Your scroll moves the light. Go slowly, stop anywhere, or scroll back up to put the colors back together.</p>
+                    <p class="content-p when-still">This is the finished frame: one white beam enters the glass, leaves as four colors and lights the lamp.</p>
+                    <a class="btn btn-plain" href="#motion-notes">skip the demo &gt;</a>
+                </div>
+                <div class="demo-track">
+                    <div class="stage frame" data-clip>
+                        <div class="stage-inner">
+                            <div class="stage-light" aria-hidden="true"></div>
+                            <div class="stage-bar">
+                                <span class="stage-brand">prism</span>
+                                <span>imaginary product</span>
+                            </div>
+                            <div class="stage-art" aria-hidden="true">
+                            <svg viewBox="60 130 690 420" focusable="false">
+                                <defs>
+                                <linearGradient id="beam-soft" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+                                <linearGradient id="inner"><stop offset="0" stop-color="#fff" stop-opacity="0.95"/><stop offset="1" stop-color="#fff" stop-opacity="0.35"/></linearGradient>
+                                <linearGradient id="glass" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.22"/><stop offset="0.5" stop-color="#7B2FF7" stop-opacity="0.1"/><stop offset="1" stop-color="#00FFFF" stop-opacity="0.2"/></linearGradient>
+                                <linearGradient id="core"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.38" stop-color="#fff"/><stop offset="0.62" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+                                <radialGradient id="spark"><stop offset="0" stop-color="#fff" stop-opacity="0.9"/><stop offset="0.25" stop-color="#fff" stop-opacity="0.3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+                                <linearGradient id="ray-magenta"><stop offset="0" stop-color="#F107A3" stop-opacity="0.95"/><stop offset="0.45" stop-color="#F107A3" stop-opacity="0.5"/><stop offset="1" stop-color="#F107A3" stop-opacity="0.14"/></linearGradient>
+                                <radialGradient id="halo-magenta"><stop offset="0" stop-color="#F107A3" stop-opacity="0.5"/><stop offset="0.45" stop-color="#F107A3" stop-opacity="0.16"/><stop offset="1" stop-color="#F107A3" stop-opacity="0"/></radialGradient>
+                                <linearGradient id="seg-magenta" x2="0" y2="1"><stop offset="0" stop-color="#F107A3" stop-opacity="1"/><stop offset="0.4" stop-color="#F107A3"/><stop offset="0.6" stop-color="#F107A3"/><stop offset="1" stop-color="#F107A3" stop-opacity="0"/></linearGradient>
+                                <linearGradient id="ray-green"><stop offset="0" stop-color="#00FF80" stop-opacity="0.95"/><stop offset="0.45" stop-color="#00FF80" stop-opacity="0.5"/><stop offset="1" stop-color="#00FF80" stop-opacity="0.14"/></linearGradient>
+                                <radialGradient id="halo-green"><stop offset="0" stop-color="#00FF80" stop-opacity="0.5"/><stop offset="0.45" stop-color="#00FF80" stop-opacity="0.16"/><stop offset="1" stop-color="#00FF80" stop-opacity="0"/></radialGradient>
+                                <linearGradient id="seg-green" x2="0" y2="1"><stop offset="0" stop-color="#00FF80" stop-opacity="0"/><stop offset="0.4" stop-color="#00FF80"/><stop offset="0.6" stop-color="#00FF80"/><stop offset="1" stop-color="#00FF80" stop-opacity="0"/></linearGradient>
+                                <linearGradient id="ray-cyan"><stop offset="0" stop-color="#00FFFF" stop-opacity="0.95"/><stop offset="0.45" stop-color="#00FFFF" stop-opacity="0.5"/><stop offset="1" stop-color="#00FFFF" stop-opacity="0.14"/></linearGradient>
+                                <radialGradient id="halo-cyan"><stop offset="0" stop-color="#00FFFF" stop-opacity="0.5"/><stop offset="0.45" stop-color="#00FFFF" stop-opacity="0.16"/><stop offset="1" stop-color="#00FFFF" stop-opacity="0"/></radialGradient>
+                                <linearGradient id="seg-cyan" x2="0" y2="1"><stop offset="0" stop-color="#00FFFF" stop-opacity="0"/><stop offset="0.4" stop-color="#00FFFF"/><stop offset="0.6" stop-color="#00FFFF"/><stop offset="1" stop-color="#00FFFF" stop-opacity="0"/></linearGradient>
+                                <linearGradient id="ray-violet"><stop offset="0" stop-color="#A67BFF" stop-opacity="0.95"/><stop offset="0.45" stop-color="#7B2FF7" stop-opacity="0.5"/><stop offset="1" stop-color="#7B2FF7" stop-opacity="0.14"/></linearGradient>
+                                <radialGradient id="halo-violet"><stop offset="0" stop-color="#7B2FF7" stop-opacity="0.5"/><stop offset="0.45" stop-color="#7B2FF7" stop-opacity="0.16"/><stop offset="1" stop-color="#7B2FF7" stop-opacity="0"/></radialGradient>
+                                <linearGradient id="seg-violet" x2="0" y2="1"><stop offset="0" stop-color="#A67BFF" stop-opacity="0"/><stop offset="0.4" stop-color="#A67BFF"/><stop offset="0.6" stop-color="#A67BFF"/><stop offset="1" stop-color="#A67BFF" stop-opacity="1"/></linearGradient>
+                                <clipPath id="tube"><rect x="690" y="230" width="32" height="280" rx="16"/></clipPath>
+                                </defs>
+                                <circle class="halo" cx="706" cy="265" r="150" fill="url(#halo-magenta)"/>
+                                <circle class="halo" cx="706" cy="335" r="150" fill="url(#halo-green)"/>
+                                <circle class="halo" cx="706" cy="405" r="150" fill="url(#halo-cyan)"/>
+                                <circle class="halo" cx="706" cy="475" r="150" fill="url(#halo-violet)"/>
+                                <g transform="translate(230.5 270) rotate(-14) translate(-420 0)"><g class="beam">
+                                    <rect y="-26" width="420" height="52" fill="url(#beam-soft)"/>
+                                    <rect y="-3" width="420" height="6" rx="3" fill="#fff"/>
+                                </g><circle class="spark" cx="420" r="34" fill="url(#spark)"/></g>
+                                <path d="M300 150L439 390H161Z" fill="#0A0A0A" fill-opacity="0.55"/>
+                                <path class="prism-light" d="M300 150L439 390H161Z" fill="url(#glass)"/>
+                                <g transform="translate(230.5 270)"><path class="inner" d="M0 0L128.6 -18L149.4 18Z" fill="url(#inner)"/></g>
+                                <g transform="translate(359.1 252)"><g class="ray">
+                                    <path d="M0 0L330.9 -22V48Z" fill="url(#ray-magenta)"/>
+                                    <rect width="331.2" height="2.4" y="-1.2" rx="1.2" transform="rotate(2.25)" fill="#F107A3"/>
+                                </g></g>
+                                <g transform="translate(366.0 264)"><g class="ray">
+                                    <path d="M0 0L324.0 36V106Z" fill="url(#ray-green)"/>
+                                    <rect width="331.7" height="2.4" y="-1.2" rx="1.2" transform="rotate(12.36)" fill="#00FF80"/>
+                                </g></g>
+                                <g transform="translate(373.0 276)"><g class="ray">
+                                    <path d="M0 0L317.0 94V164Z" fill="url(#ray-cyan)"/>
+                                    <rect width="342.3" height="2.4" y="-1.2" rx="1.2" transform="rotate(22.14)" fill="#00FFFF"/>
+                                </g></g>
+                                <g transform="translate(379.9 288)"><g class="ray">
+                                    <path d="M0 0L310.1 152V222Z" fill="url(#ray-violet)"/>
+                                    <rect width="362.1" height="2.4" y="-1.2" rx="1.2" transform="rotate(31.09)" fill="#A67BFF"/>
+                                </g></g>
+                                <path d="M300 150L439 390H161Z" fill="none" stroke="#fff" stroke-opacity="0.5" stroke-width="1.5" stroke-linejoin="round"/>
+                                <path class="prism-light" d="M300 150L439 390H161Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+                                <g clip-path="url(#tube)">
+                                    <rect x="690" y="230" width="32" height="280" fill="#0A0A0A"/>
+                                    <rect class="segment" x="690" y="206" width="32" height="118" fill="url(#seg-magenta)"/>
+                                    <rect class="segment" x="690" y="276" width="32" height="118" fill="url(#seg-green)"/>
+                                    <rect class="segment" x="690" y="346" width="32" height="118" fill="url(#seg-cyan)"/>
+                                    <rect class="segment" x="690" y="416" width="32" height="118" fill="url(#seg-violet)"/>
+                                    <rect class="core" x="690" y="230" width="32" height="280" fill="url(#core)"/>
+                                </g>
+                                <rect x="690" y="230" width="32" height="280" rx="16" fill="none" stroke="#fff" stroke-opacity="0.7" stroke-width="1.5"/>
+                                <path class="lamp-foot" d="M706 510V538M676 538H736" stroke="#fff" stroke-opacity="0.7" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                            </div>
+                            <div class="stage-text">
+                                <p class="stage-caption" aria-hidden="true">one white beam.</p>
+                                <p class="stage-caption" aria-hidden="true">four colors inside.</p>
+                                <div class="stage-final">
+                                    <h3><span>white is</span> <span>only the</span> <span>beginning</span></h3>
+                                    <p>A lamp that keeps every color inside a single white light.</p>
+                                </div>
+                            </div>
+                            <div class="stage-progress" aria-hidden="true"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="motion-notes">
+            <div class="container">
+                <div data-reveal>
+                    <div class="logo-and-section">
+                        <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+                        <span>.motion notes</span>
+                    </div>
+                    <h2 class="shine">.four motion decisions</h2>
+                </div>
+                <div class="notes" data-stagger>
+                    <div class="note">
+                        <h3>light never eases</h3>
+                        <p>The white beam moves in step with your scroll. Easing would give it weight, and light has none.</p>
+                        <p class="note-value">ease none, first 18% of the scroll</p>
+                    </div>
+                    <div class="note">
+                        <h3>colors leave in order</h3>
+                        <p>Magenta bends least, so it goes first. Violet bends most and goes last. Each ray starts fast and settles on the lamp.</p>
+                        <p class="note-value">power2.out, 20% each, 4% apart</p>
+                    </div>
+                    <div class="note">
+                        <h3>words wait for the lamp</h3>
+                        <p>The headline starts to rise only after all four colors have reached the lamp.</p>
+                        <p class="note-value">power3.out, 12% per line, 3% apart</p>
+                    </div>
+                    <div class="note">
+                        <h3>the scroll stays yours</h3>
+                        <p>Nothing snaps and nothing is locked. A short smoothing takes the steps out of a mouse wheel, and the finished frame holds still before the page moves on.</p>
+                        <p class="note-value">scrub 0.6 s, last 12% at rest</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section built-section">
+            <div class="line" data-from="right" aria-hidden="true"><img src="/assets/images/line-green.svg" width="1440" height="656" alt=""></div>
+            <div class="container section-content" data-reveal>
+                <div class="logo-and-section">
+                        <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+                        <span>.what was built</span>
+                    </div>
+                <h2 class="shine">.one scene, no video</h2>
+                <p class="content-p">The demo is HTML, CSS and one inline SVG drawing. GSAP ScrollTrigger links it to the scroll, and CSS sticky holds the stage in place.</p>
+                <p class="content-p">Only transform and opacity move. On a phone the same drawing turns a quarter, so the light falls down the screen. With reduced motion, or without JavaScript, you see the finished frame.</p>
+                <p class="content-p">There is no lamp, no shop and no brand behind it. This page is the whole project.</p>
+            </div>
+        </section>
+
+        <section class="section next-section">
+            <div class="container">
+                <div class="next-row" data-reveal>
+                    <div class="next-text">
+                        <p>next concept</p>
+                        <h2><a href="/work/orbit/">.orbit</a></h2>
+                        <p>A logo that plays in four moods.</p>
+                        <span class="btn" aria-hidden="true">open orbit</span>
+                    </div>
+                    <div class="frame"><img src="/assets/images/card-brand-960.webp" srcset="/assets/images/card-brand-480.webp 480w, /assets/images/card-brand-960.webp 960w, /assets/images/card-brand-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 860px" width="1600" height="899" loading="lazy" alt="Cyan light trails drawing overlapping rings in the dark"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="particle-field" aria-hidden="true"></div>
+            <div class="container" data-reveal>
+                <h2>let's create something breathtaking</h2>
+                <p>Ready to transform your vision into a powerful visual narrative? We're here to make it happen.</p>
+                <div class="buttons-wrapper">
+                    <a class="btn" href="/contact/">start project</a>
+                    <a class="btn btn-solid" href="/contact/?type=quote">get quote &gt;</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="/" aria-label="Nova Motion, home">
+                    <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+                    <span>.Nova Motion</span>
+                </a>
+            </div>
+            <div class="links-wrapper">
+                <p class="footer-title">Company</p>
+                <a href="/studio/">Studio</a>
+                <a href="/studio/#services">Services</a>
+                <a href="/process/">Process</a>
+                <a href="/contact/">Contact</a>
+            </div>
+            <div class="links-wrapper">
+                <p class="footer-title">Work</p>
+                <a href="/work/">All work</a>
+                <a href="/work/prism/">Prism</a>
+                <a href="/work/orbit/">Orbit</a>
+                <a href="/work/console/">Console</a>
+            </div>
+            <div class="links-wrapper">
+                <p class="footer-title">Connect</p>
+                <a href="mailto:hello@novamotion.example">Email</a>
+                <a href="https://github.com/Se9z11/nova-motion" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <div class="footer-start">
+                <p class="footer-title">Start a project</p>
+                <p>Tell us what should move, and we will reply with a first idea.</p>
+                <a class="btn" href="/contact/">contact</a>
+            </div>
+        </div>
+        <div class="footer-line"></div>
+        <div class="footer-wrapper">
+            <div class="policy-div">
+                <p>© 2026 Nova Motion</p>
+                <a href="/privacy/">Privacy policy</a>
+            </div>
+            <p>A concept studio, designed and built by Aleksandar.</p>
+        </div>
+    </footer>
+</body>
+</html>
