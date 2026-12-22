@@ -3,337 +3,207 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nova Motion</title>
+    <title>Nova Motion | Motion design studio for the web</title>
+    <meta name="description" content="Nova Motion is a concept animation studio for landing animations, brand motion and interactive prototypes.">
+    <link rel="canonical" href="https://novamotion.netlify.app/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Nova Motion | Motion design studio for the web">
+    <meta property="og:description" content="Nova Motion is a concept animation studio for landing animations, brand motion and interactive prototypes.">
+    <meta property="og:image" content="https://novamotion.netlify.app/assets/images/og-cover.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#0A0A0A">
     <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Space+Grotesk:wght@300..700&display=swap">
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/home.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
+    <script src="/js/script.js" defer></script>
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-   <!--Navbar--> 
-    <div class="navbar">
-        <div class="logo">
-            <img src="assets/images/logo.svg" alt="logo">
-            <p>.Nova Motion</p>
-        </div>
-        <div class="nav-links">
-            <ul><a href="">.studio</a></ul>
-            <ul><a href="">.work</a></ul>
-            <ul><a href="/">.process</a></ul>
-            <button class="btn" id="contact-btn">contact</button>
-        </div>
-    </div>
-    <div id="smooth-wrapper">
-        <div id="smooth-content">
-    <!--hero--> 
-        <div class="hero">
-            <div class="container">
-                <div class="blobs">
-                    <div class="blob" id="blob-1"></div>
-                    <div class="blob" id="blob-2"></div>
-                    <div class="blob" id="blob-3"></div>
-                </div>
+    <header class="navbar">
+        <a class="logo" href="/" aria-label="Nova Motion, home">
+            <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+            <span>.Nova Motion</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="nav-links" id="site-nav" aria-label="Main">
+            <a href="/studio/">.studio</a>
+            <a href="/work/">.work</a>
+            <a href="/process/">.process</a>
+            <a class="btn" href="/contact/">contact</a>
+        </nav>
+    </header>
 
-                <div class="hero-content">
-                    <div class="logo">
-                        <img src="assets/images/logo.svg" alt="logo">
-                        <p>.Nova Motion</p>
-                    </div>
-                    <h1>
-                        .we bring motion to life
-                    </h1>
-                    <p id="hero-p">
-                        A creative animation studio crafting immersive digital experience.
-                    </p>
-                    <button class="btn" id="hero-btn">explore</button>
-                </div>
+    <main id="main">
+        <section class="hero">
+            <div class="blobs" aria-hidden="true">
+                <div class="blob blob-1"></div>
+                <div class="blob blob-2"></div>
+                <div class="blob blob-3"></div>
             </div>
-        </div>
-
-
-        <div class="motion-section">
-            <div class="container">
-                <div class="motion-content">
-                    <video id="motion-video" data-video="motion" poster="/assets/videos/motion-poster.webp" preload="none" loop muted playsinline></video>
-                    <div class="motion-text">
-                        <div class="logo-and-section">
-                            <img src="assets/images/logo.svg" alt="logo">
-                            <h4>.motion</h4>
-                        </div>
-                        <h2 id="motion-h2">
-                            <span class="shine">.design that moves beyond imagination</span>
-                        </h2>
-                        <p id="motion-p">Nova Motion creates visual narratives that breathe life into every frame. We believe animation is more than movement: it's storytelling without words.</p>
-                        <button class="btn">learn more</button>
-                    </div>
+            <div class="container" data-intro>
+                <div class="logo">
+                    <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+                    <span>.Nova Motion</span>
                 </div>
+                <h1>.we bring motion to life</h1>
+                <p class="hero-p">A creative animation studio crafting immersive digital experiences.</p>
+                <a class="btn" href="/work/">explore</a>
             </div>
+        </section>
 
-            <div class="background-petals">
-                <svg class="petals" id="petal-1" width="142" height="189" viewBox="0 0 142 189" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <g filter="url(#filter0_f_439_280)">
-                    <path d="M48.3427 160.994C58.0043 165.459 78.6347 166.665 83.8637 135.767C91.201 124.383 107.148 94.8295 112.237 67.6828C118.597 33.7494 117.506 36.3679 94.1512 26.7994C75.4673 19.1445 64.8533 48.2947 71.1565 52.3726C65.2201 62.2615 51.6021 77.5855 44.6213 59.7707C37.6405 41.9559 28.9597 73.5263 25.4919 91.5384L48.3427 160.994Z" fill="url(#paint0_linear_439_280)"/>
-                    <path d="M48.3427 160.994C58.0043 165.459 78.6347 166.665 83.8637 135.767C91.201 124.383 107.148 94.8295 112.237 67.6828C118.597 33.7494 117.506 36.3679 94.1512 26.7994C75.4673 19.1445 64.8533 48.2947 71.1565 52.3726C65.2201 62.2615 51.6021 77.5855 44.6213 59.7707C37.6405 41.9559 28.9597 73.5263 25.4919 91.5384L48.3427 160.994Z" stroke="black"/>
-                    </g>
-                    <defs>
-                    <filter id="filter0_f_439_280" x="0" y="0" width="141.043" height="188.879" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                    <feFlood flood-opacity="0" result="BackgroundImageFix"/>
-                    <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-                    <feGaussianBlur stdDeviation="12.5" result="effect1_foregroundBlur_439_280"/>
-                    </filter>
-                    <linearGradient id="paint0_linear_439_280" x1="125.733" y1="63.8396" x2="25.0647" y2="108.372" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#00FFFF"/>
-                    <stop offset="0.653846" stop-color="#7B2FF7"/>
-                    <stop offset="1" stop-color="#F107A3"/>
-                    </linearGradient>
-                    </defs>
-                </svg>
-
-                <svg class="petals" id="petal-2" width="142" height="189" viewBox="0 0 142 189" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <g filter="url(#filter0_f_439_280)">
-                    <path d="M48.3427 160.994C58.0043 165.459 78.6347 166.665 83.8637 135.767C91.201 124.383 107.148 94.8295 112.237 67.6828C118.597 33.7494 117.506 36.3679 94.1512 26.7994C75.4673 19.1445 64.8533 48.2947 71.1565 52.3726C65.2201 62.2615 51.6021 77.5855 44.6213 59.7707C37.6405 41.9559 28.9597 73.5263 25.4919 91.5384L48.3427 160.994Z" fill="url(#paint0_linear_439_280)"/>
-                    <path d="M48.3427 160.994C58.0043 165.459 78.6347 166.665 83.8637 135.767C91.201 124.383 107.148 94.8295 112.237 67.6828C118.597 33.7494 117.506 36.3679 94.1512 26.7994C75.4673 19.1445 64.8533 48.2947 71.1565 52.3726C65.2201 62.2615 51.6021 77.5855 44.6213 59.7707C37.6405 41.9559 28.9597 73.5263 25.4919 91.5384L48.3427 160.994Z" stroke="black"/>
-                    </g>
-                    <defs>
-                    <filter id="filter0_f_439_280" x="0" y="0" width="141.043" height="188.879" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                    <feFlood flood-opacity="0" result="BackgroundImageFix"/>
-                    <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-                    <feGaussianBlur stdDeviation="12.5" result="effect1_foregroundBlur_439_280"/>
-                    </filter>
-                    <linearGradient id="paint0_linear_439_280" x1="125.733" y1="63.8396" x2="25.0647" y2="108.372" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#00FFFF"/>
-                    <stop offset="0.653846" stop-color="#7B2FF7"/>
-                    <stop offset="1" stop-color="#F107A3"/>
-                    </linearGradient>
-                    </defs>
-                </svg>
-
-                <svg class="petals" id="petal-3" width="142" height="189" viewBox="0 0 142 189" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <g filter="url(#filter0_f_439_280)">
-                    <path d="M48.3427 160.994C58.0043 165.459 78.6347 166.665 83.8637 135.767C91.201 124.383 107.148 94.8295 112.237 67.6828C118.597 33.7494 117.506 36.3679 94.1512 26.7994C75.4673 19.1445 64.8533 48.2947 71.1565 52.3726C65.2201 62.2615 51.6021 77.5855 44.6213 59.7707C37.6405 41.9559 28.9597 73.5263 25.4919 91.5384L48.3427 160.994Z" fill="url(#paint0_linear_439_280)"/>
-                    <path d="M48.3427 160.994C58.0043 165.459 78.6347 166.665 83.8637 135.767C91.201 124.383 107.148 94.8295 112.237 67.6828C118.597 33.7494 117.506 36.3679 94.1512 26.7994C75.4673 19.1445 64.8533 48.2947 71.1565 52.3726C65.2201 62.2615 51.6021 77.5855 44.6213 59.7707C37.6405 41.9559 28.9597 73.5263 25.4919 91.5384L48.3427 160.994Z" stroke="black"/>
-                    </g>
-                    <defs>
-                    <filter id="filter0_f_439_280" x="0" y="0" width="141.043" height="188.879" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                    <feFlood flood-opacity="0" result="BackgroundImageFix"/>
-                    <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-                    <feGaussianBlur stdDeviation="12.5" result="effect1_foregroundBlur_439_280"/>
-                    </filter>
-                    <linearGradient id="paint0_linear_439_280" x1="125.733" y1="63.8396" x2="25.0647" y2="108.372" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#00FFFF"/>
-                    <stop offset="0.653846" stop-color="#7B2FF7"/>
-                    <stop offset="1" stop-color="#F107A3"/>
-                    </linearGradient>
-                    </defs>
-                </svg>
-
-                <svg class="petals" id="petal-4" width="142" height="189" viewBox="0 0 142 189" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <g filter="url(#filter0_f_439_280)">
-                    <path d="M48.3427 160.994C58.0043 165.459 78.6347 166.665 83.8637 135.767C91.201 124.383 107.148 94.8295 112.237 67.6828C118.597 33.7494 117.506 36.3679 94.1512 26.7994C75.4673 19.1445 64.8533 48.2947 71.1565 52.3726C65.2201 62.2615 51.6021 77.5855 44.6213 59.7707C37.6405 41.9559 28.9597 73.5263 25.4919 91.5384L48.3427 160.994Z" fill="url(#paint0_linear_439_280)"/>
-                    <path d="M48.3427 160.994C58.0043 165.459 78.6347 166.665 83.8637 135.767C91.201 124.383 107.148 94.8295 112.237 67.6828C118.597 33.7494 117.506 36.3679 94.1512 26.7994C75.4673 19.1445 64.8533 48.2947 71.1565 52.3726C65.2201 62.2615 51.6021 77.5855 44.6213 59.7707C37.6405 41.9559 28.9597 73.5263 25.4919 91.5384L48.3427 160.994Z" stroke="black"/>
-                    </g>
-                    <defs>
-                    <filter id="filter0_f_439_280" x="0" y="0" width="141.043" height="188.879" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                    <feFlood flood-opacity="0" result="BackgroundImageFix"/>
-                    <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-                    <feGaussianBlur stdDeviation="12.5" result="effect1_foregroundBlur_439_280"/>
-                    </filter>
-                    <linearGradient id="paint0_linear_439_280" x1="125.733" y1="63.8396" x2="25.0647" y2="108.372" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#00FFFF"/>
-                    <stop offset="0.653846" stop-color="#7B2FF7"/>
-                    <stop offset="1" stop-color="#F107A3"/>
-                    </linearGradient>
-                    </defs>
-                </svg>
+        <section class="section motion-section">
+            <div class="background-petals" aria-hidden="true">
+                <img class="petal" src="/assets/images/petal.svg" width="142" height="189" alt="">
+                <img class="petal" src="/assets/images/petal.svg" width="142" height="189" alt="">
+                <img class="petal" src="/assets/images/petal.svg" width="142" height="189" alt="">
+                <img class="petal" src="/assets/images/petal.svg" width="142" height="189" alt="">
             </div>
-        </div>
-
-        <div class="craft-section">
-            <svg  class="Line" id="green-line" width="1440" height="656" viewBox="0 0 1440 656" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <g filter="url(#filter0_f_452_91)">
-                <path class="animated-line" d="M-44.8716 35.1186C243.438 502.791 585.405 608.24 1456.13 569.619" stroke="#0F6951" stroke-width="5"/>
-                <path class="animated-line" d="M-42.1372 45.6186C246.172 513.291 588.139 618.74 1458.86 580.119" stroke="#04883D" stroke-width="5"/>
-                <path class="animated-line" d="M-48.978 29.6186C239.331 497.291 581.298 602.74 1452.02 564.119" stroke="#BBCB80" stroke-width="5"/>
-                <path class="animated-line" d="M-46.2383 40.1186C242.071 507.791 584.038 613.24 1454.76 574.619" stroke="#0D521B" stroke-width="5"/>
-                <path class="animated-line" d="M-43.6465 22.9343C233.459 503.463 582.563 624.618 1485.42 626.298" stroke="#013C24" stroke-width="5"/>
-                <path class="animated-line" d="M-41.2915 33.5501C235.814 514.079 584.918 635.234 1487.78 636.914" stroke="#0B3830" stroke-width="5"/>
-                <path class="animated-line" d="M-47.6387 17.2501C229.467 497.779 578.571 618.934 1481.43 620.614" stroke="#074735" stroke-width="5"/>
-                <path class="animated-line" d="M-45.2891 27.866C231.817 508.395 580.921 629.55 1483.78 631.23" stroke="#C9E8B2" stroke-width="5"/>
-                </g>
-                <defs>
-                <filter id="filter0_f_452_91" x="-67.106" y="0" width="1570.89" height="655.414" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                <feFlood flood-opacity="0" result="BackgroundImageFix"/>
-                <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-                <feGaussianBlur stdDeviation="8" result="effect1_foregroundBlur_452_91"/>
-                </filter>
-                </defs>
-            </svg>
-            <div class="container">
-                <div class="section-content">
+            <div class="container motion-content">
+                <video data-video="motion" poster="/assets/videos/motion-poster.webp" preload="none" width="1280" height="720" loop muted playsinline aria-label="Green ribbons of light flowing around a curve"></video>
+                <div class="motion-text" data-reveal="right">
                     <div class="logo-and-section">
-                        <img src="assets/images/logo.svg" alt="logo">
-                        <h4>.craft</h4>
+                        <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+                        <span>.motion</span>
                     </div>
-                    <h2><span class="shine">.our creative approach</span></h2>
+                    <h2 class="shine">.design that moves beyond imagination</h2>
+                    <p>Nova Motion creates visual narratives that breathe life into every frame. We believe animation is more than movement: it's storytelling without words.</p>
+                    <a class="btn" href="/studio/">learn more</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section craft-section">
+            <div class="line" aria-hidden="true"><img src="/assets/images/line-green.svg" width="1440" height="656" alt=""></div>
+            <div class="container">
+                <div class="section-content" data-reveal>
+                    <div class="logo-and-section">
+                        <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+                        <span>.craft</span>
+                    </div>
+                    <h2 class="shine">.our creative approach</h2>
                     <p class="content-p">Transforming complex ideas into visual experiences that communicate and inspire.</p>
                 </div>
-
-                <div class="craft-cards">
-                    <div class="card">
-                        <img src="/assets/images/card-landing-960.webp" srcset="/assets/images/card-landing-480.webp 480w, /assets/images/card-landing-960.webp 960w" sizes="324px" width="960" height="540" loading="lazy" alt="Blue and violet light over a glowing grid">
+                <div class="cards" data-stagger>
+                    <a class="card" href="/work/prism/">
+                        <span class="frame"><img src="/assets/images/card-landing-960.webp" srcset="/assets/images/card-landing-480.webp 480w, /assets/images/card-landing-960.webp 960w" sizes="324px" width="960" height="540" loading="lazy" alt="Blue and violet light over a glowing grid"></span>
                         <h3>landing animations</h3>
                         <p>Seamless entry points that capture attention instantly.</p>
-                    </div>
-                    <div class="card">
-                        <img src="/assets/images/card-brand-960.webp" srcset="/assets/images/card-brand-480.webp 480w, /assets/images/card-brand-960.webp 960w" sizes="324px" width="960" height="539" loading="lazy" alt="Cyan light trails forming rings">
+                    </a>
+                    <a class="card" href="/work/orbit/">
+                        <span class="frame"><img src="/assets/images/card-brand-960.webp" srcset="/assets/images/card-brand-480.webp 480w, /assets/images/card-brand-960.webp 960w" sizes="324px" width="960" height="539" loading="lazy" alt="Cyan light trails forming rings"></span>
                         <h3>brand motion</h3>
                         <p>Logos, type and color that move with one clear personality.</p>
-                    </div>
-                    <div class="card">
-                        <img src="/assets/images/card-prototype-960.webp" srcset="/assets/images/card-prototype-480.webp 480w, /assets/images/card-prototype-960.webp 960w" sizes="324px" width="960" height="640" loading="lazy" alt="Dark control interface with teal outlines">
+                    </a>
+                    <a class="card" href="/work/console/">
+                        <span class="frame"><img src="/assets/images/card-prototype-960.webp" srcset="/assets/images/card-prototype-480.webp 480w, /assets/images/card-prototype-960.webp 960w" sizes="324px" width="960" height="640" loading="lazy" alt="Dark control interface with teal outlines"></span>
                         <h3>interactive prototypes</h3>
                         <p>Clickable motion that lets you feel an idea before it is built.</p>
-                    </div>
+                    </a>
                 </div>
-                <button class="btn">contact</button>
-            </div>   
-        </div>
+                <a class="btn" href="/work/">see the work</a>
+            </div>
+        </section>
 
-        <div class="process-section">
-            <svg class="Line" width="1431" height="656" viewBox="0 0 1431 656" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <g filter="url(#filter0_f_452_213)">
-                <path class="animated-line" d="M1552.57 620.295C1250.96 152.622 893.205 47.173 -17.7044 85.7946" stroke="#260F69" stroke-width="5"/>
-                <path class="animated-line" d="M1549.71 609.795C1248.1 142.122 890.345 36.673 -20.5646 75.2946" stroke="#7B2FF7" stroke-width="5"/>
-                <path class="animated-line" d="M1556.87 625.795C1255.25 158.122 897.501 52.673 -13.4083 91.2946" stroke="#808BCB" stroke-width="5"/>
-                <path class="animated-line" d="M1554 615.295C1252.39 147.622 894.635 42.173 -16.2743 80.7946" stroke="#520D4B" stroke-width="5"/>
-                <path class="animated-line" d="M1551.29 632.479C1261.4 151.95 896.178 30.7953 -48.3516 29.1154" stroke="#A200FF" stroke-width="5"/>
-                <path class="animated-line" d="M1548.83 621.863C1258.93 141.334 893.714 20.1793 -50.8157 18.4995" stroke="#15836F" stroke-width="5"/>
-                <path class="animated-line" d="M1555.47 638.163C1265.57 157.634 900.354 36.4794 -44.1753 34.7995" stroke="#070947" stroke-width="5"/>
-                <path class="animated-line" d="M1553.01 627.547C1263.11 147.018 897.896 25.8636 -46.6336 24.1838" stroke="#B2E8E5" stroke-width="5"/>
-                </g>
-                <defs>
-                <filter id="filter0_f_452_213" x="-66.8325" y="0" width="1641.8" height="655.462" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                <feFlood flood-opacity="0" result="BackgroundImageFix"/>
-                <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-                <feGaussianBlur stdDeviation="8" result="effect1_foregroundBlur_452_213"/>
-                </filter>
-                </defs>
-            </svg>
+        <section class="section process-section">
+            <div class="line" data-from="right" aria-hidden="true"><img src="/assets/images/line-purple.svg" width="1431" height="656" alt=""></div>
             <div class="container">
-                <div class="section-content">
+                <div class="section-content" data-reveal>
                     <div class="logo-and-section">
-                        <img src="assets/images/logo.svg" alt="logo">
-                        <h4>.process</h4>
+                        <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+                        <span>.process</span>
                     </div>
-                    <h2 id="process-h2"><span class="shine">.the motion process</span></h2>
-                    <p class="content-p" id="process-p">Every project is a journey from concept to cinematic reality. We blend creativity with technical precision.</p>
+                    <h2 class="shine">.the motion process</h2>
+                    <p class="content-p">Every project is a journey from concept to cinematic reality. We blend creativity with technical precision.</p>
                     <div class="buttons-wrapper">
-                        <button class="btn">contact</button>
-                        <button class="btn" id="insights">Insights ></button>
+                        <a class="btn" href="/contact/">contact</a>
+                        <a class="btn btn-plain" href="/process/">see the process &gt;</a>
                     </div>
                 </div>
                 <div class="process-wrapper">
-                    <div class="process-step step-1">
-                      <p>01 concept</p>
+                    <div class="process-step step-1 frame" data-parallax="80">
+                        <img src="/assets/images/process-concept-960.webp" srcset="/assets/images/process-concept-480.webp 480w, /assets/images/process-concept-960.webp 960w" sizes="(max-width: 768px) 100vw, 832px" width="960" height="692" loading="lazy" alt="Circular burst of cyan and magenta lines">
+                        <p>01 concept</p>
                     </div>
-                    <div class="process-step step-2">
-                      <p>02 design</p>
+                    <div class="process-step step-2 frame" data-parallax="160">
+                        <img src="/assets/images/process-design-960.webp" srcset="/assets/images/process-design-480.webp 480w, /assets/images/process-design-960.webp 960w" sizes="(max-width: 768px) 100vw, 460px" width="960" height="960" loading="lazy" alt="Neon wireframe of a web page">
+                        <p>02 design</p>
                     </div>
-                    <div class="process-step step-3">
-                      <p>03 refine</p>
+                    <div class="process-step step-3 frame" data-parallax="240">
+                        <img src="/assets/images/process-refine-477.webp" srcset="/assets/images/process-refine-477.webp 477w" sizes="(max-width: 768px) 100vw, 330px" width="477" height="358" loading="lazy" alt="Violet light over flowing teal contour lines">
+                        <p>03 refine</p>
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <div class="cta-section">
-            <div class="particle-field"></div>
-            <div class="container">
-                <div class="cta-text">
-                <h2 id="cta-h2">let's create something breathtaking</h2>
-                <p>Ready to transform your vision into a powerful visual narrative? We’re here to make it happen.</p>
+        <section class="cta-section">
+            <div class="particle-field" aria-hidden="true"></div>
+            <div class="container" data-reveal>
+                <h2>let's create something breathtaking</h2>
+                <p>Ready to transform your vision into a powerful visual narrative? We're here to make it happen.</p>
                 <div class="buttons-wrapper">
-                    <button class="btn">start project</button>
-                    <button class="btn" id="quote">get quote ></button>
-                </div>    
-                </div>      
+                    <a class="btn" href="/contact/">start project</a>
+                    <a class="btn btn-solid" href="/contact/?type=quote">get quote &gt;</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="closing-video">
+            <video data-video="closing" poster="/assets/videos/closing-poster.webp" preload="none" width="1280" height="720" loop muted playsinline aria-label="Pink strands of light weaving into a symmetrical shape"></video>
+            <h2 data-pulse>Made with motion &amp; precision. Nova Motion © 2026</h2>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="/" aria-label="Nova Motion, home">
+                    <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+                    <span>.Nova Motion</span>
+                </a>
+            </div>
+            <div class="links-wrapper">
+                <p class="footer-title">Company</p>
+                <a href="/studio/">Studio</a>
+                <a href="/studio/#services">Services</a>
+                <a href="/process/">Process</a>
+                <a href="/contact/">Contact</a>
+            </div>
+            <div class="links-wrapper">
+                <p class="footer-title">Work</p>
+                <a href="/work/">All work</a>
+                <a href="/work/prism/">Prism</a>
+                <a href="/work/orbit/">Orbit</a>
+                <a href="/work/console/">Console</a>
+            </div>
+            <div class="links-wrapper">
+                <p class="footer-title">Connect</p>
+                <a href="mailto:hello@novamotion.example">Email</a>
+                <a href="https://github.com/Se9z11/nova-motion" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <div class="footer-start">
+                <p class="footer-title">Start a project</p>
+                <p>Tell us what should move, and we will reply with a first idea.</p>
+                <a class="btn" href="/contact/">contact</a>
             </div>
         </div>
-
-
-        <div class="NovaMotion-video">
-            <video id="Nova-video" data-video="closing" poster="/assets/videos/closing-poster.webp" preload="none" loop muted playsinline></video>
-            <h2>Made with motion & precision. Nova Motion © 2025</h2>
+        <div class="footer-line"></div>
+        <div class="footer-wrapper">
+            <div class="policy-div">
+                <p>© 2026 Nova Motion</p>
+                <a href="/privacy/">Privacy policy</a>
+            </div>
+            <p>A concept studio, designed and built by Aleksandar.</p>
         </div>
-
-
-        <footer>
-                <div class="footer-grid">
-                    <div class="logo">
-                        <div class="logo-and-section">
-                            <img src="assets/images/logo.svg" alt="logo">
-                            <h4>.Nova Motion</h4>
-                        </div>
-                    </div>
-                    <div class="links-wrapper" id="nova-links">
-                        <h5>Company</h5>
-                        <a href="">About</a>
-                        <a href="">Work</a>
-                        <a href="">Services</a>
-                        <a href="">Contact</a>
-                        <a href="">Careers</a>
-                    </div>
-                    <div class="links-wrapper" id="resources">
-                        <h5>Resources</h5>
-                        <a href="">Blog</a>
-                        <a href="">Case studies</a>
-                        <a href="">Guides</a>
-                        <a href="">Tutorials</a>
-                        <a href="">Community</a>
-                    </div>
-                    <div class="links-wrapper" id="connect">
-                        <h5>Connect</h5>
-                        <a href="">Social media</a>
-                        <a href="">Linkedin</a>
-                        <a href="">Instagram</a>
-                        <a href="">X</a>
-                        <a href="">Behance</a>
-                    </div>
-                    <div class="subscribe">
-                        <h5>Subscribe</h5>
-                        <p>Stay informed about our latest motion design innovations and creative breakthroughs.</p>
-                        <div class="subscribe-input">
-                            <input type="email" id="email">
-                            <button class="btn">submit</button>
-                        </div>
-                        <p id="small-text">By subscribing, you agree to our privacy policy and email communications.</p>
-                    </div>
-                </div>
-                <div class="bottom-content-line">
-                    <div class="footer-line"></div>
-                    <div class="footer-wrapper">
-                        <div class="policy-div">
-                            <p>© 2025 Nova Motion. All rights reserved.</p>
-                            <a href="">Privacy policy</a>
-                            <a href="">Terms of service</a>
-                            <a href="">Cookie settings</a>
-                        </div>
-                        <div class="icons-div">
-                            <a href="#"><img src="assets/images/Facebook.svg" alt="facebook"></a>
-                            <a href="#"><img src="assets/images/Instagram.svg" alt="instagram"></a>
-                            <a href="#"><img src="assets/images/X.svg" alt="x"></a>
-                            <a href="#"><img src="assets/images/LinkedIn.svg" alt="linkedin"></a>
-                            <a href="#"><img src="assets/images/Youtube.svg" alt="youtube"></a>
-                        </div>
-                    </div>
-                </div>
-        </div>
-    </div>
     </footer>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollSmoother.min.js"></script>
-
-    <script src="js/script.js"></script>
-
 </body>
 </html>
