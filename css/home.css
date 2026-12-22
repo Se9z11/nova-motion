@@ -1,0 +1,150 @@
+/* Home page */
+
+.hero{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 102px 120px;
+}
+
+.hero .container{
+    width: 100%;
+}
+
+.hero-p{
+    font-size: 28px;
+    max-width: 480px;
+    margin-bottom: 32px;
+}
+
+/*-- Motion --*/
+
+.motion-content{
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+}
+
+.motion-content video{
+    flex: 1 1 626px;
+    min-width: 0;
+    max-width: 626px;
+    height: auto;
+    aspect-ratio: 626 / 354;
+    object-fit: cover;
+    border: 1px solid white;
+}
+
+.motion-text{
+    flex: 1 1 500px;
+    max-width: 516px;
+    padding: 0 0 16px 16px;
+}
+
+.motion-text p{
+    margin-bottom: 24px;
+}
+
+/*-- Craft --*/
+
+.craft-section .container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/*-- Process --*/
+
+.process-wrapper{
+    position: relative;
+    height: 646px;
+    margin-top: 64px;
+}
+
+.process-step{
+    position: absolute;
+}
+
+.process-step p{
+    position: absolute;
+    bottom: 0;
+    left: 4%;
+    font-family: var(--font-display);
+    font-size: 48px;
+}
+
+.step-1{ width: 64%; height: 600px; top: 0; left: 18%; }
+.step-2{ width: 27%; height: 460px; right: 10%; top: 30%; }
+.step-3{ width: 25.4%; height: 246px; left: 5%; bottom: 25%; }
+
+/*-- Closing video --*/
+
+.closing-video{
+    position: relative;
+}
+
+.closing-video video{
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.closing-video h2{
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 40px;
+    margin: 0;
+    padding: 0 32px;
+    text-align: center;
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
+}
+
+@media (max-width: 1100px){
+    .process-step p{ font-size: 32px; left: 12px; bottom: 8px; }
+}
+
+@media (max-width: 768px){
+    .hero{
+        min-height: 0;
+        padding: 128px 24px 72px;
+        text-align: center;
+    }
+
+    .hero .logo{ justify-content: center; }
+    .hero-p{ max-width: none; font-size: 18px; margin-bottom: 24px; }
+    .hero .btn{ width: 100%; max-width: 420px; }
+
+    .motion-content{ flex-direction: column; align-items: center; }
+    .motion-content video{ flex: none; width: 100%; max-width: none; }
+    .motion-text{ flex: none; max-width: none; padding: 0 16px; text-align: center; }
+    .motion-text .logo-and-section{ justify-content: center; }
+
+    .process-wrapper{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+        height: auto;
+        margin-top: 32px;
+    }
+
+    .process-step{
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 100 / 65;
+    }
+
+    .process-step p{ font-size: 28px; }
+    .closing-video h2{ font-size: 20px; bottom: 16px; }
+}
