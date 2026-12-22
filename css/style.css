@@ -98,16 +98,18 @@ h1{
     font-family: var(--font-display);
     font-optical-sizing: auto;
     font-weight: 600;
-    font-size: clamp(56px, 6.67vw, 96px);
-    line-height: 120%;
-    margin: 12px 0 28px;
+    font-size: clamp(56px, 8vw, 132px);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    margin: 20px 0 32px;
 }
 
 h2{
     font-family: var(--font-display);
     font-weight: 300;
-    font-size: 48px;
-    line-height: 120%;
+    font-size: clamp(40px, 4.6vw, 72px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
     margin: 26px 0 32px;
 }
 
@@ -403,18 +405,23 @@ h1, h2{
     line-height: 150%;
 }
 
+p > .label{
+    margin-right: 6px;
+}
+
 /* hero of every page except home */
 .page-hero{
     position: relative;
     display: flex;
     align-items: flex-end;
     box-sizing: border-box;
-    min-height: 620px;
-    padding: 180px 0 64px;
+    min-height: 82vh;
+    min-height: 82svh;
+    padding: 180px 0 72px;
 }
 
 .page-hero h1{
-    max-width: 1000px;
+    max-width: 9.5em;
 }
 
 /*-- Cards --*/
@@ -637,7 +644,11 @@ a.card:hover .frame img{
 }
 
 .cta-section h2{
-    font-size: 64px;
+    font-size: clamp(44px, 7vw, 112px);
+    line-height: 1.04;
+    max-width: 10em;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .cta-section p{
@@ -833,8 +844,8 @@ footer{
         width: calc(100% - 32px);
     }
 
-    h1{ font-size: 42px; margin-bottom: 16px; }
-    h2{ font-size: 32px; text-align: center; }
+    h1{ font-size: clamp(44px, 13.5vw, 88px); margin-bottom: 16px; }
+    h2{ font-size: 34px; text-align: center; }
     h3{ font-size: 22px; }
     p{ font-size: 16px; }
     .lead{ font-size: 18px; }
@@ -844,19 +855,8 @@ footer{
     }
 
     .page-hero{
-        min-height: 0;
-        padding: 128px 0 48px;
-        text-align: center;
-    }
-
-    .page-hero .logo-and-section,
-    .page-hero .buttons-wrapper{
-        justify-content: center;
-    }
-
-    .page-hero .lead{
-        margin-left: auto;
-        margin-right: auto;
+        min-height: 74svh;
+        padding: 128px 0 40px;
     }
 
     .btn{
@@ -920,7 +920,7 @@ footer{
     }
 
     .cta-section h2{
-        font-size: 32px;
+        font-size: 44px;
     }
 
     .cta-section .btn{
