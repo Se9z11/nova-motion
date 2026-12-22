@@ -324,8 +324,9 @@ p{
 
 .cards{
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 40px;
+    width: 100%;
     margin: 64px 0 32px;
 }
 
@@ -692,7 +693,7 @@ footer{
     }
 
     .cards{
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 24px;
         margin-top: 48px;
     }
