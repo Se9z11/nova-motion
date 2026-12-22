@@ -61,7 +61,146 @@
             </div>
         </section>
 
-        <!-- PAGE CONTENT -->
+        <article class="note">
+            <div class="container">
+                <section class="note-part">
+                    <p class="note-meta"><span>4 minute read</span><span>December 2026</span></p>
+                    <div class="prose">
+                        <p>Phones and computers have a setting that asks for less movement. Some people turn it on because large movement makes them dizzy or sick. Others find it hard to read next to something that will not sit still. The browser passes the wish on to us as one media query, <code>prefers-reduced-motion</code>.</p>
+                        <p>It is tempting to treat this as an off switch and never look at the result. We treat it as a second version of the design. It has the same words, the same pictures and the same buttons, and it has to look finished while nothing moves.</p>
+                    </div>
+                </section>
+                <figure class="note-figure figure-mini">
+                    <div class="panels">
+                        <div class="panel-side"><div class="mini mini-live" data-clip aria-hidden="true">
+                                <div class="mini-light"><img src="/assets/images/note-less-motion.webp" srcset="/assets/images/note-less-motion-640.webp 640w, /assets/images/note-less-motion.webp 1600w" sizes="(max-width: 768px) 100vw, 630px" width="1600" height="900" loading="lazy" alt=""></div>
+                                <div class="mini-nav"><i></i><span></span><span></span><span></span></div>
+                                <div class="mini-title"><div><span>.a page with</span></div><div><span>something to say</span></div></div>
+                                <p class="mini-text">Every word is here in both versions.</p>
+                                <b class="mini-btn">read on</b>
+                                <div class="mini-pics"><div><img src="/assets/images/note-light-lines.webp" srcset="/assets/images/note-light-lines-640.webp 640w, /assets/images/note-light-lines.webp 1600w" sizes="200px" width="1600" height="900" loading="lazy" alt=""></div><div><img src="/assets/images/note-timing.webp" srcset="/assets/images/note-timing-640.webp 640w, /assets/images/note-timing.webp 1600w" sizes="200px" width="1600" height="900" loading="lazy" alt=""></div></div>
+                            </div><p><strong>no preference</strong> the page performs</p></div>
+                        <div class="panel-side"><div class="mini mini-still" data-clip aria-hidden="true">
+                                <div class="mini-light"><img src="/assets/images/note-less-motion.webp" srcset="/assets/images/note-less-motion-640.webp 640w, /assets/images/note-less-motion.webp 1600w" sizes="(max-width: 768px) 100vw, 630px" width="1600" height="900" loading="lazy" alt=""></div>
+                                <div class="mini-nav"><i></i><span></span><span></span><span></span></div>
+                                <div class="mini-title"><div><span>.a page with</span></div><div><span>something to say</span></div></div>
+                                <p class="mini-text">Every word is here in both versions.</p>
+                                <b class="mini-btn">read on</b>
+                                <div class="mini-pics"><div><img src="/assets/images/note-light-lines.webp" srcset="/assets/images/note-light-lines-640.webp 640w, /assets/images/note-light-lines.webp 1600w" sizes="200px" width="1600" height="900" loading="lazy" alt=""></div><div><img src="/assets/images/note-timing.webp" srcset="/assets/images/note-timing-640.webp 640w, /assets/images/note-timing.webp 1600w" sizes="200px" width="1600" height="900" loading="lazy" alt=""></div></div>
+                            </div><p><strong>less motion</strong> the page is ready</p></div>
+                    </div>
+                    <div class="figure-bar">
+                        <figcaption>One small page, twice. Turn the movement off and both sides are the same design.</figcaption>
+                        <div class="figure-controls"><button class="btn js-mini" type="button" aria-pressed="false">movement: off</button></div>
+                    </div>
+                </figure><section class="note-part">
+                    <h2 data-split>.start from the finished page</h2>
+                    <div class="prose">
+                        <p>If the script never loads, everything on this site is still visible. The HTML and CSS describe the finished page. Animation comes later: it moves a title away from its place for a moment, then brings it home.</p>
+                        <p>That order makes the quiet version easy. There is nothing to undo, because we never begin. All the shared animations live inside one function, and its first line is a way out.</p>
+                        <div class="note-code">
+                        <p class="code-name">js/script.js</p>
+                        <pre data-clip tabindex="0" role="region" aria-label="Code that leaves early when less motion is requested"><code>gsap.matchMedia().add({
+  motion: "(prefers-reduced-motion: no-preference)",
+  phone: "(max-width: 768px)",
+  mouse: "(hover: hover) and (pointer: fine)"
+}, ({ conditions }) =&gt; {
+  if (!conditions.motion) return;
+
+  // ...every animation follows here</code></pre>
+                        </div>
+                        <p><code>gsap.matchMedia</code> keeps listening while the page is open. If somebody changes the setting halfway through, it stops the shared animations and puts everything back where the CSS had it.</p>
+                    </div>
+                </section>
+                <section class="note-part">
+                    <h2 data-split>.what changes on this site</h2>
+                    <div class="prose">
+                        <p>We went through our own code and wrote down what a visitor really gets.</p>
+                    </div>
+                </section>
+                <div class="note-table"><table>
+                    <caption class="visually-hidden">What each part of the site does with and without motion</caption>
+                    <thead><tr><th scope="col">part</th><th scope="col">with motion</th><th scope="col">with less motion</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">ribbons of light</th><td data-name="with motion">redrawn on every frame</td><td data-name="with less motion">one still frame, drawn again only if the window changes size</td></tr>
+                        <tr><th scope="row">videos</th><td data-name="with motion">load near the screen, then loop</td><td data-name="with less motion">never requested, the still picture stays</td></tr>
+                        <tr><th scope="row">titles and text</th><td data-name="with motion">rise into place as you scroll</td><td data-name="with less motion">already in place</td></tr>
+                        <tr><th scope="row">light lines</th><td data-name="with motion">drawn by your scroll</td><td data-name="with less motion">fully drawn from the start</td></tr>
+                        <tr><th scope="row">buttons</th><td data-name="with motion">lean toward the mouse</td><td data-name="with less motion">stay where they are, the glow appears at once</td></tr>
+                        <tr><th scope="row">changing pages</th><td data-name="with motion">old page lifts, new page rises</td><td data-name="with less motion">the next page simply opens</td></tr>
+                        <tr><th scope="row">menu bar</th><td data-name="with motion">slides away while you read down</td><td data-name="with less motion">still steps aside, without the slide</td></tr>
+                    </tbody>
+                </table></div><section class="note-part">
+                    <h2 data-split>.a video nobody asked for</h2>
+                    <div class="prose">
+                        <p>Pausing a video is not enough. A paused video may already have cost somebody their data. Our videos have no address in the HTML, only a name and a still picture. The script fills in the address when the video comes close to the screen, and only if movement is welcome.</p>
+                        <div class="note-code">
+                        <p class="code-name">js/script.js</p>
+                        <pre data-clip tabindex="0" role="region" aria-label="Code that loads videos only when motion is allowed"><code>if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.querySelectorAll("video[data-video]").forEach((video) =&gt; {
+    whileInView(video, () =&gt; {
+      if (!video.src) {
+        const size = window.innerWidth &lt;= 768 ? 640 : 1280;
+        video.src = `/assets/videos/${video.dataset.video}-${size}.mp4`;
+      }
+      video.play().catch(() =&gt; {});
+    }, () =&gt; video.pause());
+  });
+}</code></pre>
+                        </div>
+                        <p>So the quiet version is also the lighter one. There is one catch: this check runs once, while the page loads. Change the setting later and the videos follow after a refresh. The ribbons in the first screen listen all the time and stop at once.</p>
+                    </div>
+                </section>
+                <section class="note-part">
+                    <h2 data-split>.choose the still frame</h2>
+                    <div class="prose">
+                        <p>When an animation stops, it stops on one picture, and that picture is now the design. An entrance frozen at its first frame is an empty box. A loop frozen at random can look like a mistake.</p>
+                        <p>So we decide which frame people get. The videos show a poster. The light at the top of this page has its own clock, and the quiet version draws the ribbons once, at second twenty, when they are already spread across the screen. The light lines stay at the end of their move, fully drawn.</p>
+                    </div>
+                </section>
+                <section class="note-part">
+                    <h2 data-split>.less is not none</h2>
+                    <div class="prose">
+                        <p>The menu bar is the exception we kept on purpose. It still makes room when you read down the page, because that helps. It just does not slide.</p>
+                        <p>The figures in these notes follow the same idea. With less motion they never start by themselves, but the buttons still work. Pressing play is a clear request, and what moves is small and stays inside its frame.</p>
+                        <p>We also ask what the movement is for. In the note about timing, the movement is the lesson, so replay still plays. In the note about light lines, the zoom into the x-ray is only a nice way to get there, so with less motion it switches at once.</p>
+                    </div>
+                </section>
+                <section class="note-part">
+                    <h2 data-split>.a short checklist</h2>
+                    <div class="prose">
+                        <p>Chrome can imitate the setting: open the developer tools and look for it in the Rendering panel. Then go through the whole page once and ask:</p>
+                        <ul class="checks">
+                        <li>Is every word, picture and button there without scrolling back?</li>
+                        <li>Does anything still move that nobody asked to move?</li>
+                        <li>Are videos left alone, not just paused?</li>
+                        <li>Does each still frame look chosen, or caught halfway?</li>
+                        <li>Can you still tell what a button did after you press it?</li>
+                        </ul>
+                        <p>If the page feels unfinished with motion off, the problem was there before. Movement was hiding it. That is why we like to look at the quiet version early.</p>
+                    </div>
+                </section>
+            </div>
+        </article>
+
+        <section class="section">
+            <div class="container">
+                <div class="next-row" data-reveal>
+                    <div class="next-text">
+                        <p>next note</p>
+                        <h2><a href="/notes/timing/">.the same move, four feelings</a></h2>
+                        <p>One disc and one distance. Change the clock and it becomes a machine, a cup set down or a toy.</p>
+                        <span class="btn" aria-hidden="true">read note</span>
+                    </div>
+                    <div class="frame">
+                        <div class="cover cover-timing" data-clip>
+                            <img src="/assets/images/note-timing.webp" srcset="/assets/images/note-timing-640.webp 640w, /assets/images/note-timing.webp 1600w" sizes="(max-width: 768px) 100vw, 860px" width="1600" height="900" loading="lazy" alt="A white disc shown at eight moments of one move, over green light">
+                            <div class="cover-discs" aria-hidden="true"><i style="--a:0;--b:0;--i:0"></i><i style="--a:0.143;--b:0.46;--i:1"></i><i style="--a:0.286;--b:0.74;--i:2"></i><i style="--a:0.429;--b:0.893;--i:3"></i><i style="--a:0.571;--b:0.966;--i:4"></i><i style="--a:0.714;--b:0.993;--i:5"></i><i style="--a:0.857;--b:1;--i:6"></i><i style="--a:1;--b:1;--i:7"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer>
