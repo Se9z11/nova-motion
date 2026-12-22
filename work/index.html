@@ -16,11 +16,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Space+Grotesk:wght@300..700&display=swap">
+    <script>document.documentElement.classList.add("js")</script>
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/work.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js" defer></script>
     <script src="/js/script.js" defer></script>
+    <script src="/js/light.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -35,26 +38,24 @@
             <span></span>
         </button>
         <nav class="nav-links" id="site-nav" aria-label="Main">
-            <a href="/studio/">.studio</a>
             <a href="/work/" aria-current="page">.work</a>
+            <a href="/studio/">.studio</a>
             <a href="/process/">.process</a>
+            <a href="/lab/">.lab</a>
+            <a href="/notes/">.notes</a>
             <a class="btn" href="/contact/">contact</a>
         </nav>
     </header>
 
     <main id="main">
         <section class="page-hero">
-            <div class="blobs" aria-hidden="true">
-                <div class="blob blob-1"></div>
-                <div class="blob blob-2"></div>
-                <div class="blob blob-3"></div>
-            </div>
+            <canvas class="light" data-light="work" aria-hidden="true"></canvas>
             <div class="container" data-intro>
                 <div class="logo-and-section">
-                        <img src="/assets/images/logo.svg" width="59" height="23" alt="">
-                        <span>.work</span>
-                    </div>
-                <h1>.three ideas in motion</h1>
+                    <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+                    <span>.work</span>
+                </div>
+                <h1 data-split>.three ideas in motion</h1>
                 <p class="lead">Self-initiated concept projects, one for each thing we do. Every demo runs live in your browser.</p>
             </div>
         </section>
@@ -104,7 +105,7 @@
                         <img src="/assets/images/logo.svg" width="59" height="23" alt="">
                         <span>.why concepts</span>
                     </div>
-                    <h2 class="shine">.no client, no excuses</h2>
+                    <h2 data-split>.no client, no excuses</h2>
                     <p class="content-p">None of these brands exist. We made them up so the motion could be judged on its own, without borrowed logos or results we cannot show you.</p>
                     <p>Open one, slow down, scroll back. If something feels wrong, you will notice it, and so will we.</p>
                 </div>
@@ -128,8 +129,8 @@
         <section class="cta-section">
             <div class="particle-field" aria-hidden="true"></div>
             <div class="container" data-reveal>
-                <h2>let's create something breathtaking</h2>
-                <p>Ready to transform your vision into a powerful visual narrative? We're here to make it happen.</p>
+                <h2>the next one could be yours</h2>
+                <p>Same care, real product. Tell us what you are making.</p>
                 <div class="buttons-wrapper">
                     <a class="btn" href="/contact/">start project</a>
                     <a class="btn btn-solid" href="/contact/?type=quote">get quote &gt;</a>
@@ -140,38 +141,32 @@
 
     <footer>
         <div class="footer-grid">
-            <div class="footer-brand">
-                <a class="logo" href="/" aria-label="Nova Motion, home">
-                    <img src="/assets/images/logo.svg" width="59" height="23" alt="">
-                    <span>.Nova Motion</span>
-                </a>
+            <div class="footer-start">
+                <p class="footer-line-big">Have something that should move?</p>
+                <a class="btn" href="/contact/">tell us about it</a>
             </div>
             <div class="links-wrapper">
-                <p class="footer-title">Company</p>
-                <a href="/studio/">Studio</a>
+                <p class="footer-title">Studio</p>
+                <a href="/studio/">About</a>
                 <a href="/studio/#services">Services</a>
                 <a href="/process/">Process</a>
                 <a href="/contact/">Contact</a>
             </div>
             <div class="links-wrapper">
                 <p class="footer-title">Work</p>
-                <a href="/work/">All work</a>
                 <a href="/work/prism/">Prism</a>
                 <a href="/work/orbit/">Orbit</a>
                 <a href="/work/console/">Console</a>
+                <a href="/work/volume/">Volume</a>
             </div>
             <div class="links-wrapper">
-                <p class="footer-title">Connect</p>
-                <a href="mailto:hello@novamotion.example">Email</a>
-                <a href="https://github.com/Se9z11/nova-motion" target="_blank" rel="noopener">GitHub</a>
-            </div>
-            <div class="footer-start">
-                <p class="footer-title">Start a project</p>
-                <p>Tell us what should move. A few lines are enough to start.</p>
-                <a class="btn" href="/contact/">contact</a>
+                <p class="footer-title">Explore</p>
+                <a href="/lab/">Lab</a>
+                <a href="/notes/">Notes</a>
+                <a href="https://github.com/Se9z11/nova-motion" target="_blank" rel="noopener">Source code</a>
             </div>
         </div>
-        <div class="footer-line"></div>
+        <p class="footer-mark" aria-hidden="true">.nova motion</p>
         <div class="footer-wrapper">
             <div class="policy-div">
                 <p>© 2026 Nova Motion</p>

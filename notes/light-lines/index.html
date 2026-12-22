@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drawing a line without drawing it | Nova Motion</title>
+    <meta name="description" content="How the light lines on this site draw themselves with two transforms and no SVG stroke animation.">
+    <link rel="canonical" href="https://novamotion.netlify.app/notes/light-lines/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Drawing a line without drawing it | Nova Motion">
+    <meta property="og:description" content="How the light lines on this site draw themselves with two transforms and no SVG stroke animation.">
+    <meta property="og:image" content="https://novamotion.netlify.app/assets/images/og-cover.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#0A0A0A">
+    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Space+Grotesk:wght@300..700&display=swap">
+    <script>document.documentElement.classList.add("js")</script>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/notes.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js" defer></script>
+    <script src="/js/script.js" defer></script>
+    <script src="/js/light.js" defer></script>
+    <script src="/js/notes.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="navbar">
+        <a class="logo" href="/" aria-label="Nova Motion, home">
+            <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+            <span>.Nova Motion</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="nav-links" id="site-nav" aria-label="Main">
+            <a href="/work/">.work</a>
+            <a href="/studio/">.studio</a>
+            <a href="/process/">.process</a>
+            <a href="/lab/">.lab</a>
+            <a href="/notes/" aria-current="true">.notes</a>
+            <a class="btn" href="/contact/">contact</a>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="page-hero">
+            <canvas class="light" data-light="notes" aria-hidden="true"></canvas>
+            <div class="container" data-intro>
+                <div class="logo-and-section">
+                    <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+                    <span>.notes</span>
+                </div>
+                <h1 data-split>.drawing a line without drawing it</h1>
+                <p class="lead">Two boxes slide in opposite directions. Your eye does the rest.</p>
+            </div>
+        </section>
+
+        <!-- PAGE CONTENT -->
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-start">
+                <p class="footer-line-big">Have something that should move?</p>
+                <a class="btn" href="/contact/">tell us about it</a>
+            </div>
+            <div class="links-wrapper">
+                <p class="footer-title">Studio</p>
+                <a href="/studio/">About</a>
+                <a href="/studio/#services">Services</a>
+                <a href="/process/">Process</a>
+                <a href="/contact/">Contact</a>
+            </div>
+            <div class="links-wrapper">
+                <p class="footer-title">Work</p>
+                <a href="/work/prism/">Prism</a>
+                <a href="/work/orbit/">Orbit</a>
+                <a href="/work/console/">Console</a>
+                <a href="/work/volume/">Volume</a>
+            </div>
+            <div class="links-wrapper">
+                <p class="footer-title">Explore</p>
+                <a href="/lab/">Lab</a>
+                <a href="/notes/">Notes</a>
+                <a href="https://github.com/Se9z11/nova-motion" target="_blank" rel="noopener">Source code</a>
+            </div>
+        </div>
+        <p class="footer-mark" aria-hidden="true">.nova motion</p>
+        <div class="footer-wrapper">
+            <div class="policy-div">
+                <p>© 2026 Nova Motion</p>
+                <a href="/privacy/">Privacy policy</a>
+            </div>
+            <p>A concept studio, designed and built by Aleksandar.</p>
+        </div>
+    </footer>
+</body>
+</html>

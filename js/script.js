@@ -29,6 +29,32 @@ document.addEventListener("keydown", (event) => {
 
 window.matchMedia("(min-width: 769px)").addEventListener("change", () => setMenu(false));
 
+// === NAVBAR ===
+// Solid once the page moves, out of the way while reading down
+const navbar = document.querySelector(".navbar");
+let lastScroll = window.scrollY;
+
+function updateNavbar() {
+  const now = Math.max(0, window.scrollY);
+  navbar.classList.toggle("is-solid", now > 24);
+  if (Math.abs(now - lastScroll) < 6) return;
+  const menuOpen = navLinks.classList.contains("is-open");
+  navbar.classList.toggle("is-away", now > lastScroll && now > 400 && !menuOpen);
+  lastScroll = now;
+}
+
+window.addEventListener("scroll", updateNavbar, { passive: true });
+updateNavbar();
+
+// === FAST NEXT PAGE ===
+// Chrome fetches a page when its link is hovered. Other browsers ignore this
+if (HTMLScriptElement.supports?.("speculationrules")) {
+  const rules = document.createElement("script");
+  rules.type = "speculationrules";
+  rules.textContent = JSON.stringify({ prefetch: [{ where: { href_matches: "/*" }, eagerness: "moderate" }] });
+  document.head.append(rules);
+}
+
 // === IN VIEW HELPER ===
 // Runs onEnter near the viewport and onLeave off screen, so hidden loops cost nothing
 function whileInView(element, onEnter, onLeave) {
@@ -53,13 +79,21 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 }
 
 // === ANIMATIONS ===
-// Without GSAP (blocked CDN, offline) the page stays fully readable
-if (window.gsap && window.ScrollTrigger) {
-  gsap.registerPlugin(ScrollTrigger);
+// Lines can only be measured with the real font, so wait for it, but never long
+const fontsReady = Promise.race([
+  Promise.all([300, 600].map((weight) => document.fonts.load(`${weight} 1em "Space Grotesk"`)))
+    .then(() => document.fonts.ready)
+    .catch(() => {}),
+  new Promise((resolve) => setTimeout(resolve, 1000))
+]);
+
+function startAnimations() {
+  gsap.registerPlugin(ScrollTrigger, SplitText);
 
   gsap.matchMedia().add({
     motion: "(prefers-reduced-motion: no-preference)",
-    phone: "(max-width: 768px)"
+    phone: "(max-width: 768px)",
+    mouse: "(hover: hover) and (pointer: fine)"
   }, ({ conditions }) => {
     if (!conditions.motion) return;
 
@@ -94,14 +128,38 @@ if (window.gsap && window.ScrollTrigger) {
       }));
     });
 
-    // --- Hero intro: children of [data-intro] arrive one by one ---
-    const intro = document.querySelector("[data-intro]");
-    if (intro) {
-      gsap.from(intro.querySelectorAll("h1"), {
-        y: 40, opacity: 0, duration: 1.2, delay: 0.3, ease: "power3.out"
+    // --- Titles: every line rises out of its own mask, once ---
+    function splitTitle(title, vars) {
+      const split = SplitText.create(title, {
+        type: "lines",
+        mask: "lines",
+        linesClass: "split-line",
+        autoSplit: true,
+        onSplit: (self) => gsap.from(self.lines, {
+          yPercent: 115,
+          rotation: 4,
+          transformOrigin: "0% 100%",
+          duration: 1.3,
+          stagger: 0.12,
+          ease: "expo.out",
+          ...vars
+        })
       });
-      gsap.from(intro.querySelectorAll("h1 ~ *"), {
-        y: 20, opacity: 0, duration: 1.2, delay: 0.7, stagger: 0.2, ease: "power2.out"
+      cleanups.push(() => split.revert());
+    }
+
+    const intro = document.querySelector("[data-intro]");
+    document.querySelectorAll("[data-split]").forEach((title) => {
+      const first = intro && intro.contains(title);
+      splitTitle(title, first
+        ? { delay: 0.15 }
+        : { scrollTrigger: { trigger: title, start: "top 88%", once: true } });
+    });
+
+    // --- First screen: the rest of [data-intro] follows the title ---
+    if (intro) {
+      gsap.from(gsap.utils.toArray(intro.children).filter((child) => !child.matches("[data-split]")), {
+        y: 28, opacity: 0, duration: 1.2, delay: 0.5, stagger: 0.1, ease: "power3.out"
       });
       gsap.to(intro, {
         y: -100,
@@ -117,17 +175,92 @@ if (window.gsap && window.ScrollTrigger) {
     }
 
     // --- Reveals: data-reveal, or data-reveal="right" ---
+    // A block with a split title leaves the title alone and moves the rest
     document.querySelectorAll("[data-reveal]").forEach((element) => {
       const fromRight = element.dataset.reveal === "right";
-      gsap.from(element, {
+      const parts = element.querySelector(":scope > [data-split]")
+        ? gsap.utils.toArray(element.children).filter((child) => !child.matches("[data-split]"))
+        : element;
+      gsap.from(parts, {
         x: fromRight ? 50 : 0,
         y: fromRight ? 0 : 50,
         opacity: 0,
         duration: 1.2,
+        stagger: 0.08,
         ease: "power3.out",
         scrollTrigger: { trigger: element, start: "top 85%", once: true }
       });
     });
+
+    // --- Sentences that light up word by word with the scroll ---
+    document.querySelectorAll("[data-words]").forEach((text) => {
+      const split = SplitText.create(text, {
+        type: "words",
+        autoSplit: true,
+        onSplit: (self) => gsap.fromTo(self.words, { opacity: 0.14 }, {
+          opacity: 1,
+          stagger: 0.1,
+          ease: "none",
+          scrollTrigger: { trigger: text, start: "top 78%", end: "bottom 48%", scrub: 0.4 }
+        })
+      });
+      cleanups.push(() => split.revert());
+    });
+
+    // --- Footer name: letters stand up as the page ends ---
+    document.querySelectorAll(".footer-mark").forEach((mark) => {
+      const split = SplitText.create(mark, { type: "chars", mask: "chars", aria: "none" });
+      gsap.from(split.chars, {
+        yPercent: 110,
+        stagger: 0.04,
+        ease: "power2.out",
+        scrollTrigger: { trigger: mark, start: "top 98%", end: "bottom 86%", scrub: 0.6 }
+      });
+      cleanups.push(() => split.revert());
+    });
+
+    // --- Mouse only: buttons lean toward the pointer, pictures get a label ---
+    if (conditions.mouse) {
+      const listeners = new AbortController();
+      const { signal } = listeners;
+      cleanups.push(() => listeners.abort());
+
+      document.querySelectorAll(".btn").forEach((button) => {
+        const pull = (event) => {
+          const box = button.getBoundingClientRect();
+          gsap.to(button, {
+            x: (event.clientX - box.left - box.width / 2) * 0.18,
+            y: (event.clientY - box.top - box.height / 2) * 0.35,
+            duration: 0.4,
+            ease: "power3.out"
+          });
+        };
+        button.addEventListener("pointermove", pull, { signal });
+        button.addEventListener("pointerleave", () => {
+          gsap.to(button, { x: 0, y: 0, duration: 0.9, ease: "elastic.out(1, 0.4)" });
+        }, { signal });
+      });
+
+      const targets = document.querySelectorAll("[data-cursor]");
+      if (targets.length) {
+        const cursor = document.createElement("div");
+        cursor.className = "cursor";
+        cursor.setAttribute("aria-hidden", "true");
+        cursor.append(document.createElement("span"));
+        document.body.append(cursor);
+        const moveX = gsap.quickTo(cursor, "x", { duration: 0.35, ease: "power3" });
+        const moveY = gsap.quickTo(cursor, "y", { duration: 0.35, ease: "power3" });
+        window.addEventListener("pointermove", (event) => {
+          const target = event.target.closest?.("[data-cursor]");
+          if (target) cursor.firstChild.textContent = target.dataset.cursor;
+          cursor.classList.toggle("is-on", Boolean(target));
+          moveX(event.clientX);
+          moveY(event.clientY);
+        }, { signal, passive: true });
+        document.documentElement.addEventListener("pointerleave", () => cursor.classList.remove("is-on"), { signal });
+        cleanups.push(() => cursor.remove());
+      }
+    }
 
     // --- Staggered groups: direct children of data-stagger ---
     document.querySelectorAll("[data-stagger]").forEach((group) => {
@@ -156,17 +289,6 @@ if (window.gsap && window.ScrollTrigger) {
         .fromTo(line.firstElementChild,
           { x: () => -side * line.offsetWidth },
           { x: 0, ease: "none" }, 0);
-    });
-
-    // --- Shine: a light wave that travels across the words ---
-    document.querySelectorAll(".shine").forEach((title) => {
-      const original = title.textContent;
-      title.innerHTML = original.trim().split(/\s+/).map((word) => `<span>${word}</span>`).join(" ");
-      const wave = gsap.timeline({ repeat: -1, repeatDelay: 4 })
-        .to(title.children, { opacity: 0.45, duration: 0.9, stagger: 0.18, ease: "sine.inOut" })
-        .to(title.children, { opacity: 1, duration: 0.9, stagger: 0.18, ease: "sine.inOut" }, 0.7);
-      cleanups.push(whileInView(title, () => wave.resume(), () => wave.pause()));
-      cleanups.push(() => { wave.kill(); title.textContent = original; });
     });
 
     // --- Soft pulse ---
@@ -227,3 +349,10 @@ if (window.gsap && window.ScrollTrigger) {
   window.addEventListener("load", refresh);
   document.fonts?.ready.then(refresh);
 }
+
+// Without GSAP (blocked CDN, offline) the page stays fully readable
+fontsReady.then(() => {
+  // Class first: GSAP has to read the visible state, not the waiting one
+  document.documentElement.classList.add("is-ready");
+  if (window.gsap && window.ScrollTrigger && window.SplitText) startAnimations();
+});

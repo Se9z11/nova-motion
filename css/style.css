@@ -16,6 +16,32 @@ html{
     scroll-padding-top: 104px;
 }
 
+/* Moving between pages: the old one lifts away, the new one rises.
+   Browsers without support simply open the page */
+@media (prefers-reduced-motion: no-preference){
+    @view-transition{ navigation: auto; }
+
+    .navbar{ view-transition-name: navbar; }
+
+    ::view-transition-old(root){
+        animation: page-out 0.28s cubic-bezier(0.5, 0, 0.75, 0) both;
+    }
+
+    ::view-transition-new(root){
+        animation: page-in 0.6s 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* The first screen waits hidden for its entrance. The delay is a
+       safety net: if the script never runs, everything appears anyway */
+    .js:not(.is-ready) [data-intro]{
+        animation: show 0.3s 1.6s both;
+    }
+}
+
+@keyframes page-out{ to{ opacity: 0; transform: translateY(-32px); } }
+@keyframes page-in{ from{ opacity: 0; transform: translateY(48px); } }
+@keyframes show{ from{ opacity: 0; } }
+
 body{
     margin: 0;
     background-color: var(--bg);
@@ -119,6 +145,21 @@ h1, h2{
     text-wrap: balance;
 }
 
+/* big sentence set as a paragraph, used once per page at most */
+.statement{
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(32px, 4.7vw, 72px);
+    line-height: 118%;
+    max-width: 1160px;
+}
+
+/* room for the tails of g, p and y inside the line masks */
+[class$="line-mask"]{
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+}
+
 /*-- Buttons --*/
 
 .btn{
@@ -193,10 +234,31 @@ h1, h2{
     height: 80px;
     margin: 0 32px;
     border-bottom: 1px solid white;
-    background: rgba(10, 10, 10, 0.12);
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-    -webkit-backdrop-filter: blur(3.8px);
-    backdrop-filter: blur(3.8px);
+}
+
+/* The bar has its own backdrop, so titles never collide with the logo */
+.navbar::before{
+    content: "";
+    position: absolute;
+    inset: 0 -32px;
+    z-index: -1;
+    background: rgba(10, 10, 10, 0.82);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.navbar.is-solid::before{
+    opacity: 1;
+}
+
+.navbar{
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.navbar.is-away:not(:focus-within){
+    transform: translateY(-110%);
 }
 
 .logo{
@@ -211,7 +273,7 @@ h1, h2{
 .nav-links{
     display: flex;
     align-items: center;
-    gap: 64px;
+    gap: clamp(24px, 3.6vw, 56px);
     font-size: 16px;
 }
 
@@ -245,6 +307,37 @@ h1, h2{
 
 .menu-toggle{
     display: none;
+}
+
+/*-- Cursor label, added by script.js for [data-cursor] --*/
+
+.cursor{
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 90;
+    pointer-events: none;
+}
+
+.cursor span{
+    display: grid;
+    place-items: center;
+    width: 104px;
+    height: 104px;
+    margin: -52px 0 0 -52px;
+    border-radius: 50%;
+    background: white;
+    color: var(--bg);
+    font-size: 18px;
+    font-weight: 500;
+    opacity: 0;
+    transform: scale(0.3);
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+}
+
+.cursor.is-on span{
+    opacity: 1;
+    transform: none;
 }
 
 /*-- Layout --*/
@@ -413,6 +506,35 @@ a.card:hover .frame img{
 
 /*-- Background light --*/
 
+/* drawn by light.js behind the first screen */
+.light{
+    position: absolute;
+    inset: 0;
+    z-index: -10;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1.4s ease-out;
+}
+
+.light.is-lit{
+    opacity: 1;
+}
+
+/* keeps the words readable where light passes behind them */
+.light + .container{
+    position: relative;
+}
+
+.light + .container::before{
+    content: "";
+    position: absolute;
+    inset: -30% -20% -30% -30%;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(closest-side, rgba(10, 10, 10, 0.72), rgba(10, 10, 10, 0));
+}
+
 .blobs{
     position: absolute;
     inset: 0;
@@ -541,14 +663,37 @@ a.card:hover .frame img{
 /*-- Footer --*/
 
 footer{
-    padding: 64px 0;
-    margin: 0 92px;
+    padding: 96px 0 40px;
+    margin: 0 32px;
+    overflow: hidden;
 }
 
 .footer-grid{
     display: grid;
-    grid-template-columns: 0.75fr 0.5fr 0.5fr 0.5fr 1fr;
-    gap: 24px;
+    grid-template-columns: 2.4fr 1fr 1fr 1fr;
+    gap: 40px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.footer-line-big{
+    max-width: 440px;
+    margin-bottom: 32px;
+    font-family: var(--font-display);
+    font-size: 40px;
+    line-height: 120%;
+}
+
+/* the name, as wide as the page */
+.footer-mark{
+    margin: 72px 0 24px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 15.2vw;
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+    text-align: center;
+    white-space: nowrap;
 }
 
 .footer-title{
@@ -580,16 +725,6 @@ footer{
     opacity: 1;
 }
 
-.footer-start p:not(.footer-title){
-    margin-bottom: 24px;
-}
-
-.footer-line{
-    height: 1px;
-    background-color: white;
-    margin: 28px 0;
-}
-
 .footer-wrapper,
 .policy-div{
     display: flex;
@@ -600,22 +735,16 @@ footer{
 
 .footer-wrapper{
     justify-content: space-between;
+    padding-top: 24px;
+    border-top: 1px solid white;
 }
 
 /*-- Tablet --*/
 
 @media (max-width: 1100px){
-    footer{
-        margin: 0 32px;
-    }
-
     .footer-grid{
         grid-template-columns: repeat(3, 1fr);
-        row-gap: 48px;
-    }
-
-    .footer-brand{
-        grid-column: 1 / -1;
+        row-gap: 56px;
     }
 
     .footer-start{
@@ -664,12 +793,7 @@ footer{
     .menu-toggle[aria-expanded="true"] span:first-child{ transform: rotate(45deg); }
     .menu-toggle[aria-expanded="true"] span:last-child{ transform: rotate(-45deg); }
 
-    /* backdrop-filter would trap the fixed menu inside the bar */
-    .navbar{
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
-        background: rgba(10, 10, 10, 0.88);
-    }
+    .navbar::before{ inset: 0; }
 
     .navbar .logo{
         position: relative;
@@ -804,13 +928,16 @@ footer{
     }
 
     footer{
-        margin: 0 32px;
-        padding: 48px 0;
+        margin: 0 16px;
+        padding: 48px 0 32px;
     }
 
     .footer-grid{
         grid-template-columns: 1fr 1fr;
     }
+
+    .footer-line-big{ font-size: 30px; }
+    .footer-mark{ margin: 48px 0 16px; }
 
     .footer-title{
         margin-bottom: 20px;

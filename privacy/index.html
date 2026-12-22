@@ -16,10 +16,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Space+Grotesk:wght@300..700&display=swap">
+    <script>document.documentElement.classList.add("js")</script>
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/privacy.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js" defer></script>
     <script src="/js/script.js" defer></script>
 </head>
 <body>
@@ -35,9 +37,11 @@
             <span></span>
         </button>
         <nav class="nav-links" id="site-nav" aria-label="Main">
-            <a href="/studio/">.studio</a>
             <a href="/work/">.work</a>
+            <a href="/studio/">.studio</a>
             <a href="/process/">.process</a>
+            <a href="/lab/">.lab</a>
+            <a href="/notes/">.notes</a>
             <a class="btn" href="/contact/">contact</a>
         </nav>
     </header>
@@ -51,10 +55,10 @@
             </div>
             <div class="container" data-intro>
                 <div class="logo-and-section">
-                        <img src="/assets/images/logo.svg" width="59" height="23" alt="">
-                        <span>.privacy</span>
-                    </div>
-                <h1>.privacy, in plain words</h1>
+                    <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+                    <span>.privacy</span>
+                </div>
+                <h1 data-split>.privacy, in plain words</h1>
                 <p class="lead">A short page, because this site collects very little.</p>
             </div>
         </section>
@@ -90,38 +94,32 @@
 
     <footer>
         <div class="footer-grid">
-            <div class="footer-brand">
-                <a class="logo" href="/" aria-label="Nova Motion, home">
-                    <img src="/assets/images/logo.svg" width="59" height="23" alt="">
-                    <span>.Nova Motion</span>
-                </a>
+            <div class="footer-start">
+                <p class="footer-line-big">Have something that should move?</p>
+                <a class="btn" href="/contact/">tell us about it</a>
             </div>
             <div class="links-wrapper">
-                <p class="footer-title">Company</p>
-                <a href="/studio/">Studio</a>
+                <p class="footer-title">Studio</p>
+                <a href="/studio/">About</a>
                 <a href="/studio/#services">Services</a>
                 <a href="/process/">Process</a>
                 <a href="/contact/">Contact</a>
             </div>
             <div class="links-wrapper">
                 <p class="footer-title">Work</p>
-                <a href="/work/">All work</a>
                 <a href="/work/prism/">Prism</a>
                 <a href="/work/orbit/">Orbit</a>
                 <a href="/work/console/">Console</a>
+                <a href="/work/volume/">Volume</a>
             </div>
             <div class="links-wrapper">
-                <p class="footer-title">Connect</p>
-                <a href="mailto:hello@novamotion.example">Email</a>
-                <a href="https://github.com/Se9z11/nova-motion" target="_blank" rel="noopener">GitHub</a>
-            </div>
-            <div class="footer-start">
-                <p class="footer-title">Start a project</p>
-                <p>Tell us what should move. A few lines are enough to start.</p>
-                <a class="btn" href="/contact/">contact</a>
+                <p class="footer-title">Explore</p>
+                <a href="/lab/">Lab</a>
+                <a href="/notes/">Notes</a>
+                <a href="https://github.com/Se9z11/nova-motion" target="_blank" rel="noopener">Source code</a>
             </div>
         </div>
-        <div class="footer-line"></div>
+        <p class="footer-mark" aria-hidden="true">.nova motion</p>
         <div class="footer-wrapper">
             <div class="policy-div">
                 <p>© 2026 Nova Motion</p>

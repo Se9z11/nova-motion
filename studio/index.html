@@ -16,11 +16,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Space+Grotesk:wght@300..700&display=swap">
+    <script>document.documentElement.classList.add("js")</script>
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/studio.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js" defer></script>
     <script src="/js/script.js" defer></script>
+    <script src="/js/light.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -35,26 +38,24 @@
             <span></span>
         </button>
         <nav class="nav-links" id="site-nav" aria-label="Main">
-            <a href="/studio/" aria-current="page">.studio</a>
             <a href="/work/">.work</a>
+            <a href="/studio/" aria-current="page">.studio</a>
             <a href="/process/">.process</a>
+            <a href="/lab/">.lab</a>
+            <a href="/notes/">.notes</a>
             <a class="btn" href="/contact/">contact</a>
         </nav>
     </header>
 
     <main id="main">
         <section class="page-hero">
-            <div class="blobs" aria-hidden="true">
-                <div class="blob blob-1"></div>
-                <div class="blob blob-2"></div>
-                <div class="blob blob-3"></div>
-            </div>
+            <canvas class="light" data-light="studio" aria-hidden="true"></canvas>
             <div class="container" data-intro>
                 <div class="logo-and-section">
-                        <img src="/assets/images/logo.svg" width="59" height="23" alt="">
-                        <span>.studio</span>
-                    </div>
-                <h1>.motion with a reason</h1>
+                    <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+                    <span>.studio</span>
+                </div>
+                <h1 data-split>.motion with a reason</h1>
                 <p class="lead">We design movement that explains, guides and stays with people after the page is closed.</p>
             </div>
         </section>
@@ -66,7 +67,7 @@
                 <img class="petal" src="/assets/images/petal.svg" width="142" height="189" alt="">
             </div>
             <div class="container approach">
-                <h2 class="shine">.if it moves, it should tell you something</h2>
+                <h2 data-split>.if it moves, it should tell you something</h2>
                 <div class="approach-text" data-reveal>
                     <p>A menu that slides in from the right tells you where it went when it closes. A number that counts up tells you it just changed. That is the kind of motion we care about.</p>
                     <p>We start with what a visitor needs to notice, then decide what moves, how far and how fast. Everything else stays still, so the important part is easy to see.</p>
@@ -78,7 +79,7 @@
 
         <section class="section principles-section">
             <div class="container">
-                <h2 class="shine">.four rules we design by</h2>
+                <h2 data-split>.four rules we design by</h2>
                 <ul class="principles" data-stagger>
                     <li>
                         <h3>movement needs a job</h3>
@@ -108,7 +109,7 @@
                         <img src="/assets/images/logo.svg" width="59" height="23" alt="">
                         <span>.services</span>
                     </div>
-                    <h2 class="shine">.three ways to work with us</h2>
+                    <h2 data-split>.three ways to work with us</h2>
                     <p class="content-p">Each service has its own concept project, so you can see it move before you ask for it.</p>
                 </div>
             </div>
@@ -174,8 +175,8 @@
         <section class="cta-section">
             <div class="particle-field" aria-hidden="true"></div>
             <div class="container" data-reveal>
-                <h2>let's create something breathtaking</h2>
-                <p>Ready to transform your vision into a powerful visual narrative? We're here to make it happen.</p>
+                <h2>what should move on your page?</h2>
+                <p>Tell us the one thing people keep missing. We will start there.</p>
                 <div class="buttons-wrapper">
                     <a class="btn" href="/contact/">start project</a>
                     <a class="btn btn-solid" href="/contact/?type=quote">get quote &gt;</a>
@@ -186,38 +187,32 @@
 
     <footer>
         <div class="footer-grid">
-            <div class="footer-brand">
-                <a class="logo" href="/" aria-label="Nova Motion, home">
-                    <img src="/assets/images/logo.svg" width="59" height="23" alt="">
-                    <span>.Nova Motion</span>
-                </a>
+            <div class="footer-start">
+                <p class="footer-line-big">Have something that should move?</p>
+                <a class="btn" href="/contact/">tell us about it</a>
             </div>
             <div class="links-wrapper">
-                <p class="footer-title">Company</p>
-                <a href="/studio/">Studio</a>
+                <p class="footer-title">Studio</p>
+                <a href="/studio/">About</a>
                 <a href="/studio/#services">Services</a>
                 <a href="/process/">Process</a>
                 <a href="/contact/">Contact</a>
             </div>
             <div class="links-wrapper">
                 <p class="footer-title">Work</p>
-                <a href="/work/">All work</a>
                 <a href="/work/prism/">Prism</a>
                 <a href="/work/orbit/">Orbit</a>
                 <a href="/work/console/">Console</a>
+                <a href="/work/volume/">Volume</a>
             </div>
             <div class="links-wrapper">
-                <p class="footer-title">Connect</p>
-                <a href="mailto:hello@novamotion.example">Email</a>
-                <a href="https://github.com/Se9z11/nova-motion" target="_blank" rel="noopener">GitHub</a>
-            </div>
-            <div class="footer-start">
-                <p class="footer-title">Start a project</p>
-                <p>Tell us what should move. A few lines are enough to start.</p>
-                <a class="btn" href="/contact/">contact</a>
+                <p class="footer-title">Explore</p>
+                <a href="/lab/">Lab</a>
+                <a href="/notes/">Notes</a>
+                <a href="https://github.com/Se9z11/nova-motion" target="_blank" rel="noopener">Source code</a>
             </div>
         </div>
-        <div class="footer-line"></div>
+        <p class="footer-mark" aria-hidden="true">.nova motion</p>
         <div class="footer-wrapper">
             <div class="policy-div">
                 <p>© 2026 Nova Motion</p>
