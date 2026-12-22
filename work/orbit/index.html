@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orbit, brand motion concept | Nova Motion</title>
+    <meta name="description" content="Concept project: a brand identity that lives in rings and rhythm.">
+    <link rel="canonical" href="https://novamotion.netlify.app/work/orbit/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Orbit, brand motion concept | Nova Motion">
+    <meta property="og:description" content="Concept project: a brand identity that lives in rings and rhythm.">
+    <meta property="og:image" content="https://novamotion.netlify.app/assets/images/og-cover.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#0A0A0A">
+    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Space+Grotesk:wght@300..700&display=swap">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/orbit.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
+    <script src="/js/script.js" defer></script>
+    <script src="/js/orbit.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="navbar">
+        <a class="logo" href="/" aria-label="Nova Motion, home">
+            <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+            <span>.Nova Motion</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="nav-links" id="site-nav" aria-label="Main">
+            <a href="/studio/">.studio</a>
+            <a href="/work/" aria-current="true">.work</a>
+            <a href="/process/">.process</a>
+            <a class="btn" href="/contact/">contact</a>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="page-hero">
+            <div class="blobs" aria-hidden="true">
+                <div class="blob blob-1"></div>
+                <div class="blob blob-2"></div>
+                <div class="blob blob-3"></div>
+            </div>
+            <div class="container" data-intro>
+                <div class="logo-and-section">
+                        <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+                        <span>.work</span>
+                    </div>
+                <h1>.orbit</h1>
+                <p class="lead">A motion identity concept for an imaginary audio brand, built on rings and rhythm.</p>
+                <div><span class="label">concept project</span></div>
+            </div>
+        </section>
+
+        <section class="case-picture">
+            <div class="container">
+                <figure data-reveal>
+                    <span class="frame"><img src="/assets/images/card-brand-960.webp" srcset="/assets/images/card-brand-480.webp 480w, /assets/images/card-brand-960.webp 960w, /assets/images/card-brand-1600.webp 1600w" sizes="(max-width: 1364px) 94vw, 1300px" width="1600" height="899" loading="lazy" alt="Cyan light trails drawing loose rings in the dark"></span>
+                    <figcaption>The mood picture. A light moving in front of a slow shutter.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="section idea-section">
+            <div class="line" aria-hidden="true"><img src="/assets/images/line-green.svg" width="1440" height="656" alt=""></div>
+            <div class="container idea-grid">
+                <div data-reveal>
+                    <div class="logo-and-section">
+                        <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+                        <span>.the idea</span>
+                    </div>
+                    <h2 class="shine">.a logo that listens</h2>
+                </div>
+                <div data-reveal="right">
+                    <p class="content-p">Orbit is an imaginary audio brand. Music changes with the room and the hour, so a logo with one fixed animation would be wrong most of the day.</p>
+                    <p class="content-p">We drew one mark: a solid core, four broken rings and a small satellite. The gaps matter. A perfect circle can spin forever and nobody will notice.</p>
+                    <p>Then we gave it four moods. The drawing never changes, only the way it moves.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section demo-section" id="demo">
+            <div class="container">
+                <div class="section-content" data-reveal>
+                    <div class="logo-and-section">
+                        <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+                        <span>.live demo</span>
+                    </div>
+                    <h2 class="shine">.one mark, four moods</h2>
+                    <p class="content-p">Pick a mood. Change your mind halfway through, the rings will follow from wherever they are.</p>
+                </div>
+                <div class="stage frame" data-clip role="img" aria-label="The Orbit logo: a core with four broken rings around it, next to the word orbit">
+                    <div class="stage-light" aria-hidden="true"></div>
+                    <div class="lockup">
+                        <svg class="orbit-mark" data-mark viewBox="-200 -200 400 400" fill="none" stroke-linecap="round" aria-hidden="true">
+                            <circle data-core r="30" fill="#FFFFFF"/>
+                            <g data-ring="0"><path d="M32 -55.4A64 64 0 1 1 -41.1 -49" stroke="#FFFFFF" stroke-width="12"/></g>
+                            <g data-ring="1"><path d="M92.1 33.5A98 98 0 0 1 -92.1 33.5M-94.7 -25.4A98 98 0 0 1 92.1 -33.5" stroke="#00FFFF" stroke-width="9"/></g>
+                            <g data-ring="2"><path d="M125.9 -45.8A134 134 0 1 1 -34.7 -129.4" stroke="#7B2FF7" stroke-width="7"/><circle cx="60.8" cy="-119.4" r="10" fill="#00FFFF"/></g>
+                            <g data-ring="3"><path d="M172 0A172 172 0 0 1 -18 171.1M-86 149A172 172 0 0 1 -139.2 -101.1M-86 -149A172 172 0 0 1 157.1 -70" stroke="#FFFFFF" stroke-width="2.5"/></g>
+                        </svg>
+                        <p class="wordmark" aria-hidden="true"><span>o</span><span>r</span><span>b</span><span>i</span><span>t</span></p>
+                    </div>
+                </div>
+                <div class="controls">
+                    <div class="moods" role="group" aria-label="Mood">
+                        <button class="btn" type="button" data-mood="calm" aria-pressed="true">calm</button>
+                        <button class="btn" type="button" data-mood="bright" aria-pressed="false">bright</button>
+                        <button class="btn" type="button" data-mood="loud" aria-pressed="false">loud</button>
+                        <button class="btn" type="button" data-mood="sleep" aria-pressed="false">sleep</button>
+                    </div>
+                    <button class="btn btn-plain" type="button" data-replay>replay &gt;</button>
+                </div>
+                <div class="readout">
+                    <p data-mood-text aria-live="polite">Slow breathing. The rings open one after another, like a chest filling with air.</p>
+                    <dl>
+                        <div><dt>beat</dt><dd data-value="beat">4 s</dd></div>
+                        <div><dt>swell</dt><dd data-value="swell">5%</dd></div>
+                        <div><dt>rotation</dt><dd data-value="spin">10° / s</dd></div>
+                        <div><dt>ring delay</dt><dd data-value="delay">0.48 s</dd></div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <section class="section uses-section">
+            <div class="container uses-grid">
+                <div class="poster frame" data-clip>
+                    <div class="stage-light" aria-hidden="true"></div>
+                            <svg class="poster-mark" data-mark viewBox="-200 -200 400 400" fill="none" stroke-linecap="round" aria-hidden="true">
+                                <circle data-core r="30" fill="#FFFFFF"/>
+                                <g data-ring="0"><path d="M32 -55.4A64 64 0 1 1 -41.1 -49" stroke="#FFFFFF" stroke-width="12"/></g>
+                                <g data-ring="1"><path d="M92.1 33.5A98 98 0 0 1 -92.1 33.5M-94.7 -25.4A98 98 0 0 1 92.1 -33.5" stroke="#00FFFF" stroke-width="9"/></g>
+                                <g data-ring="2"><path d="M125.9 -45.8A134 134 0 1 1 -34.7 -129.4" stroke="#7B2FF7" stroke-width="7"/><circle cx="60.8" cy="-119.4" r="10" fill="#00FFFF"/></g>
+                                <g data-ring="3"><path d="M172 0A172 172 0 0 1 -18 171.1M-86 149A172 172 0 0 1 -139.2 -101.1M-86 -149A172 172 0 0 1 157.1 -70" stroke="#FFFFFF" stroke-width="2.5"/></g>
+                            </svg>
+                    <div class="poster-text">
+                        <p class="poster-word">orbit</p>
+                        <p>come round again</p>
+                    </div>
+                </div>
+                <div class="uses-text">
+                    <div class="logo-and-section">
+                        <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+                        <span>.in use</span>
+                    </div>
+                    <h2 class="shine">.same beat, smaller rooms</h2>
+                    <p class="content-p">These three follow the mood you picked above. <a class="text-link" href="#demo">Pick another one</a> and look again.</p>
+
+                    <div class="use">
+                        <h3>poster</h3>
+                        <p>The rings grow past the edge and the wordmark holds still, so there is always one calm thing to read.</p>
+                    </div>
+
+                    <div class="use">
+                        <h3>app icon</h3>
+                        <p>Small sizes lose detail first. The rings go from four to two to one, and the strokes get heavier.</p>
+                        <div class="icons">
+                            <div class="icon icon-l">
+                                <svg class="icon-mark" data-mark viewBox="-200 -200 400 400" fill="none" stroke-linecap="round" aria-hidden="true">
+                                    <circle data-core r="38" fill="#FFFFFF"/>
+                                    <g data-ring="0"><path d="M41 -71A82 82 0 1 1 -52.7 -62.8" stroke="#FFFFFF" stroke-width="18"/></g>
+                                    <g data-ring="1"><path d="M125.9 45.8A134 134 0 0 1 -125.9 45.8M-129.4 -34.7A134 134 0 0 1 125.9 -45.8" stroke="#00FFFF" stroke-width="14"/></g>
+                                </svg>
+                            </div>
+                            <div class="icon icon-m">
+                                <svg class="icon-mark" data-mark viewBox="-200 -200 400 400" fill="none" stroke-linecap="round" aria-hidden="true">
+                                    <circle data-core r="48" fill="#FFFFFF"/>
+                                    <g data-ring="0"><path d="M56 -97A112 112 0 1 1 -72 -85.8" stroke="#00FFFF" stroke-width="28"/></g>
+                                </svg>
+                            </div>
+                            <div class="icon icon-s">
+                                <svg class="icon-mark" data-mark viewBox="-200 -200 400 400" fill="none" stroke-linecap="round" aria-hidden="true">
+                                    <circle data-core r="52" fill="#FFFFFF"/>
+                                    <g data-ring="0"><path d="M59 -102.2A118 118 0 1 1 -96.7 -67.7" stroke="#00FFFF" stroke-width="42"/></g>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="use">
+                        <h3>player bar</h3>
+                        <p>Here the mark says one thing: a track is playing. Pause it and the rings coast to a stop.</p>
+                        <div class="player frame">
+                            <svg class="player-mark" data-mark viewBox="-200 -200 400 400" fill="none" stroke-linecap="round" aria-hidden="true">
+                                <circle data-core r="38" fill="#FFFFFF"/>
+                                <g data-ring="0"><path d="M41 -71A82 82 0 1 1 -52.7 -62.8" stroke="#FFFFFF" stroke-width="18"/></g>
+                                <g data-ring="1"><path d="M125.9 45.8A134 134 0 0 1 -125.9 45.8M-129.4 -34.7A134 134 0 0 1 125.9 -45.8" stroke="#00FFFF" stroke-width="14"/></g>
+                            </svg>
+                            <div class="player-text">
+                                <p>late train home</p>
+                                <div class="player-track"><div class="player-progress"></div></div>
+                            </div>
+                            <button class="player-button" type="button" aria-label="Pause the player bar">
+                                <svg viewBox="0 0 24 24" width="24" height="24" fill="#FFFFFF" aria-hidden="true">
+                                    <path class="icon-pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/>
+                                    <path class="icon-play" d="M7 4l13 8-13 8z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section notes-section">
+            <div class="line" data-from="right" aria-hidden="true"><img src="/assets/images/line-purple.svg" width="1431" height="656" alt=""></div>
+            <div class="container">
+                <div class="logo-and-section">
+                    <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+                    <span>.motion notes</span>
+                </div>
+                <h2 class="shine">.four rules for the rings</h2>
+                <div class="notes-grid">
+                    <figure class="rhythm" data-reveal>
+                        <svg viewBox="0 0 572 372" fill="none" role="img" aria-label="Four seconds of each mood. Calm swells once, bright four times, loud eight times in sharp peaks, sleep barely moves.">
+                        <line x1="90" y1="76" x2="570" y2="76" stroke="#FFFFFF" stroke-opacity="0.25"/>
+                        <text x="0" y="76">calm</text>
+                        <path d="M90 61.0L92 61.0L94 61.0L96 61.0L98 61.0L100 61.1L102 61.1L104 61.1L106 61.2L108 61.2L110 61.3L112 61.3L114 61.4L116 61.4L118 61.5L120 61.6L122 61.6L124 61.7L126 61.8L128 61.9L130 62.0L132 62.1L134 62.2L136 62.3L138 62.4L140 62.5L142 62.7L144 62.8L146 62.9L148 63.1L150 63.2L152 63.3L154 63.5L156 63.6L158 63.8L160 63.9L162 64.1L164 64.3L166 64.4L168 64.6L170 64.8L172 64.9L174 65.1L176 65.3L178 65.4L180 65.6L182 65.8L184 66.0L186 66.2L188 66.4L190 66.6L192 66.7L194 66.9L196 67.1L198 67.3L200 67.5L202 67.7L204 67.9L206 68.1L208 68.3L210 68.5L212 68.7L214 68.9L216 69.1L218 69.3L220 69.5L222 69.7L224 69.9L226 70.1L228 70.3L230 70.4L232 70.6L234 70.8L236 71.0L238 71.2L240 71.4L242 71.6L244 71.7L246 71.9L248 72.1L250 72.2L252 72.4L254 72.6L256 72.7L258 72.9L260 73.1L262 73.2L264 73.4L266 73.5L268 73.7L270 73.8L272 73.9L274 74.1L276 74.2L278 74.3L280 74.5L282 74.6L284 74.7L286 74.8L288 74.9L290 75.0L292 75.1L294 75.2L296 75.3L298 75.4L300 75.4L302 75.5L304 75.6L306 75.6L308 75.7L310 75.7L312 75.8L314 75.8L316 75.9L318 75.9L320 75.9L322 76.0L324 76.0L326 76.0L328 76.0L330 76.0L332 76.0L334 76.0L336 76.0L338 76.0L340 75.9L342 75.9L344 75.9L346 75.8L348 75.8L350 75.7L352 75.7L354 75.6L356 75.6L358 75.5L360 75.4L362 75.4L364 75.3L366 75.2L368 75.1L370 75.0L372 74.9L374 74.8L376 74.7L378 74.6L380 74.5L382 74.3L384 74.2L386 74.1L388 73.9L390 73.8L392 73.7L394 73.5L396 73.4L398 73.2L400 73.1L402 72.9L404 72.7L406 72.6L408 72.4L410 72.2L412 72.1L414 71.9L416 71.7L418 71.6L420 71.4L422 71.2L424 71.0L426 70.8L428 70.6L430 70.4L432 70.3L434 70.1L436 69.9L438 69.7L440 69.5L442 69.3L444 69.1L446 68.9L448 68.7L450 68.5L452 68.3L454 68.1L456 67.9L458 67.7L460 67.5L462 67.3L464 67.1L466 66.9L468 66.7L470 66.6L472 66.4L474 66.2L476 66.0L478 65.8L480 65.6L482 65.4L484 65.3L486 65.1L488 64.9L490 64.8L492 64.6L494 64.4L496 64.3L498 64.1L500 63.9L502 63.8L504 63.6L506 63.5L508 63.3L510 63.2L512 63.1L514 62.9L516 62.8L518 62.7L520 62.5L522 62.4L524 62.3L526 62.2L528 62.1L530 62.0L532 61.9L534 61.8L536 61.7L538 61.6L540 61.6L542 61.5L544 61.4L546 61.4L548 61.3L550 61.3L552 61.2L554 61.2L556 61.1L558 61.1L560 61.1L562 61.0L564 61.0L566 61.0L568 61.0L570 61.0" stroke="#00FFFF" stroke-width="2"/>
+                        <line x1="90" y1="160" x2="570" y2="160" stroke="#FFFFFF" stroke-opacity="0.25"/>
+                        <text x="0" y="160">bright</text>
+                        <path d="M90 133.0L92 133.1L94 133.6L96 134.3L98 135.3L100 136.5L102 137.9L104 139.5L106 141.2L108 143.0L110 144.8L112 146.6L114 148.4L116 150.2L118 151.8L120 153.2L122 154.6L124 155.8L126 156.8L128 157.6L130 158.3L132 158.9L134 159.3L136 159.6L138 159.8L140 159.9L142 159.9L144 160.0L146 160.0L148 160.0L150 160.0L152 160.0L154 160.0L156 160.0L158 159.9L160 159.9L162 159.8L164 159.6L166 159.3L168 158.9L170 158.3L172 157.6L174 156.8L176 155.8L178 154.6L180 153.2L182 151.8L184 150.2L186 148.4L188 146.6L190 144.8L192 143.0L194 141.2L196 139.5L198 137.9L200 136.5L202 135.3L204 134.3L206 133.6L208 133.1L210 133.0L212 133.1L214 133.6L216 134.3L218 135.3L220 136.5L222 137.9L224 139.5L226 141.2L228 143.0L230 144.8L232 146.6L234 148.4L236 150.2L238 151.8L240 153.2L242 154.6L244 155.8L246 156.8L248 157.6L250 158.3L252 158.9L254 159.3L256 159.6L258 159.8L260 159.9L262 159.9L264 160.0L266 160.0L268 160.0L270 160.0L272 160.0L274 160.0L276 160.0L278 159.9L280 159.9L282 159.8L284 159.6L286 159.3L288 158.9L290 158.3L292 157.6L294 156.8L296 155.8L298 154.6L300 153.2L302 151.8L304 150.2L306 148.4L308 146.6L310 144.8L312 143.0L314 141.2L316 139.5L318 137.9L320 136.5L322 135.3L324 134.3L326 133.6L328 133.1L330 133.0L332 133.1L334 133.6L336 134.3L338 135.3L340 136.5L342 137.9L344 139.5L346 141.2L348 143.0L350 144.8L352 146.6L354 148.4L356 150.2L358 151.8L360 153.2L362 154.6L364 155.8L366 156.8L368 157.6L370 158.3L372 158.9L374 159.3L376 159.6L378 159.8L380 159.9L382 159.9L384 160.0L386 160.0L388 160.0L390 160.0L392 160.0L394 160.0L396 160.0L398 159.9L400 159.9L402 159.8L404 159.6L406 159.3L408 158.9L410 158.3L412 157.6L414 156.8L416 155.8L418 154.6L420 153.3L422 151.8L424 150.2L426 148.4L428 146.6L430 144.8L432 143.0L434 141.2L436 139.5L438 137.9L440 136.5L442 135.3L444 134.3L446 133.6L448 133.1L450 133.0L452 133.1L454 133.6L456 134.3L458 135.3L460 136.5L462 137.9L464 139.5L466 141.2L468 143.0L470 144.8L472 146.6L474 148.4L476 150.2L478 151.8L480 153.2L482 154.6L484 155.8L486 156.8L488 157.6L490 158.3L492 158.9L494 159.3L496 159.6L498 159.8L500 159.9L502 159.9L504 160.0L506 160.0L508 160.0L510 160.0L512 160.0L514 160.0L516 160.0L518 159.9L520 159.9L522 159.8L524 159.6L526 159.3L528 158.9L530 158.3L532 157.6L534 156.8L536 155.8L538 154.6L540 153.3L542 151.8L544 150.2L546 148.4L548 146.6L550 144.8L552 143.0L554 141.2L556 139.5L558 137.9L560 136.5L562 135.3L564 134.3L566 133.6L568 133.1L570 133.0" stroke="#FFFFFF" stroke-width="2"/>
+                        <line x1="90" y1="244" x2="570" y2="244" stroke="#FFFFFF" stroke-opacity="0.25"/>
+                        <text x="0" y="244">loud</text>
+                        <path d="M90 184.0L92 187.2L94 195.9L96 207.7L98 219.7L100 229.8L102 236.8L104 240.9L106 242.9L108 243.7L110 243.9L112 244.0L114 244.0L116 244.0L118 244.0L120 244.0L122 244.0L124 244.0L126 244.0L128 244.0L130 243.9L132 243.7L134 242.9L136 240.9L138 236.8L140 229.8L142 219.7L144 207.7L146 195.9L148 187.2L150 184.0L152 187.2L154 195.9L156 207.7L158 219.7L160 229.8L162 236.8L164 240.9L166 242.9L168 243.7L170 243.9L172 244.0L174 244.0L176 244.0L178 244.0L180 244.0L182 244.0L184 244.0L186 244.0L188 244.0L190 243.9L192 243.7L194 242.9L196 240.9L198 236.8L200 229.8L202 219.7L204 207.7L206 195.9L208 187.2L210 184.0L212 187.2L214 195.9L216 207.7L218 219.7L220 229.8L222 236.8L224 240.9L226 242.9L228 243.7L230 243.9L232 244.0L234 244.0L236 244.0L238 244.0L240 244.0L242 244.0L244 244.0L246 244.0L248 244.0L250 243.9L252 243.7L254 242.9L256 240.9L258 236.8L260 229.8L262 219.7L264 207.7L266 195.9L268 187.2L270 184.0L272 187.2L274 195.9L276 207.7L278 219.7L280 229.8L282 236.8L284 240.9L286 242.9L288 243.7L290 243.9L292 244.0L294 244.0L296 244.0L298 244.0L300 244.0L302 244.0L304 244.0L306 244.0L308 244.0L310 243.9L312 243.7L314 242.9L316 240.9L318 236.8L320 229.8L322 219.7L324 207.7L326 195.9L328 187.2L330 184.0L332 187.2L334 195.9L336 207.7L338 219.7L340 229.8L342 236.8L344 240.9L346 242.9L348 243.7L350 243.9L352 244.0L354 244.0L356 244.0L358 244.0L360 244.0L362 244.0L364 244.0L366 244.0L368 244.0L370 243.9L372 243.7L374 242.9L376 240.9L378 236.8L380 229.8L382 219.7L384 207.7L386 195.9L388 187.2L390 184.0L392 187.2L394 195.9L396 207.7L398 219.7L400 229.8L402 236.8L404 240.9L406 242.9L408 243.7L410 243.9L412 244.0L414 244.0L416 244.0L418 244.0L420 244.0L422 244.0L424 244.0L426 244.0L428 244.0L430 243.9L432 243.7L434 242.9L436 240.9L438 236.8L440 229.8L442 219.7L444 207.7L446 195.9L448 187.2L450 184.0L452 187.2L454 195.9L456 207.7L458 219.7L460 229.8L462 236.8L464 240.9L466 242.9L468 243.7L470 243.9L472 244.0L474 244.0L476 244.0L478 244.0L480 244.0L482 244.0L484 244.0L486 244.0L488 244.0L490 243.9L492 243.7L494 242.9L496 240.9L498 236.8L500 229.8L502 219.7L504 207.7L506 195.9L508 187.2L510 184.0L512 187.2L514 195.9L516 207.7L518 219.7L520 229.8L522 236.8L524 240.9L526 242.9L528 243.7L530 243.9L532 244.0L534 244.0L536 244.0L538 244.0L540 244.0L542 244.0L544 244.0L546 244.0L548 244.0L550 243.9L552 243.7L554 242.9L556 240.9L558 236.8L560 229.8L562 219.7L564 207.7L566 195.9L568 187.2L570 184.0" stroke="#00FFFF" stroke-width="2"/>
+                        <line x1="90" y1="328" x2="570" y2="328" stroke="#FFFFFF" stroke-opacity="0.25"/>
+                        <text x="0" y="328">sleep</text>
+                        <path d="M90 319.0L92 319.0L94 319.0L96 319.0L98 319.0L100 319.0L102 319.0L104 319.0L106 319.0L108 319.0L110 319.0L112 319.0L114 319.0L116 319.0L118 319.0L120 319.1L122 319.1L124 319.1L126 319.1L128 319.1L130 319.1L132 319.1L134 319.1L136 319.1L138 319.1L140 319.2L142 319.2L144 319.2L146 319.2L148 319.2L150 319.2L152 319.2L154 319.3L156 319.3L158 319.3L160 319.3L162 319.3L164 319.3L166 319.4L168 319.4L170 319.4L172 319.4L174 319.4L176 319.4L178 319.5L180 319.5L182 319.5L184 319.5L186 319.6L188 319.6L190 319.6L192 319.6L194 319.7L196 319.7L198 319.7L200 319.7L202 319.8L204 319.8L206 319.8L208 319.8L210 319.9L212 319.9L214 319.9L216 319.9L218 320.0L220 320.0L222 320.0L224 320.1L226 320.1L228 320.1L230 320.2L232 320.2L234 320.2L236 320.3L238 320.3L240 320.3L242 320.4L244 320.4L246 320.4L248 320.5L250 320.5L252 320.5L254 320.6L256 320.6L258 320.6L260 320.7L262 320.7L264 320.7L266 320.8L268 320.8L270 320.9L272 320.9L274 320.9L276 321.0L278 321.0L280 321.0L282 321.1L284 321.1L286 321.2L288 321.2L290 321.2L292 321.3L294 321.3L296 321.4L298 321.4L300 321.5L302 321.5L304 321.5L306 321.6L308 321.6L310 321.7L312 321.7L314 321.8L316 321.8L318 321.8L320 321.9L322 321.9L324 322.0L326 322.0L328 322.1L330 322.1L332 322.2L334 322.2L336 322.2L338 322.3L340 322.3L342 322.4L344 322.4L346 322.5L348 322.5L350 322.6L352 322.6L354 322.7L356 322.7L358 322.7L360 322.8L362 322.8L364 322.9L366 322.9L368 323.0L370 323.0L372 323.1L374 323.1L376 323.2L378 323.2L380 323.3L382 323.3L384 323.4L386 323.4L388 323.5L390 323.5L392 323.5L394 323.6L396 323.6L398 323.7L400 323.7L402 323.8L404 323.8L406 323.9L408 323.9L410 324.0L412 324.0L414 324.1L416 324.1L418 324.2L420 324.2L422 324.3L424 324.3L426 324.3L428 324.4L430 324.4L432 324.5L434 324.5L436 324.6L438 324.6L440 324.7L442 324.7L444 324.8L446 324.8L448 324.8L450 324.9L452 324.9L454 325.0L456 325.0L458 325.1L460 325.1L462 325.2L464 325.2L466 325.2L468 325.3L470 325.3L472 325.4L474 325.4L476 325.5L478 325.5L480 325.5L482 325.6L484 325.6L486 325.7L488 325.7L490 325.8L492 325.8L494 325.8L496 325.9L498 325.9L500 326.0L502 326.0L504 326.0L506 326.1L508 326.1L510 326.1L512 326.2L514 326.2L516 326.3L518 326.3L520 326.3L522 326.4L524 326.4L526 326.4L528 326.5L530 326.5L532 326.5L534 326.6L536 326.6L538 326.6L540 326.7L542 326.7L544 326.7L546 326.8L548 326.8L550 326.8L552 326.9L554 326.9L556 326.9L558 327.0L560 327.0L562 327.0L564 327.1L566 327.1L568 327.1L570 327.1" stroke="#A78BFA" stroke-width="2"/>
+                            <text x="90" y="364">0 s</text>
+                            <text x="570" y="364" text-anchor="end">4 s</text>
+                        </svg>
+                        <figcaption>Four seconds of every mood, drawn with the formula that moves the rings.</figcaption>
+                    </figure>
+                    <div class="notes" data-stagger>
+                        <div>
+                            <h3>one beat, bent four ways</h3>
+                            <p>Every mood uses the same cosine wave. Calm keeps it round. Loud raises it to the fifth power, so a soft swell becomes a hit with silence after it.</p>
+                            <p class="note-value">cosine, power 1, 2, 5 and 1</p>
+                        </div>
+                        <div>
+                            <h3>no jumps between moods</h3>
+                            <p>We never swap one loop for another. A click only eases the numbers behind it. Beat and angle keep counting from where they were.</p>
+                            <p class="note-value">power3.out, 1.2 s calm, 0.7 s bright, 0.45 s loud, 2.2 s sleep</p>
+                        </div>
+                        <div>
+                            <h3>delay sets the character</h3>
+                            <p>Each ring waits for the one inside it. A long wait looks like a wave. Take the wait away and you see one punch.</p>
+                            <p class="note-value">0.48 s in calm, 0.02 s in loud</p>
+                        </div>
+                        <div>
+                            <h3>replay starts from here</h3>
+                            <p>The rings fold in from their current size, then open in the voice of the mood. Bright overshoots a little. Sleep takes its time.</p>
+                            <p class="note-value">0.3 s power2.in, then back.out(1.7) in bright or 2.6 s sine.inOut in sleep</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section built-section">
+            <div class="container built-grid">
+                <div data-reveal>
+                    <div class="logo-and-section">
+                        <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+                        <span>.what was built</span>
+                    </div>
+                    <h2 class="shine">.one drawing, six sizes</h2>
+                </div>
+                <div data-reveal>
+                    <p class="content-p">One page of HTML and CSS. The mark is inline SVG, drawn from plain arcs, and used at six sizes. The poster and the player are HTML with the same SVG inside.</p>
+                    <p class="content-p">GSAP eases between moods and runs the replay. One loop moves every mark on the page, using transform and opacity only, and rests when they are off screen.</p>
+                    <p>There is no client, no app and no sound here. With reduced motion turned on, each mood becomes its own still pose.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section next-section">
+            <div class="container">
+                <div class="next-row" data-reveal>
+                    <div class="next-text">
+                        <p>next concept</p>
+                        <h2><a href="/work/console/">.console</a></h2>
+                        <p>A studio controller you can drag, tap and play.</p>
+                        <span class="btn" aria-hidden="true">open console</span>
+                    </div>
+                    <div class="frame"><img src="/assets/images/card-prototype-960.webp" srcset="/assets/images/card-prototype-480.webp 480w, /assets/images/card-prototype-960.webp 960w, /assets/images/card-prototype-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 860px" width="1600" height="1067" loading="lazy" alt="Dark control interface with teal outlines"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="particle-field" aria-hidden="true"></div>
+            <div class="container" data-reveal>
+                <h2>let's create something breathtaking</h2>
+                <p>Ready to transform your vision into a powerful visual narrative? We're here to make it happen.</p>
+                <div class="buttons-wrapper">
+                    <a class="btn" href="/contact/">start project</a>
+                    <a class="btn btn-solid" href="/contact/?type=quote">get quote &gt;</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="/" aria-label="Nova Motion, home">
+                    <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+                    <span>.Nova Motion</span>
+                </a>
+            </div>
+            <div class="links-wrapper">
+                <p class="footer-title">Company</p>
+                <a href="/studio/">Studio</a>
+                <a href="/studio/#services">Services</a>
+                <a href="/process/">Process</a>
+                <a href="/contact/">Contact</a>
+            </div>
+            <div class="links-wrapper">
+                <p class="footer-title">Work</p>
+                <a href="/work/">All work</a>
+                <a href="/work/prism/">Prism</a>
+                <a href="/work/orbit/">Orbit</a>
+                <a href="/work/console/">Console</a>
+            </div>
+            <div class="links-wrapper">
+                <p class="footer-title">Connect</p>
+                <a href="mailto:hello@novamotion.example">Email</a>
+                <a href="https://github.com/Se9z11/nova-motion" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <div class="footer-start">
+                <p class="footer-title">Start a project</p>
+                <p>Tell us what should move. A few lines are enough to start.</p>
+                <a class="btn" href="/contact/">contact</a>
+            </div>
+        </div>
+        <div class="footer-line"></div>
+        <div class="footer-wrapper">
+            <div class="policy-div">
+                <p>© 2026 Nova Motion</p>
+                <a href="/privacy/">Privacy policy</a>
+            </div>
+            <p>A concept studio, designed and built by Aleksandar.</p>
+        </div>
+    </footer>
+</body>
+</html>
