@@ -1,0 +1,113 @@
+/* 404: five film frames, the middle one lost its ball */
+
+.page-hero:has(+ .missing-section){
+    min-height: 0;
+    padding: 132px 0 0;
+}
+
+.page-hero:has(+ .missing-section) .lead{
+    max-width: 720px;
+}
+
+.missing-section{
+    padding-top: 16px;
+}
+
+.film{
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.film-frame{
+    position: relative;
+    box-sizing: border-box;
+    aspect-ratio: 4 / 3;
+}
+
+.film-3{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed rgba(255, 255, 255, 0.5);
+    border-radius: var(--radius);
+}
+
+.film-3 svg{
+    width: 64%;
+    height: auto;
+    overflow: visible;
+}
+
+.ball{
+    position: absolute;
+    width: 22%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: white;
+}
+
+/* one bounce, from the left edge to the right edge */
+.film-1 .ball{ left: 14%; bottom: 8%; }
+.film-2 .ball{ left: 32%; bottom: 48%; }
+.film-4 .ball{ left: 46%; bottom: 48%; }
+.film-5 .ball{ left: 64%; bottom: 8%; }
+
+/*-- Playback: the light runs through the frames, the waves look for the ball --*/
+
+@media (prefers-reduced-motion: no-preference){
+    .ball{
+        animation: play 3.6s ease-out infinite backwards;
+    }
+
+    .film-2 .ball{ animation-delay: 0.3s; }
+    .film-4 .ball{ animation-delay: 1.5s; }
+    .film-5 .ball{ animation-delay: 1.8s; }
+
+    .wave{
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: 3.6s ease-out infinite backwards;
+    }
+
+    .to-left{ animation-name: search-left; }
+    .to-right{ animation-name: search-right; }
+    .wave-1{ animation-delay: 0.6s; }
+    .wave-2{ animation-delay: 0.75s; }
+    .wave-3{ animation-delay: 0.9s; }
+}
+
+@keyframes play{
+    0%{ opacity: 0.4; transform: scale(0.9); }
+    8%{ opacity: 1; transform: scale(1.08); }
+    45%, 100%{ opacity: 0.4; transform: scale(0.9); }
+}
+
+@keyframes search-left{
+    0%{ opacity: 0.4; transform: translateX(5px); }
+    12%{ opacity: 1; transform: translateX(-2px); }
+    45%, 100%{ opacity: 0.4; transform: translateX(5px); }
+}
+
+@keyframes search-right{
+    0%{ opacity: 0.4; transform: translateX(-5px); }
+    12%{ opacity: 1; transform: translateX(2px); }
+    45%, 100%{ opacity: 0.4; transform: translateX(-5px); }
+}
+
+@media (max-width: 768px){
+    .page-hero:has(+ .missing-section){
+        padding-top: 112px;
+    }
+
+    /* three larger frames read better than five tiny ones */
+    .film{
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .film-1,
+    .film-5{
+        display: none;
+    }
+}
