@@ -36,7 +36,9 @@ Nova Motion is not a real company. All work on the site is self-initiated and la
 
 - On the page itself only `transform` and `opacity` are animated. Light and trails are drawn on canvas.
 - Endless loops pause when they are off screen.
-- Videos load when they come close to the viewport. They are recordings of the real demos, at 60 fps.
+- One video plays at a time, the one that fills most of the screen. Videos are recordings of the real demos, at 60 fps.
+- Drawn light runs at 30 pictures a second and at most one million pixels. Every loop stops off screen and rests after about ten seconds without input.
+- `js/mark.js` draws the 3D logo on the home page, only while the scroll or the pointer moves it.
 - `prefers-reduced-motion` turns all of it off, and the page still works without JavaScript.
 
 ## Run it
