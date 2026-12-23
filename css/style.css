@@ -734,6 +734,14 @@ footer{
     margin-bottom: 12px;
 }
 
+/* room for a thumb */
+@media (pointer: coarse){
+    .links-wrapper a{
+        padding: 8px 0;
+        margin-bottom: 0;
+    }
+}
+
 .links-wrapper a:hover,
 .policy-div a:hover{
     opacity: 1;
