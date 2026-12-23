@@ -53,6 +53,24 @@
     text-wrap: pretty;
 }
 
+.statement-grid{
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 40px;
+}
+
+.statement-grid .statement{ font-size: clamp(32px, 3.9vw, 60px); }
+
+/* the logo in 3D, drawn by js/mark.js */
+.mark-3d{
+    display: block;
+    width: 100%;
+    aspect-ratio: 5 / 4;
+}
+
+.mark-3d.is-picture{ background: url("/assets/images/logo.svg") center / 70% no-repeat; }
+
 /*-- Work --*/
 
 .work-head{
@@ -425,7 +443,9 @@
     .hero-row .btn:not(.btn-plain){ width: 100%; }
     .hero-p{ font-size: 18px; }
 
-    .statement-section{ padding: 120px 0; }
+    .statement-section{ padding: 80px 0 120px; }
+    .statement-grid{ grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .mark-3d{ order: -1; aspect-ratio: 3 / 2; }
 
     .work-head,
     .feel-head{

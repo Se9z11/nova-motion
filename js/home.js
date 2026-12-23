@@ -39,13 +39,18 @@
         .to(panel.querySelector(".panel-inner"), { scale: 0.9 }, 0)
         .to(panel.querySelector(".panel-shade"), { opacity: 0.75 }, 0);
 
-      // A covered video is still "in view" for the browser, so stop it by hand
+      // A covered video is still "in view" for the browser, so mark it by hand
       const video = panel.querySelector("video");
+      const cover = (covered) => {
+        if (covered) video.dataset.covered = "";
+        else delete video.dataset.covered;
+        updateVideos();
+      };
       ScrollTrigger.create({
         trigger: panels[i + 1],
-        start: "top 10%",
-        onEnter: () => video.pause(),
-        onLeaveBack: () => video.play().catch(() => {})
+        start: "top 45%",
+        onEnter: () => cover(true),
+        onLeaveBack: () => cover(false)
       });
     });
   });
