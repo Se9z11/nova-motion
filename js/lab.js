@@ -1,5 +1,5 @@
 // Nova Motion lab: five toys, each in its own function.
-// A toy only runs while it is near the screen. With reduced motion nothing
+// A toy only runs while it is on screen and has something to draw. With reduced motion nothing
 // loops: every toy draws one complete still and redraws it when you change it.
 (() => {
   if (!window.gsap) {
@@ -20,36 +20,86 @@
 
   // === SHARED ===
 
-  // Calls step(seconds) every frame while the element is near the screen
-  function loop(element, step) {
-    let near = false;
+  // Toys that move on their own rest after this many seconds without input
+  const IDLE = 8;
+  let lastInput = performance.now();
+  const resting = () => performance.now() - lastInput > IDLE * 1000;
+
+  const loops = [];
+  function woken() {
+    lastInput = performance.now();
+    loops.forEach((one) => { if (one.auto()) one.wake(); });
+  }
+
+  // Browsers also send a pointermove when only the page moved under the mouse
+  let mouseX = null;
+  let mouseY = null;
+  window.addEventListener("pointermove", (event) => {
+    if (event.screenX === mouseX && event.screenY === mouseY) return;
+    mouseX = event.screenX;
+    mouseY = event.screenY;
+    woken();
+  }, { passive: true, capture: true });
+  ["pointerdown", "touchstart", "scroll", "keydown", "input", "click"].forEach((name) => {
+    window.addEventListener(name, woken, { passive: true, capture: true });
+  });
+
+  // Calls step(seconds) every frame while one of the elements is on screen and
+  // step answers true. After that nothing runs until wake() is called.
+  // auto says if any input on the page should wake it, not only its own
+  function loop(elements, step, auto = () => false) {
+    const seen = new Set();
     let running = false;
     let last = 0;
     const tick = () => {
       const now = performance.now();
+      // Fast screens get every second frame, 60 a second is plenty here
+      if (now - last < 10) return;
       const delta = Math.min((now - last) / 1000, 0.05);
       last = now;
-      step(delta);
+      if (!step(delta)) stop();
     };
-    const update = () => {
-      const wanted = near && !still.matches;
-      if (wanted === running) return;
-      running = wanted;
+    function stop() {
+      if (!running) return;
+      running = false;
+      gsap.ticker.remove(tick);
+    }
+    function wake() {
+      if (running || !seen.size || still.matches || document.hidden) return;
+      running = true;
       last = performance.now();
-      if (running) gsap.ticker.add(tick);
-      else gsap.ticker.remove(tick);
-    };
-    whileInView(element, () => { near = true; update(); }, () => { near = false; update(); });
-    still.addEventListener("change", update);
+      gsap.ticker.add(tick);
+    }
+    elements.forEach((element) => whileInView(element, () => {
+      seen.add(element);
+      lastInput = performance.now();
+      wake();
+    }, () => {
+      seen.delete(element);
+      if (!seen.size) stop();
+    }));
+    still.addEventListener("change", () => (still.matches ? stop() : wake()));
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) return stop();
+      lastInput = performance.now();
+      wake();
+    });
+    const one = { wake, auto, isRunning: () => running };
+    loops.push(one);
+    return one;
   }
+
+  // Sharp enough, but never more than about a million pixels
+  const pixelRatio = (width, height, most) =>
+    Math.min(window.devicePixelRatio || 1, most, Math.sqrt(1e6 / Math.max(width * height, 1)));
 
   // A 2D canvas that follows the size of its stage and draws in CSS pixels
   function canvas2d(canvas, onResize) {
     const view = { ctx: canvas.getContext("2d"), width: 0, height: 0 };
     new ResizeObserver(() => {
-      const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
       view.width = canvas.clientWidth;
       view.height = canvas.clientHeight;
+      const ratio = pixelRatio(view.width, view.height, 1.5);
       canvas.width = Math.round(view.width * ratio);
       canvas.height = Math.round(view.height * ratio);
       view.ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -113,6 +163,7 @@
     const REST = 0.7;
     const points = { x1: 0.16, y1: 1, x2: 0.3, y2: 1 };
     let clock = 0;
+    let shown = 0;
     let duration = 1.2;
     let raceWidth = 0;
     let shownCode = "";
@@ -179,7 +230,7 @@
       ctx.font = '300 14px "Inter", sans-serif';
       ctx.fillStyle = "rgba(255,255,255,0.7)";
       ctx.textAlign = "right";
-      ctx.fillText("arrived", width, toY(1) - 10);
+      ctx.fillText("arrived", width, toY(1) - 18);
       ctx.fillText("time", width, toY(0) + 22);
       ctx.textAlign = "left";
       ctx.fillText("start", 0, toY(0) + 22);
@@ -223,13 +274,15 @@
       const parts = 24;
       const size = (progress - from) / parts;
       ctx.strokeStyle = "white";
+      let reached = ease(from);
       for (let i = 0; i < parts && size > 0; i++) {
         ctx.globalAlpha = ((i + 1) / parts) ** 2;
         ctx.lineWidth = 1 + (i / parts) * 5;
         ctx.beginPath();
-        ctx.moveTo(toX(from), toY(ease(from)));
+        ctx.moveTo(toX(from), toY(reached));
         from += size;
-        ctx.lineTo(toX(from), toY(ease(from)));
+        reached = ease(from);
+        ctx.lineTo(toX(from), toY(reached));
         ctx.stroke();
       }
       ctx.globalAlpha = 1;
@@ -283,18 +336,24 @@
       if (still.matches) {
         draw(null);
         moveRunners(1, 1);
-      }
+      } else if (!motion.isRunning()) show();
     }
 
-    // There, a short rest, and back with the same curve
-    loop(graph.closest("section"), (delta) => {
-      clock = (clock + delta) % ((duration + REST) * 2);
+    function show() {
+      draw(shown);
       const back = clock >= duration + REST;
-      const progress = Math.min(1, (clock % (duration + REST)) / duration);
-      draw(progress);
-      if (back) moveRunners(1 - ease(progress), 1 - progress);
-      else moveRunners(ease(progress), progress);
-    });
+      if (back) moveRunners(1 - ease(shown), 1 - shown);
+      else moveRunners(ease(shown), shown);
+    }
+
+    // There, a short rest, and back with the same curve.
+    // Without input it finishes the move and stays where it arrived
+    const motion = loop([graph, race], (delta) => {
+      clock = (clock + delta) % ((duration + REST) * 2);
+      shown = Math.min(1, (clock % (duration + REST)) / duration);
+      show();
+      return !resting() || shown < 1;
+    }, () => true);
 
     function setPoint(i, { x, y }) {
       gsap.killTweensOf(points);
@@ -395,9 +454,10 @@
 
     function build() {
       const width = field.clientWidth;
+      const height = field.clientHeight;
       const phone = width <= 768;
       const nextColumns = phone ? 12 : clamp(18, 30, Math.round(width / 50));
-      const nextRows = phone ? 13 : 11;
+      const nextRows = phone ? clamp(6, 13, Math.round(height / 41)) : clamp(5, 11, Math.round(height / 48));
       if (nextColumns !== columns || nextRows !== rows) {
         columns = nextColumns;
         rows = nextRows;
@@ -495,6 +555,7 @@
       moveRing();
       if (still.matches) return drawStill();
       waves.push(newWave());
+      motion.wake();
       // Too many at once: the oldest fades out instead of stopping dead
       const running = waves.filter((wave) => !wave.dropped);
       if (running.length > 10) running[0].dropped = true;
@@ -508,9 +569,9 @@
       send();
     }
 
-    loop(field, (delta) => {
+    const motion = loop([field], (delta) => {
       // Until someone plays, the field shows what it can do
-      if (!touched && (idle -= delta) < 0) {
+      if (!touched && !resting() && (idle -= delta) < 0) {
         idle = 4.5;
         origin = { column: gsap.utils.random(2, columns - 3, 1), row: gsap.utils.random(1, rows - 2, 1) };
         send();
@@ -522,7 +583,8 @@
       waves = waves.filter((wave) => wave.weight && wave.age < wave.last + LENGTH);
       if (waves.length || moving) draw();
       moving = waves.length > 0;
-    });
+      return moving || (!touched && !resting());
+    }, () => !touched);
 
     field.addEventListener("click", (event) => {
       const at = inside(holder, event);
@@ -591,9 +653,16 @@
     let live = [];
     let flight = null;
 
-    const view = canvas2d(stage.querySelector("canvas"), () => { place(); draw(); });
-    const radius = () => disc.offsetWidth / 2;
-    const plotHeight = () => (view.height < 600 ? 92 : 128);
+    let size = disc.offsetWidth / 2;
+    const refresh = () => {
+      size = disc.offsetWidth / 2;
+      place();
+      draw();
+    };
+    const view = canvas2d(stage.querySelector("canvas"), refresh);
+    new ResizeObserver(refresh).observe(disc);
+    const radius = () => size;
+    const plotHeight = () => (view.height < 400 ? 64 : view.height < 600 ? 92 : 128);
     const center = () => ({ x: view.width / 2, y: (view.height - plotHeight()) / 2 });
 
     // The whole throw worked out in advance: distance over time, from 1 to -1
@@ -764,6 +833,7 @@
         flight = { axis, peak, age: 0 };
       }
       if (still.matches) drawStill();
+      else motion.wake();
     }
 
     // Reduced motion: the disc is home at once and the path stays as a drawing
@@ -782,8 +852,8 @@
       draw();
     }
 
-    loop(stage, (delta) => {
-      if (asleep && !held) return;
+    const motion = loop([stage], (delta) => {
+      if (asleep && !held) return false;
       const start = time;
       if (!held) {
         // Several short steps per frame keep the trail round at high speed
@@ -803,7 +873,9 @@
         }
       }
       time = start + delta;
-      trail = trail.filter((point) => time - point.time < TRAIL);
+      let old = 0;
+      while (old < trail.length && time - trail[old].time >= TRAIL) old++;
+      if (old) trail.splice(0, old);
       const energy = Math.abs(x.value) + Math.abs(y.value) + (Math.abs(x.speed) + Math.abs(y.speed)) / 20;
       if (!held && energy < 0.2 && !trail.length) {
         x.value = x.speed = y.value = y.speed = 0;
@@ -811,6 +883,8 @@
       }
       place();
       draw();
+      // A disc that is held still has nothing new to show
+      return held ? trail.length > 0 : !asleep;
     });
 
     drag(disc, {
@@ -823,14 +897,15 @@
         if (still.matches) trail = [];
         grip = { x: home.x + x.value - at.x, y: home.y + y.value - at.y };
         x.speed = y.speed = 0;
+        motion.wake();
       },
       move(event) {
         const home = center();
+        const now = inside(stage, event);
         const events = event.getCoalescedEvents?.() || [];
         for (const step of events.length ? events : [event]) {
-          const at = inside(stage, step);
-          x.value = clamp(-home.x, home.x, at.x + grip.x - home.x);
-          y.value = clamp(-home.y, home.y, at.y + grip.y - home.y);
+          x.value = clamp(-home.x, home.x, now.x + step.clientX - event.clientX + grip.x - home.x);
+          y.value = clamp(-home.y, home.y, now.y + step.clientY - event.clientY + grip.y - home.y);
           samples.push({ x: x.value, y: y.value, time: step.timeStamp });
           if (!still.matches) remember();
         }
@@ -838,7 +913,7 @@
         if (still.matches) {
           place();
           draw();
-        }
+        } else motion.wake();
       },
       end(event) {
         held = false;
@@ -884,6 +959,7 @@
         describe();
         asleep = false;
         if (still.matches) draw();
+        else motion.wake();
       });
       // Feel the new numbers right away
       input.addEventListener("change", throwIt);
@@ -899,10 +975,11 @@
 
     // One throw as a hello, the first time the stage is really in view
     const hello = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
+      // On a small screen the stage may never fit, so filling the screen counts too
+      if (entry.intersectionRatio < 0.6 && entry.intersectionRect.height < window.innerHeight * 0.6) return;
       hello.disconnect();
       if (asleep) push(0.95, -0.35);
-    }, { threshold: 0.6 });
+    }, { threshold: [0.3, 0.4, 0.5, 0.6] });
     hello.observe(stage);
   }
 
@@ -919,20 +996,25 @@
     let clock = 0;
     let pointer = null;
     let sway = 1;
+    let stageWidth = 0;
+    let stageHeight = 0;
 
     const force = () => reach / 10;
 
     // Middle of every letter without its own transform, so nothing jitters
     function measure() {
+      stageWidth = stage.clientWidth;
+      stageHeight = stage.clientHeight;
       word.style.fontSize = "100px";
-      const room = stage.clientWidth * 0.9;
-      size = Math.min((room / Math.max(word.offsetWidth, 1)) * 100, stage.clientHeight * 0.62);
+      const room = stageWidth * 0.9;
+      size = Math.min((room / Math.max(word.offsetWidth, 1)) * 100, stageHeight * 0.62);
       word.style.fontSize = `${size}px`;
       for (const letter of letters) {
         letter.x = word.offsetLeft + letter.element.offsetLeft + letter.element.offsetWidth / 2;
         letter.y = word.offsetTop + letter.element.offsetTop + letter.element.offsetHeight / 2;
       }
       if (still.matches) draw(0);
+      else motion.wake();
     }
 
     function write() {
@@ -950,7 +1032,7 @@
         const element = document.createElement("span");
         element.textContent = char;
         element.dataset.letter = char;
-        const letter = { char, element, near: 0 };
+        const letter = { char, element, near: 0, tint: "" };
         for (const name of ["rise", "turn", "grow"]) letter[name] = { value: 0, speed: 0 };
         if (old.length && !still.matches) {
           letter.rise.value = -0.7;
@@ -966,10 +1048,13 @@
       measure();
     }
 
+    // Answers true while a letter still moves
     function draw(delta) {
-      // The swaying calms down while a pointer is near
-      sway += ((pointer ? 0.15 : 1) - sway) * (1 - Math.exp(-delta * 4));
-      const radius = Math.max(size * 0.9, stage.clientWidth * 0.12) * (0.6 + force() * 0.9);
+      const calm = resting();
+      let moving = !calm;
+      // The swaying calms down while a pointer is near, and ends without input
+      sway += ((calm ? 0 : pointer ? 0.15 : 1) - sway) * (1 - Math.exp(-delta * 4));
+      const radius = Math.max(size * 0.9, stageWidth * 0.12) * (0.6 + force() * 0.9);
 
       letters.forEach((letter, i) => {
         const phase = clock * 2.1 - i * 0.55;
@@ -989,6 +1074,8 @@
           springStep(letter.turn, turn, 190, 13, delta);
           springStep(letter.grow, -near * 0.3, 190, 15, delta);
           letter.near += (near - letter.near) * (1 - Math.exp(-delta * 9));
+          moving ||= sway > 0.004 || Math.abs(letter.rise.speed) > 0.002 || Math.abs(letter.turn.speed) > 0.05
+            || Math.abs(letter.grow.speed) > 0.002 || Math.abs(letter.near - near) > 0.002;
         } else {
           letter.rise.value = rise;
           letter.turn.value = turn;
@@ -997,14 +1084,17 @@
         }
         const { style } = letter.element;
         style.transform = `translateY(${(letter.rise.value * size).toFixed(2)}px) rotate(${letter.turn.value.toFixed(2)}deg) scale(${(1 + letter.grow.value).toFixed(3)})`;
-        style.setProperty("--near", letter.near.toFixed(3));
+        const tint = letter.near.toFixed(3);
+        if (tint !== letter.tint) style.setProperty("--near", tint);
+        letter.tint = tint;
       });
+      return moving;
     }
 
-    loop(stage, (delta) => {
+    const motion = loop([stage], (delta) => {
       clock += delta;
-      draw(delta);
-    });
+      return draw(delta);
+    }, () => true);
 
     let preview;
     const follow = (event) => {
@@ -1014,6 +1104,7 @@
     };
     const leave = () => {
       pointer = null;
+      motion.wake();
       if (still.matches) {
         sway = 1;
         draw(0);
@@ -1030,7 +1121,7 @@
       reach = Number(slider.value);
       slider.parentElement.querySelector("output").textContent = slider.value;
       // The hand is on the slider, so a stand-in pointer shows what changed
-      pointer = { x: stage.clientWidth * (0.1 + force() * 0.6), y: stage.clientHeight / 2 + size * 0.4 };
+      pointer = { x: stageWidth * (0.1 + force() * 0.6), y: stageHeight / 2 + size * 0.4 };
       clearTimeout(preview);
       preview = setTimeout(leave, 1100);
       if (still.matches) draw(0);
@@ -1039,7 +1130,10 @@
     write();
     new ResizeObserver(measure).observe(stage);
     document.fonts?.load('600 100px "Space Grotesk"').then(measure).catch(() => {});
-    still.addEventListener("change", () => draw(0));
+    still.addEventListener("change", () => {
+      sway = 1;
+      draw(0);
+    });
   }
 
   // === 5. LIGHT ===
@@ -1097,8 +1191,10 @@
     const LIFE = 5.5;
     const STEP = 8;
     const LIMIT = 1600;
-    const PAIRS = [[MAGENTA, VIOLET], [CYAN, VIOLET], [GREEN, CYAN], [MAGENTA, CYAN]];
+    const PAIRS = [[MAGENTA, VIOLET], [CYAN, VIOLET], [GREEN, CYAN], [MAGENTA, CYAN]]
+      .map((pair) => pair.map((color) => new Float32Array(color.map((value) => value / 255))));
     const data = new Float32Array(LIMIT * 2 * 7);
+    const spots = new Float32Array(LIMIT * 2);
     const at = {};
     const keys = new Set();
     let strokes = [];
@@ -1106,12 +1202,14 @@
     let ghost = null;
     let pair = 0;
     let clock = 0;
+    let pace = 1;
     let quiet = 99;
     let width = 0;
     let height = 0;
     let dirty = true;
     let ready = false;
     let brush = null;
+    let byKeys = false;
 
     function setup() {
       const program = gl.createProgram();
@@ -1140,14 +1238,16 @@
     }
 
     function resize() {
-      const ratio = Math.min(window.devicePixelRatio || 1, window.innerWidth <= 768 ? 1.5 : 1.25);
       width = canvas.clientWidth;
       height = canvas.clientHeight;
+      const ratio = pixelRatio(width, height, window.innerWidth <= 768 ? 1.5 : 1.25);
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
       gl.viewport(0, 0, canvas.width, canvas.height);
       dirty = true;
+      // A new size empties the canvas, so fill it even when the toy rests
       if (still.matches) drawStill();
+      else draw();
     }
 
     function newStroke(x, y) {
@@ -1190,23 +1290,22 @@
 
     // Returns how many points it used
     function drawStroke(line, room) {
-      const points = line.points.slice(-room);
-      const count = points.length;
+      const { points } = line;
+      const first = Math.max(0, points.length - room);
+      const count = points.length - first;
       if (count < 3) return 0;
-      const end = points[count - 1].length;
-      const begin = points[0].length;
-      const spots = [];
+      const end = points[points.length - 1].length;
+      const begin = points[first].length;
       let n = 0;
-      for (const point of points) {
+      for (let i = 0; i < count; i++) {
+        const point = points[first + i];
         // Old light drifts like smoke
         const age = still.matches ? 0 : clock - point.born;
-        spots.push(
-          point.x + Math.sin(point.y * 0.008 + line.seed + age * 0.5) * age * 9,
-          point.y + Math.cos(point.x * 0.007 + line.seed + age * 0.4) * age * 9
-        );
+        spots[i * 2] = point.x + Math.sin(point.y * 0.008 + line.seed + age * 0.5) * age * 9;
+        spots[i * 2 + 1] = point.y + Math.cos(point.x * 0.007 + line.seed + age * 0.4) * age * 9;
       }
       for (let i = 0; i < count; i++) {
-        const point = points[i];
+        const point = points[first + i];
         const age = still.matches ? 0 : (clock - point.born) / LIFE;
         const a = Math.max(0, i - 4) * 2;
         const b = Math.min(count - 1, i + 4) * 2;
@@ -1218,7 +1317,7 @@
         const wide = point.width * (1 + age * 0.9) * open * Math.sqrt(tip);
         const half = Math.sign(wide || 1) * Math.max(Math.abs(wide), 0.8);
         const light = Math.max(0, 1 - age) ** 1.6;
-        for (const side of [-1, 1]) {
+        for (let side = -1; side < 2; side += 2) {
           data[n++] = spots[i * 2] - (dy / size) * half * side;
           data[n++] = spots[i * 2 + 1] + (dx / size) * half * side;
           data[n++] = half * side;
@@ -1228,8 +1327,8 @@
           data[n++] = half;
         }
       }
-      gl.uniform3fv(at.colorA, line.colors[0].map((value) => value / 255));
-      gl.uniform3fv(at.colorB, line.colors[1].map((value) => value / 255));
+      gl.uniform3fv(at.colorA, line.colors[0]);
+      gl.uniform3fv(at.colorB, line.colors[1]);
       gl.uniform1f(at.seed, line.seed);
       gl.bufferSubData(gl.ARRAY_BUFFER, 0, data.subarray(0, n));
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, count * 2);
@@ -1257,15 +1356,20 @@
       line.targetY = spot.y;
     }
 
-    loop(stage, (delta) => {
+    loop([stage], (real) => {
+      // Without input time slows down to zero and the light stays as a picture
+      const calm = resting() && !keys.size;
+      pace += ((calm ? 0 : 1) - pace) * (1 - Math.exp(-real * (calm ? 3 : 12)));
+      if (calm && pace < 0.01) pace = 0;
+      const delta = real * pace;
       clock += delta;
       quiet += delta;
 
       if (keys.size && brush) {
         let { x, y } = brush;
         for (const key of keys) {
-          x += ARROWS[key][0] * delta * 620;
-          y += ARROWS[key][1] * delta * 620;
+          x += ARROWS[key][0] * real * 620;
+          y += ARROWS[key][1] * real * 620;
         }
         paintTo(clamp(0, width, x), clamp(0, height, y));
       }
@@ -1276,7 +1380,7 @@
         aim(ghost, spot);
         moveBrush(ghost, delta);
       }
-      if (stroke) moveBrush(stroke, delta);
+      if (stroke) moveBrush(stroke, real);
 
       for (const line of strokes) {
         const alive = line.points.findIndex((point) => clock - point.born < LIFE);
@@ -1286,7 +1390,8 @@
 
       if (strokes.length || dirty) draw();
       dirty = strokes.length > 0;
-    });
+      return pace > 0;
+    }, () => true);
 
     function drawStill() {
       if (!strokes.length && quiet > 6 && width) {
@@ -1324,6 +1429,9 @@
     }
 
     const paint = (event) => {
+      // The mouse starts its own stroke, not at the end of the keyboard one
+      if (byKeys) stroke = null;
+      byKeys = false;
       const spot = inside(canvas, event);
       paintTo(spot.x, spot.y);
     };
@@ -1341,7 +1449,13 @@
       event.preventDefault();
       brush ||= { x: width / 2, y: height / 2 };
       if (still.matches) paintTo(clamp(0, width, brush.x + arrow[0] * 28), clamp(0, height, brush.y + arrow[1] * 28));
-      else keys.add(event.key);
+      else if (!event.repeat) {
+        // The first step comes at once, so a short tap paints too
+        stroke ||= newStroke(brush.x, brush.y);
+        byKeys = true;
+        keys.add(event.key);
+        paintTo(clamp(0, width, brush.x + arrow[0] * 24), clamp(0, height, brush.y + arrow[1] * 24));
+      }
     });
     canvas.addEventListener("keyup", (event) => keys.delete(event.key));
     canvas.addEventListener("blur", () => {

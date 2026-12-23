@@ -106,7 +106,7 @@
 .lab-graph{
     position: relative;
     grid-row: 1 / 3;
-    height: 640px;
+    height: clamp(420px, calc(100svh - 96px), 640px);
     touch-action: pan-y;
     -webkit-user-select: none;
     user-select: none;
@@ -310,7 +310,7 @@
 
 .lab-field{
     position: relative;
-    height: 620px;
+    height: clamp(280px, calc(100svh - 120px), 620px);
     margin: 40px 0 32px;
     overflow: hidden;
     cursor: crosshair;
@@ -465,7 +465,7 @@
 
 .lab-spring-stage{
     position: relative;
-    height: 720px;
+    height: clamp(300px, calc(100svh - 96px), 720px);
     touch-action: pan-y;
     -webkit-user-select: none;
     user-select: none;
@@ -524,7 +524,7 @@
     position: relative;
     display: grid;
     place-items: center;
-    height: clamp(380px, 38vw, 620px);
+    height: min(max(380px, 38vw), 78svh, 620px);
     overflow: hidden;
     touch-action: pan-y;
     cursor: default;
@@ -599,7 +599,7 @@
     position: relative;
     height: 88vh;
     height: 88svh;
-    min-height: 560px;
+    min-height: min(560px, calc(100svh - 24px));
     max-height: 960px;
     touch-action: pan-y;
 }
@@ -707,7 +707,7 @@
     .lab-curve-grid{ grid-template-rows: none; }
     .lab-curve-head{ order: -1; text-align: center; }
     .lab-curve-head .lab-hint{ display: none; }
-    .lab-graph{ grid-row: auto; height: 440px; }
+    .lab-graph{ grid-row: auto; height: min(440px, 84svh); }
     .lab-presets{ align-self: auto; margin-top: 0; }
     .lab-presets button{ flex-direction: row; padding: 14px 0; }
     .lab-presets button::before{ top: 50%; }
@@ -724,7 +724,7 @@
     .lab-code code{ font-size: clamp(14px, 4.6vw, 34px); }
     .lab-status{ text-align: center; }
 
-    .lab-field{ height: 540px; margin-top: 16px; }
+    .lab-field{ height: min(540px, 84svh); margin-top: 16px; }
     .lab-bars{ inset: 24px 12px; }
     .lab-bars i{ width: 3px; height: 26px; }
     .lab-stagger-controls .btn{ justify-self: center; }
@@ -738,16 +738,16 @@
     .lab-spring-text{ text-align: center; }
     .lab-spring-text > p{ margin-bottom: 20px; }
     .lab-spring-text .lab-verdict{ min-height: 48px; margin: 8px 0 20px; }
-    .lab-spring-stage{ order: -1; height: 520px; }
+    .lab-spring-stage{ order: -1; height: clamp(300px, 80svh, 520px); }
     .lab-disc{ width: 80px; height: 80px; margin: -40px 0 0 -40px; }
 
     .lab-type-head{ display: block; text-align: center; }
     .lab-type-head p{ margin: 16px auto 0; }
-    .lab-word-stage{ height: 260px; }
+    .lab-word-stage{ height: min(260px, 78svh); }
     .lab-field-text{ text-align: center; }
     .lab-field-text input{ font-size: 24px; text-align: center; }
 
-    .lab-paint-stage{ height: 78svh; min-height: 480px; }
+    .lab-paint-stage{ height: 78svh; min-height: min(480px, 94svh); }
     .lab-paint-text{ left: 24px; right: 24px; bottom: 96px; text-align: left; }
     .lab-paint-text h2{ text-align: left; }
     .lab-paint-controls{ left: 24px; right: 24px; bottom: 24px; gap: 12px; }
@@ -757,4 +757,35 @@
 
     .lab-end-grid{ text-align: center; }
     .lab-end-grid p{ margin-left: auto; margin-right: auto; }
+}
+
+/*-- Phone on its side: every stage fits under the menu, and the tall text
+     next to it scrolls past while the stage stays --*/
+
+@media (max-height: 500px) and (min-width: 560px){
+    .lab-graph, .lab-spring-stage{
+        height: calc(100svh - 104px);
+        min-height: 240px;
+    }
+
+    .lab-disc{ width: 64px; height: 64px; margin: -32px 0 0 -32px; }
+    .lab-bars i{ height: 24px; }
+
+    .lab-paint-text{ left: 24px; right: auto; bottom: 20px; max-width: 46%; }
+    .lab-paint-text h2{ margin-bottom: 4px; font-size: 32px; }
+    .lab-paint-text p{ font-size: 16px; }
+    .lab-paint-controls{ left: auto; right: 24px; bottom: 24px; gap: 12px; }
+    .lab-paint-controls .btn{ flex: none; width: 148px; }
+    .lab-paint-controls .btn + .btn{ width: 88px; }
+}
+
+@media (max-height: 500px) and (min-width: 769px){
+    .lab-graph, .lab-spring-stage{ position: sticky; top: 88px; }
+    .lab-spring-grid{ align-items: start; }
+}
+
+/*-- Very wide screens: the bars grow with the field --*/
+
+@media (min-width: 1800px){
+    .lab-bars i{ width: 6px; height: 42px; border-radius: 3px; }
 }

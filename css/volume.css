@@ -137,7 +137,7 @@
 .poster[data-word="echo"] .poster-word{
     left: 5cqw;
     bottom: 13cqh;
-    font-size: 27cqw;
+    font-size: min(27cqw, 62cqh);
     font-weight: 700;
     line-height: 0.8;
     letter-spacing: -0.03em;
@@ -169,7 +169,7 @@
     bottom: 18cqh;
     display: flex;
     justify-content: space-between;
-    font-size: 31cqw;
+    font-size: min(31cqw, 72cqh);
     font-weight: 700;
 }
 
@@ -206,7 +206,7 @@
 
 .stage{
     position: relative;
-    height: clamp(440px, calc(100svh - 236px), 860px);
+    height: clamp(380px, calc(100svh - 236px), 860px);
     margin-top: 48px;
     overflow: hidden;
     border: solid white;
@@ -751,4 +751,32 @@ html:not(.js) .stage .poster{
 
     .learned-grid{ grid-template-columns: 1fr; gap: 48px; text-align: center; }
     .learned-head{ position: static; }
+}
+
+/*-- Phone on its side: the poster and its controls fit on one screen --*/
+
+@media (max-height: 500px) and (min-width: 560px){
+    .stage{ height: max(190px, calc(100svh - 158px)); margin-top: 24px; }
+    .stage .poster-top{ top: 14px; font-size: 14px; }
+    .stage .poster-low{ bottom: 14px; font-size: 14px; }
+    .stage .poster[data-word="loud"] .poster-word{ top: 40px; }
+
+    .desk{ grid-template-columns: 1fr auto auto; gap: 20px; margin-top: 12px; }
+    .desk-picks{ order: 0; grid-column: auto; text-align: left; }
+    .picks{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+    .picks .btn{ width: 100%; }
+    .desk-picks p{ min-height: 48px; font-size: 16px; }
+    .desk-number b{ font-size: 48px; }
+    .knob{ width: 108px; height: 108px; }
+}
+
+/* taller than the screen would hide its last lines while it sticks */
+@media (max-height: 560px){
+    .learned-head{ position: static; }
+}
+
+/*-- Very wide screens --*/
+
+@media (min-width: 1800px){
+    .stage .poster-top, .stage .poster-low{ left: 48px; right: 48px; font-size: 24px; }
 }

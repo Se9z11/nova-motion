@@ -64,6 +64,9 @@
     return { y: 0, squash: ring + crouch, air: 0 };
   }
 
+  // Still version: one good moment of every poster. The knob still changes it
+  const STILL = { loud: 0.06, hush: 1.6, echo: 0.5, drop: ENTRY + JUMP - 0.42 };
+
   // === POSTERS ===
   function createPoster(element) {
     const poster = {
@@ -73,6 +76,10 @@
       small: element.querySelector(".poster-low"),
       glow: element.querySelector(".poster-glow"),
       life: 0,
+      pace: 1,
+      stop: 0,
+      still: STILL[element.dataset.word],
+      stale: true,
       width: 1,
       height: 1,
       places: [],
@@ -99,6 +106,11 @@
         x: (letter.offsetLeft + letter.offsetWidth / 2 + letter.offsetParent.offsetLeft) / poster.width,
         y: (letter.offsetTop + letter.offsetHeight / 2 + letter.offsetParent.offsetTop) / poster.height
       }));
+      if (poster.word === "drop") {
+        const [letter] = poster.letters;
+        poster.letterHeight = letter.offsetHeight || 1;
+        poster.room = max(0.1, (letter.offsetTop + letter.offsetParent.offsetTop) / poster.height);
+      }
       // loud is drawn at full height and scaled down, so the edges stay sharp
       if (poster.word === "loud") {
         const rows = poster.letters[3].offsetTop > poster.letters[0].offsetTop + 4 ? 2 : 1;
@@ -174,9 +186,7 @@
     },
 
     drop(poster, time, level, hand) {
-      const { height } = poster;
-      const letterHeight = poster.letters[0].offsetHeight || 1;
-      const room = max(0.1, (poster.letters[0].offsetTop + poster.letters[0].offsetParent.offsetTop) / height);
+      const { height, letterHeight, room } = poster;
       let knock = 0;
       poster.letters.forEach((letter, i) => {
         const since = time - [0, 0.13, 0.31, 0.2][i];
@@ -226,9 +236,9 @@
   const posters = [...document.querySelectorAll(".poster")].map(createPoster);
   const staged = posters.filter((poster) => stage.contains(poster.element));
   staged.forEach((poster) => { poster.onStage = true; });
-  let stageVisible = true;
+  let stageVisible = false;
   let rulesVisible = false;
-  let ruleTime = 0;
+  const chart = { life: 0, pace: 1, stop: 0, still: 1.1 };
 
   // Distance from the middle of the stage, wrapped so the strip has no ends
   const away = (i) => ((((i - strip.at + 2) % 4) + 4) % 4) - 2;
@@ -236,12 +246,15 @@
   function placeStrip() {
     staged.forEach((poster, i) => {
       const distance = away(i);
-      poster.visible = abs(distance) < 0.999;
+      const visible = abs(distance) < 0.999;
+      if (visible && !poster.visible) poster.stale = true;
+      poster.visible = visible;
       poster.element.style.visibility = poster.visible ? "visible" : "hidden";
       poster.element.style.transform = `translateX(${distance * 100}%)`;
       // the sheet moves slower than its edge, which makes the switch a wipe
       poster.element.firstElementChild.style.transform = `translateX(${distance * -62}%)`;
     });
+    wake();
   }
 
   // === TIMING CHART ===
@@ -255,42 +268,108 @@
 
   function drawRules() {
     rules.forEach((rule) => {
-      const time = ruleTime % 4;
+      const time = chart.life % 4;
       rule.style.transform = `translateX(${(time / 4) * 100}%)`;
       rule.firstElementChild.style.transform = `translateY(${-TRACE[rule.dataset.rule](time) * 100}%)`;
     });
   }
 
   // === LOOP ===
-  function tick(time, delta) {
-    const seconds = min(delta, 50) / 1000;
-    // ends exactly on the target, so zero volume really is still
-    const follow = (from, to, speed) => (abs(to - from) < 0.001 ? to : mix(from, to, 1 - exp(-seconds * speed)));
-    state.level = follow(state.level, volume / 100, 14);
-    state.hand.x = follow(state.hand.x, state.target.x, 9);
-    state.hand.y = follow(state.hand.y, state.target.y, 9);
-    state.hand.on = follow(state.hand.on, state.target.on, 5);
+  // Runs only while something on screen moves. Without input every clock slows
+  // down after IDLE seconds and stops on its still moment, never in mid air
+  const IDLE = 8;
+  let lastInput = performance.now();
+  let lastFrame = 0;
+  let running = false;
 
-    posters.forEach((poster) => {
-      if (!poster.visible || (poster.onStage && !stageVisible)) return;
-      poster.life += seconds;
-      draw(poster);
-    });
-    if (rulesVisible) {
-      ruleTime += seconds;
-      drawRules();
+  // Moves one clock on. Answers false when it stands
+  function advance(clock, seconds, resting) {
+    if (!resting) {
+      clock.stop = 0;
+      clock.pace += (1 - clock.pace) * (1 - exp(-seconds * 6));
+      clock.life += seconds * clock.pace;
+      return true;
     }
+    if (!clock.pace) return false;
+    if (!clock.stop) {
+      let way = (((clock.still - clock.life) % 2) + 2) % 2;
+      if (way < 0.4) way += 2;
+      clock.stop = clock.life + way;
+      clock.way = way / clock.pace ** 2;
+    }
+    clock.pace = max(0.04, sqrt(max(0, clock.stop - clock.life) / clock.way));
+    clock.life += seconds * clock.pace;
+    if (clock.life >= clock.stop) {
+      clock.life = clock.stop;
+      clock.pace = 0;
+    }
+    return true;
   }
 
-  // Still version: one good moment of every poster. The knob still changes it
-  const STILL = { loud: 0.06, hush: 1.6, echo: 0.5, drop: ENTRY + JUMP - 0.42 };
+  // ends exactly on the target, so zero volume really is still
+  const follow = (from, to, amount) => (abs(to - from) < 0.001 ? to : mix(from, to, amount));
+
+  function tick() {
+    const now = performance.now();
+    // Fast screens get every second frame, 60 a second is plenty here
+    if (now - lastFrame < 10) return;
+    const seconds = min(now - lastFrame, 50) / 1000;
+    lastFrame = now;
+    const resting = now - lastInput > IDLE * 1000;
+    const { hand, target } = state;
+
+    const settling = state.level !== volume / 100 || hand.on !== target.on
+      || (hand.on > 0 && (hand.x !== target.x || hand.y !== target.y));
+    if (settling) {
+      state.level = follow(state.level, volume / 100, 1 - exp(-seconds * 14));
+      hand.x = follow(hand.x, target.x, 1 - exp(-seconds * 9));
+      hand.y = follow(hand.y, target.y, 1 - exp(-seconds * 9));
+      hand.on = follow(hand.on, target.on, 1 - exp(-seconds * 5));
+    }
+
+    let busy = settling && (stageVisible || posters.some((poster) => !poster.onStage && poster.visible));
+    for (const poster of posters) {
+      if (!poster.visible || (poster.onStage && !stageVisible)) continue;
+      // At zero volume nothing moves once the letters have landed
+      const flat = state.level === 0 && poster.life > 1;
+      const moved = !flat && advance(poster, seconds, resting);
+      if (moved || settling || poster.stale) draw(poster);
+      poster.stale = false;
+      busy ||= moved;
+    }
+    if (rulesVisible && advance(chart, seconds, resting)) {
+      drawRules();
+      busy = true;
+    }
+    if (!busy) sleep();
+  }
+
+  function sleep() {
+    if (!running) return;
+    running = false;
+    gsap.ticker.remove(tick);
+  }
+
+  function wake() {
+    if (running || !moving || document.hidden) return;
+    if (!stageVisible && !rulesVisible && !posters.some((poster) => !poster.onStage && poster.visible)) return;
+    running = true;
+    lastFrame = performance.now();
+    gsap.ticker.add(tick);
+  }
+
+  function woken() {
+    lastInput = performance.now();
+    wake();
+  }
+
   function pose() {
     state.level = volume / 100;
     posters.forEach((poster) => {
       poster.life = STILL[poster.word];
       draw(poster);
     });
-    ruleTime = 1.1;
+    chart.life = chart.still;
     drawRules();
   }
 
@@ -311,7 +390,7 @@
       return;
     }
     // a poster that is out of sight starts from its first beat
-    if (!staged[next].visible) staged[next].life = 0;
+    if (!staged[next].visible) Object.assign(staged[next], { life: 0, pace: 1, stop: 0 });
     gsap.to(strip, { at: heading, duration: 0.95, ease: "expo.out", overwrite: true, onUpdate: placeStrip });
   }
 
@@ -327,7 +406,8 @@
     knob.setAttribute("aria-valuetext", shown ? `${shown} percent` : "silent");
     numbers.forEach((number) => { number.textContent = shown; });
     slider.value = shown;
-    if (!moving) pose();
+    if (moving) wake();
+    else pose();
   }
 
   let drag = null;
@@ -383,6 +463,7 @@
   }
   const leave = () => {
     state.target.on = 0;
+    wake();
     if (!moving) {
       state.hand.on = 0;
       pose();
@@ -393,11 +474,34 @@
   stage.addEventListener("pointerleave", leave);
   stage.addEventListener("pointercancel", leave);
 
+  // === WAKE ===
+  // Browsers also send a pointermove when only the page moved under the mouse
+  let mouseX = null;
+  let mouseY = null;
+  window.addEventListener("pointermove", (event) => {
+    if (event.screenX === mouseX && event.screenY === mouseY) return;
+    mouseX = event.screenX;
+    mouseY = event.screenY;
+    woken();
+  }, { passive: true, capture: true });
+  ["pointerdown", "touchstart", "scroll", "keydown", "input", "click"].forEach((name) => {
+    window.addEventListener(name, woken, { passive: true, capture: true });
+  });
+  document.addEventListener("visibilitychange", () => (document.hidden ? sleep() : woken()));
+
   // === START ===
-  whileInView(stage, () => { stageVisible = true; }, () => { stageVisible = false; });
-  whileInView(rulesBox, () => { rulesVisible = true; }, () => { rulesVisible = false; });
+  whileInView(stage, () => {
+    stageVisible = true;
+    staged.forEach((poster) => { poster.stale = true; });
+    woken();
+  }, () => { stageVisible = false; });
+  whileInView(rulesBox, () => { rulesVisible = true; woken(); }, () => { rulesVisible = false; });
   posters.filter((poster) => !poster.onStage).forEach((poster) => {
-    whileInView(poster.element, () => { poster.visible = true; }, () => { poster.visible = false; });
+    whileInView(poster.element, () => {
+      poster.visible = true;
+      poster.stale = true;
+      woken();
+    }, () => { poster.visible = false; });
   });
 
   setVolume(START);
@@ -408,10 +512,10 @@
 
   gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
     moving = true;
-    gsap.ticker.add(tick);
+    woken();
     return () => {
       moving = false;
-      gsap.ticker.remove(tick);
+      sleep();
       gsap.killTweensOf(strip);
       strip.at = heading;
       placeStrip();
