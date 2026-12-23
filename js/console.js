@@ -142,7 +142,10 @@
       return;
     }
     // Stop, or stop and play again, may have happened while the audio woke up
-    if (run !== thisRun) return;
+    if (run !== thisRun) {
+      if (!run) context.suspend();
+      return;
+    }
 
     run.chain = makeChain();
     run.nextTime = context.currentTime + 0.05;

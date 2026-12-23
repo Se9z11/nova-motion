@@ -136,23 +136,39 @@
     const page = figure.querySelector(".mini-live");
     const find = gsap.utils.selector(page);
     let show;
+    let onScreen = false;
+    let wanted = !reduced.matches;
 
+    // Three rounds, then the page rests in its finished state
     function setMovement(on) {
       button.setAttribute("aria-pressed", on);
       button.textContent = on ? "movement: on" : "movement: off";
       show?.revert();
       show = null;
       if (!on) return;
-      show = gsap.timeline({ repeat: -1, repeatDelay: 1.6 })
-        .fromTo(find(".mini-light"), { xPercent: -7, scale: 1.25 }, { xPercent: 5, scale: 1.12, duration: 5.4, ease: "sine.inOut" }, 0)
+      show = gsap.timeline({ paused: !onScreen, repeat: 2, repeatDelay: 1.6, onComplete: () => setMovement(false) })
+        .fromTo(find(".mini-light"), { xPercent: -7, scale: 1.25 }, { xPercent: 0, scale: 1, duration: 5.4, ease: "sine.inOut" }, 0)
         .from(find(".mini-title span"), { yPercent: 115, duration: 1.3, stagger: 0.12, ease: "expo.out" }, 0.3)
         .from(find(".mini-text, .mini-btn"), { y: 24, opacity: 0, duration: 1.2, stagger: 0.1, ease: "power3.out" }, 0.7)
         .from(find(".mini-pics > div"), { y: 60, opacity: 0, duration: 1.2, stagger: 0.2, ease: "power3.out" }, 1.1);
     }
 
-    button.addEventListener("click", () => setMovement(!show));
-    setMovement(!reduced.matches);
-    reduced.addEventListener("change", () => setMovement(!reduced.matches));
-    whileInView(page, () => show?.resume(), () => show?.pause());
+    button.addEventListener("click", () => {
+      wanted = !show;
+      setMovement(wanted);
+    });
+    setMovement(wanted);
+    reduced.addEventListener("change", () => {
+      wanted = !reduced.matches;
+      setMovement(wanted);
+    });
+    whileInView(page, () => {
+      onScreen = true;
+      if (show) show.resume();
+      else if (wanted) setMovement(true);
+    }, () => {
+      onScreen = false;
+      show?.pause();
+    });
   });
 })();

@@ -265,3 +265,20 @@
     .note{ grid-template-columns: 1fr; gap: 12px; padding: 28px 0; }
     .note-value{ grid-column: auto; }
 }
+
+/* A phone on its side shows the finished frame, so it has to fit */
+@media (max-height: 479px){
+    .stage{
+        height: max(320px, calc(100vh - 40px));
+    }
+}
+
+/* no single word on the last line */
+.section-content .content-p{
+    text-wrap: balance;
+}
+
+/* nothing to skip when the demo is one still frame */
+.demo-section:not(:has(.is-live)) .btn-plain{
+    display: none;
+}

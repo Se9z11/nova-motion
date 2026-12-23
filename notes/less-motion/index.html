@@ -91,7 +91,7 @@
                             </div><p><strong>less motion</strong> the page is ready</p></div>
                     </div>
                     <div class="figure-bar">
-                        <figcaption>One small page, twice. Turn the movement off and both sides are the same design.</figcaption>
+                        <figcaption>One small page, twice. It plays three times and rests. With the movement off, both sides are the same design.</figcaption>
                         <div class="figure-controls"><button class="btn js-mini" type="button" aria-pressed="false">movement: off</button></div>
                     </div>
                 </figure><section class="note-part">
@@ -123,8 +123,8 @@
                     <caption class="visually-hidden">What each part of the site does with and without motion</caption>
                     <thead><tr><th scope="col">part</th><th scope="col">with motion</th><th scope="col">with less motion</th></tr></thead>
                     <tbody>
-                        <tr><th scope="row">ribbons of light</th><td data-name="with motion">redrawn on every frame</td><td data-name="with less motion">one still frame, drawn again only if the window changes size</td></tr>
-                        <tr><th scope="row">videos</th><td data-name="with motion">load near the screen, then loop</td><td data-name="with less motion">never requested, the still picture stays</td></tr>
+                        <tr><th scope="row">ribbons of light</th><td data-name="with motion">redrawn up to 30 times a second, at rest after ten seconds without input</td><td data-name="with less motion">one still frame, drawn again only if the window changes size</td></tr>
+                        <tr><th scope="row">videos</th><td data-name="with motion">one plays at a time, the one that fills most of the screen</td><td data-name="with less motion">never requested, the still picture stays</td></tr>
                         <tr><th scope="row">titles and text</th><td data-name="with motion">rise into place as you scroll</td><td data-name="with less motion">already in place</td></tr>
                         <tr><th scope="row">light lines</th><td data-name="with motion">drawn by your scroll</td><td data-name="with less motion">fully drawn from the start</td></tr>
                         <tr><th scope="row">buttons</th><td data-name="with motion">lean toward the mouse</td><td data-name="with less motion">stay where they are, the glow appears at once</td></tr>
@@ -134,19 +134,24 @@
                 </table></div><section class="note-part">
                     <h2 data-split>.a video nobody asked for</h2>
                     <div class="prose">
-                        <p>Pausing a video is not enough. A paused video may already have cost somebody their data. Our videos have no address in the HTML, only a name and a still picture. The script fills in the address when the video comes close to the screen, and only if movement is welcome.</p>
+                        <p>Pausing a video is not enough. A paused video may already have cost somebody their data. Our videos have no address in the HTML, only a name and a still picture. The script fills in the address the first time a video fills more of the screen than the others, and only if movement is welcome and the browser is not saving data. That one plays and the rest are paused.</p>
                         <div class="note-code">
                         <p class="code-name">js/script.js</p>
-                        <pre data-clip tabindex="0" role="region" aria-label="Code that loads videos only when motion is allowed"><code>if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  document.querySelectorAll("video[data-video]").forEach((video) =&gt; {
-    whileInView(video, () =&gt; {
-      if (!video.src) {
-        const size = window.innerWidth &lt;= 768 ? 640 : 1280;
-        video.src = `/assets/videos/${video.dataset.video}-${size}.mp4`;
-      }
-      video.play().catch(() =&gt; {});
-    }, () =&gt; video.pause());
+                        <pre data-clip tabindex="0" role="region" aria-label="Code that loads videos only when motion is allowed"><code>function updateVideos() {
+  let best = null;
+  // ...best becomes the video with the largest area on screen
+  videos.forEach((area, video) =&gt; {
+    if (video !== best) return video.pause();
+    if (!video.src) {
+      const size = window.innerWidth &lt;= 768 ? 640 : 1280;
+      video.src = `/assets/videos/${video.dataset.video}-${size}.mp4`;
+    }
+    if (video.paused) video.play().catch(() =&gt; {});
   });
+}
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches &amp;&amp; !navigator.connection?.saveData) {
+  // ...measure the videos on screen and call updateVideos
 }</code></pre>
                         </div>
                         <p>So the quiet version is also the lighter one. There is one catch: this check runs once, while the page loads. Change the setting later and the videos follow after a refresh. The ribbons in the first screen listen all the time and stop at once.</p>
