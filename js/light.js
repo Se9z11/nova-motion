@@ -71,7 +71,10 @@
       if (abs(v) >= 1.) return light;
 
       float edge = 1. - smoothstep(.55, 1., abs(v));
-      float strands = texture2D(strandMap, vec2(v * .5 + .5, (row + .5) / 4.)).r;
+      // Three looks inside one pixel keep the thin strands from breaking into dots
+      vec2 spot = vec2(v * .5 + .5, (row + .5) / 4.);
+      vec2 nudge = vec2(.18 / (width * open * size.y * scale), 0.);
+      float strands = (texture2D(strandMap, spot - nudge).r + texture2D(strandMap, spot).r + texture2D(strandMap, spot + nudge).r) / 3.;
       strands *= strands * 3.5;
       // Where the ribbon is thinner than its strands, show their average
       strands = mix(.42, strands, smoothstep(8., 45., width * open * size.y * scale));

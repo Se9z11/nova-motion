@@ -12,7 +12,7 @@
 
 /* the words sit low, so the shade does too */
 .hero .light + .container::before{
-    inset: -20% -10% -60px -10%;
+    inset: -20% -50vw -60px -50vw;
     background: linear-gradient(to top, rgba(10, 10, 10, 0.92) 20%, rgba(10, 10, 10, 0));
 }
 
@@ -505,4 +505,19 @@
     }
 
     .process-step p{ font-size: 28px; }
+}
+
+/* a phone on its side: the whole first screen has to fit in one hand's height */
+@media (max-height: 500px) and (min-width: 600px){
+    .hero{ padding: 84px 0 24px; }
+    .hero h1{ margin-bottom: 16px; font-size: clamp(44px, 15vh, 72px); }
+    .hero-p{ max-width: 420px; font-size: 16px; }
+    .hero-row .btn:not(.btn-plain){ width: auto; min-width: 160px; }
+    .hero-row .btn-plain{ white-space: nowrap; }
+    .hero-row{ flex-direction: row; align-items: flex-end; }
+    .hero-row .buttons-wrapper{ width: auto; flex-wrap: nowrap; }
+    .statement-section{ padding: 72px 0; }
+    .statement-grid{ grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+    .statement-grid .statement{ font-size: 26px; }
+    .mark-3d{ order: 0; }
 }
