@@ -10,6 +10,7 @@
 /* keeps the title on one line on wide screens */
 .page-hero:has(+ .contact-section) h1{
     max-width: none;
+    font-size: clamp(56px, 8vw, 109px);
 }
 
 .contact-section{
@@ -92,6 +93,12 @@
     -webkit-text-fill-color: white;
     caret-color: white;
     box-shadow: 0 0 0 60px var(--bg) inset;
+}
+
+/* room for the label above and the message below when a field gets focus */
+.field input,
+.field textarea{
+    scroll-margin: 56px 0;
 }
 
 /*-- Project type --*/
@@ -270,6 +277,10 @@
     .page-hero:has(+ .contact-section),
     .page-hero:has(+ .thanks-section){
         padding-top: 112px;
+    }
+
+    .page-hero:has(+ .contact-section) h1{
+        font-size: clamp(44px, 13.5vw, 88px);
     }
 
     .contact-section{

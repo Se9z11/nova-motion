@@ -55,9 +55,10 @@
 
 /*-- Playback: the light runs through the frames, the waves look for the ball --*/
 
+/* three rounds, then the page rests in the same dim state as between rounds */
 @media (prefers-reduced-motion: no-preference){
     .ball{
-        animation: play 3.6s ease-out infinite backwards;
+        animation: play 3.6s ease-out 3 both;
     }
 
     .film-2 .ball{ animation-delay: 0.3s; }
@@ -67,7 +68,7 @@
     .wave{
         transform-box: fill-box;
         transform-origin: center;
-        animation: 3.6s ease-out infinite backwards;
+        animation: 3.6s ease-out 3 both;
     }
 
     .to-left{ animation-name: search-left; }
@@ -93,6 +94,17 @@
     0%{ opacity: 0.4; transform: translateX(-5px); }
     12%{ opacity: 1; transform: translateX(2px); }
     45%, 100%{ opacity: 0.4; transform: translateX(-5px); }
+}
+
+/* low laptops: flatter frames, so the buttons fit in the first screen */
+@media (min-width: 769px) and (max-height: 700px){
+    .page-hero:has(+ .missing-section){
+        padding-top: 116px;
+    }
+
+    .film-frame{
+        aspect-ratio: 16 / 9;
+    }
 }
 
 @media (max-width: 768px){

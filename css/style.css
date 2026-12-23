@@ -740,6 +740,11 @@ footer{
         padding: 8px 0;
         margin-bottom: 0;
     }
+    .logo{ padding: 10px 0; }
+}
+
+@media (pointer: coarse) and (min-width: 769px){
+    .nav-links a:not(.btn){ padding: 10px 0; }
 }
 
 .links-wrapper a:hover,
@@ -950,6 +955,18 @@ footer{
     .footer-wrapper{
         flex-direction: column;
     }
+}
+
+/* phones on their side: little height, so everything moves closer */
+@media (max-width: 768px) and (max-height: 500px){
+    .nav-links{ justify-content: safe center; gap: 6px; font-size: 24px; overflow-y: auto; }
+    .nav-links .btn{ flex-shrink: 0; height: 44px; }
+}
+
+@media (min-width: 769px) and (max-height: 500px){
+    .page-hero{ padding-top: 104px; padding-bottom: 40px; }
+    .page-hero h1{ margin: 12px 0 16px; }
+    .page-hero .lead{ margin-bottom: 0; font-size: 20px; }
 }
 
 @media (prefers-reduced-motion: reduce){

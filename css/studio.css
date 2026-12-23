@@ -160,7 +160,7 @@
     }
 
     .approach{ text-align: center; }
-    .approach h2{ font-size: 44px; margin: 0; }
+    .approach h2{ max-width: none; font-size: 44px; margin: 0; }
     .approach video{ grid-row: 2; aspect-ratio: 16 / 9; }
     .approach-text{ padding: 0 16px; }
 

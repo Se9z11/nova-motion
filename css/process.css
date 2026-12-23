@@ -29,7 +29,11 @@
     position: sticky;
     top: max(104px, calc(50vh - 220px));
     align-self: start;
+    width: 100%;
     aspect-ratio: 4 / 3;
+    /* never taller than a low screen */
+    max-height: calc(100vh - 128px);
+    max-height: calc(100svh - 128px);
     background: var(--bg);
 }
 
@@ -153,6 +157,11 @@
     line-height: 150%;
 }
 
+/* no single word left on the last line */
+.cta-section p{
+    text-wrap: balance;
+}
+
 /*-- Questions --*/
 
 .faq{
@@ -244,6 +253,7 @@
     .stage-picture{
         position: static;
         aspect-ratio: 100 / 65;
+        max-height: none;
     }
 
     .stage-text{
