@@ -1,6 +1,7 @@
 // Orbit: one mark that moves in four moods.
 // A mood is a set of numbers. The loop reads them on every frame, so a switch
 // only eases the numbers and the drawing can never jump.
+// The loop runs only while a mark is on screen and somebody is around.
 (() => {
   // rate: beats per second, amp: swell, size: resting scale, spin: degrees per second,
   // stagger: delay per ring in beats, sharp: 1 is a soft wave and 5 is a hit,
@@ -36,7 +37,6 @@
   const TURN = [1, -0.7, 0.5, -0.3];
 
   const stage = document.querySelector(".stage");
-  const lights = [...document.querySelectorAll(".stage-light")];
   const letters = [...document.querySelectorAll(".wordmark span")];
   const moodButtons = [...document.querySelectorAll("[data-mood]")];
   const replayButton = document.querySelector("[data-replay]");
@@ -44,8 +44,13 @@
   const playerButton = document.querySelector(".player-button");
   const progressBar = document.querySelector(".player-progress");
 
+  const REST_AFTER = 10000; // ms without input until the rings glide to a stop
+
   const marks = [...document.querySelectorAll("[data-mark]")].map((svg) => ({
     svg,
+    // the box that is watched, it also holds the light behind the mark
+    box: svg.closest(".stage, .poster, .player") || svg,
+    glow: svg.closest(".stage, .poster")?.querySelector(".stage-light"),
     core: svg.querySelector("[data-core]"),
     rings: [...svg.querySelectorAll("[data-ring]")],
     angle: 0,
@@ -63,6 +68,10 @@
   let beat = 0;
   let progress = 0.3;
   let moving = false;
+  let running = false;
+  let speed = 1; // 0 is at rest
+  let waited = 0;
+  let lastInput = performance.now();
   let replaying;
 
   // A cosine wave between 0 and 1, sharpened by the mood
@@ -81,29 +90,61 @@
       ring.setAttribute("transform", `rotate(${mark.angle * TURN[i]}) scale(${scale})`);
       ring.style.opacity = light * (0.7 + 0.3 * beatNow) * clamp(openAt(i + 1));
     });
+    if (mark.glow) {
+      mark.glow.style.transform = `scale(${now.size + now.amp * 2 * pulse(0)})`;
+      mark.glow.style.opacity = now.light * (0.5 + 0.4 * pulse(0));
+    }
+    if (mark === mainMark) drawLetters();
+    if (mark === playerMark) progressBar.style.transform = `scaleX(${progress})`;
   }
 
-  function draw() {
-    marks.forEach((mark) => mark.visible && drawMark(mark));
+  function drawLetters() {
     letters.forEach((letter, i) => {
       const open = opened[5 + i].value;
       letter.style.transform = `translateY(${-now.lift * pulse(i + 1) + 24 * (1 - open)}px)`;
       letter.style.opacity = (0.3 + 0.7 * now.light) * clamp(open);
     });
-    lights.forEach((light) => {
-      light.style.transform = `scale(${now.size + now.amp * 2 * pulse(0)})`;
-      light.style.opacity = now.light * (0.5 + 0.4 * pulse(0));
-    });
-    progressBar.style.transform = `scaleX(${progress})`;
+  }
+
+  function draw() {
+    marks.forEach((mark) => mark.visible && drawMark(mark));
   }
 
   function tick(time, delta) {
-    if (!marks.some((mark) => mark.visible)) return;
-    const seconds = Math.min(delta, 50) / 1000;
+    // Slow moods need 30 pictures a second, quick ones and the replay 60
+    waited += delta;
+    if (waited < (now.rate < 0.5 && !replaying?.isActive() ? 30 : 15)) return;
+    const passed = Math.min(waited, 100);
+    waited = 0;
+
+    const resting = performance.now() - lastInput > REST_AFTER;
+    speed += ((resting ? 0 : 1) - speed) * (1 - Math.exp(-passed / 700));
+    const seconds = (passed / 1000) * speed;
     beat += seconds * now.rate;
     marks.forEach((mark) => { mark.angle += seconds * now.spin * mark.level; });
     progress = (progress + (seconds * playerMark.level) / 40) % 1;
     draw();
+    if (resting && speed < 0.01) stopLoop();
+  }
+
+  // === START AND REST ===
+  function startLoop() {
+    if (running || !moving || document.hidden || !marks.some((mark) => mark.visible)) return;
+    running = true;
+    waited = 0;
+    gsap.ticker.add(tick);
+  }
+
+  // GSAP puts its own clock to sleep once nothing listens to it
+  function stopLoop() {
+    if (!running) return;
+    running = false;
+    gsap.ticker.remove(tick);
+  }
+
+  function wake() {
+    lastInput = performance.now();
+    startLoop();
   }
 
   // === MOODS ===
@@ -134,12 +175,14 @@
     mood = name;
     showMood(name);
     if (!moving) return pose();
+    wake();
     gsap.to(now, { ...MOODS[name].motion, duration: MOODS[name].blend, ease: "power3.out", overwrite: true });
   }
 
   function replay() {
     const { open } = MOODS[mood];
     if (replaying) replaying.kill();
+    wake();
     replaying = gsap.timeline()
       .to(opened, { value: 0, duration: 0.3, ease: "power2.in" })
       .to(opened, { value: 1, ...open });
@@ -150,6 +193,7 @@
     playerButton.setAttribute("aria-label", paused ? "Play the player bar" : "Pause the player bar");
     const level = paused ? 0 : 1;
     if (moving) {
+      wake();
       gsap.to(playerMark, { level, duration: 0.9, ease: "power2.out", overwrite: true });
     } else {
       playerMark.level = level;
@@ -163,8 +207,20 @@
 
   // Marks off screen are skipped, and drawn once when they return
   marks.forEach((mark) => {
-    whileInView(mark.svg, () => { mark.visible = true; drawMark(mark); }, () => { mark.visible = false; });
+    whileInView(mark.box, () => {
+      mark.visible = true;
+      drawMark(mark);
+      wake();
+    }, () => {
+      mark.visible = false;
+      if (!marks.some((other) => other.visible)) stopLoop();
+    });
   });
+
+  for (const type of ["pointermove", "pointerdown", "scroll", "keydown"]) {
+    window.addEventListener(type, wake, { passive: true });
+  }
+  document.addEventListener("visibilitychange", () => (document.hidden ? stopLoop() : wake()));
 
   replayButton.hidden = true;
   pose();
@@ -173,12 +229,12 @@
   gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
     moving = true;
     replayButton.hidden = false;
-    gsap.ticker.add(tick);
+    wake();
 
     return () => {
       moving = false;
       replayButton.hidden = true;
-      gsap.ticker.remove(tick);
+      stopLoop();
       gsap.killTweensOf([now, playerMark]);
       if (replaying) replaying.kill();
       pose();

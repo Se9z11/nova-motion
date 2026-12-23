@@ -1,0 +1,782 @@
+/* Volume case page */
+
+/*-- Large picture, edge to edge --*/
+
+.case-picture figure{
+    margin: 0;
+}
+
+.wall{
+    overflow: hidden;
+    aspect-ratio: 24 / 11;
+}
+
+.wall img{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.case-picture figcaption{
+    margin-top: 16px;
+    font-size: 16px;
+    line-height: 150%;
+}
+
+/*-- Idea --*/
+
+.idea-section .statement{
+    margin: 26px 0 0;
+}
+
+.idea-columns{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    width: 66%;
+    margin: 64px 0 0 auto;
+}
+
+/*-- Posters. Every size on the page is this one component --*/
+
+.poster{
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    container-type: size;
+    font-family: var(--font-display);
+}
+
+.poster-sheet{
+    position: absolute;
+    inset: 0;
+    background: var(--ground);
+    color: var(--ink);
+}
+
+.poster[data-word="loud"]{ --ground: var(--magenta); --ink: var(--bg); }
+.poster[data-word="hush"]{ --ground: var(--bg); --ink: white; }
+.poster[data-word="echo"]{ --ground: var(--violet); --ink: white; }
+.poster[data-word="drop"]{ --ground: var(--green); --ink: var(--bg); }
+
+.poster-word{
+    position: absolute;
+}
+
+.letter{
+    display: block;
+    will-change: transform;
+}
+
+/* line height is the height of a capital, so the box ends on the baseline */
+.letter > span{
+    display: block;
+    line-height: 0.7;
+}
+
+.poster-top,
+.poster-low{
+    position: absolute;
+    left: 32px;
+    right: 32px;
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 120%;
+}
+
+.poster-top{ top: 28px; }
+.poster-low{ bottom: 28px; }
+
+/* loud: four columns standing on the bottom edge */
+.poster[data-word="loud"] .poster-word{
+    inset: 72px 1cqw 0.8cqw;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    font-size: 37cqw;
+    font-weight: 700;
+}
+
+.poster[data-word="loud"] .letter,
+.poster[data-word="loud"] .letter > span,
+.poster[data-word="drop"] .letter{
+    transform-origin: 50% 100%;
+}
+
+.poster[data-word="loud"] .letter > span{
+    transform: scaleY(var(--stretch, 1));
+}
+
+/* hush: a small word in a lot of room */
+.poster[data-word="hush"] .poster-word{
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.06em;
+    font-size: min(9cqw, 44cqh);
+    font-weight: 300;
+}
+
+.poster-glow{
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 90cqmax;
+    height: 90cqmax;
+    margin: -45cqmax 0 0 -45cqmax;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(123, 47, 247, 0.62), rgba(123, 47, 247, 0.16) 55%, transparent);
+}
+
+/* echo: the copies are filled with the paper color, so they cover each other */
+.poster[data-word="echo"] .poster-word{
+    left: 5cqw;
+    bottom: 13cqh;
+    font-size: min(27cqw, 62cqh);
+    font-weight: 700;
+    line-height: 0.8;
+    letter-spacing: -0.03em;
+}
+
+.echo-front,
+.echo-copy{
+    display: block;
+    transform-origin: 0 100%;
+    will-change: transform;
+}
+
+.echo-front{
+    position: relative;
+}
+
+.echo-copy{
+    position: absolute;
+    inset: 0;
+    color: var(--ground);
+    -webkit-text-stroke: max(2px, 0.03em) color-mix(in srgb, var(--cyan) var(--fade, 100%), var(--ground));
+    paint-order: stroke fill;
+}
+
+/* drop: capitals on a line */
+.poster[data-word="drop"] .poster-word{
+    left: 7cqw;
+    right: 7cqw;
+    bottom: 18cqh;
+    display: flex;
+    justify-content: space-between;
+    font-size: min(31cqw, 72cqh);
+    font-weight: 700;
+}
+
+.poster-floor{
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 82cqh;
+    height: max(2px, 0.9cqh);
+    background: var(--ink);
+}
+
+/* tall sheets */
+@container (max-aspect-ratio: 1){
+    .poster[data-word="loud"] .poster-word{
+        display: grid;
+        grid-template-columns: auto auto;
+        grid-template-rows: 1fr 1fr;
+        align-items: end;
+        font-size: 66cqw;
+    }
+
+    .poster[data-word="hush"] .poster-word{ font-size: 15cqw; }
+    .poster[data-word="echo"] .poster-word{ font-size: 36cqw; }
+    .poster[data-word="drop"] .poster-word{ left: 4cqw; right: 4cqw; font-size: 34cqw; }
+}
+
+/*-- Demo --*/
+
+.demo-section{
+    position: relative;
+    padding: 60px 0 124px;
+}
+
+.stage{
+    position: relative;
+    height: clamp(380px, calc(100svh - 236px), 860px);
+    margin-top: 48px;
+    overflow: hidden;
+    border: solid white;
+    border-width: 1px 0;
+    background: var(--bg);
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* without the script the posters hang side by side */
+html:not(.js) .poster-low{
+    display: none;
+}
+
+html:not(.js) .stage{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+html:not(.js) .stage .poster{
+    position: relative;
+    inset: auto;
+}
+
+.desk{
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 40px;
+    margin-top: 24px;
+}
+
+.desk[data-now="loud"]{ --tone: var(--magenta); --tone-ink: var(--bg); }
+.desk[data-now="hush"]{ --tone: white; --tone-ink: var(--bg); }
+.desk[data-now="echo"]{ --tone: var(--violet); --tone-ink: white; }
+.desk[data-now="drop"]{ --tone: var(--green); --tone-ink: var(--bg); }
+
+.picks{
+    display: flex;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.picks .btn{
+    width: 148px;
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.picks .btn[aria-pressed="true"]{
+    border-color: var(--tone);
+    background: var(--tone);
+    color: var(--tone-ink);
+    font-weight: 500;
+}
+
+.desk-number{
+    display: flex;
+    flex-direction: column;
+}
+
+.desk-number b{
+    min-width: 1.75em;
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: 88px;
+    line-height: 100%;
+}
+
+/* only the knob takes over touch, the page scrolls everywhere else */
+.knob{
+    width: 156px;
+    height: 156px;
+    border-radius: 50%;
+    cursor: grab;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.knob:focus-visible{
+    border-radius: 50%;
+}
+
+.knob.is-dragging{
+    cursor: grabbing;
+}
+
+.knob svg{
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.knob-hand{
+    transition: transform 0.12s ease-out;
+}
+
+.knob.is-dragging .knob-hand{
+    transition: none;
+}
+
+.help{
+    margin-top: 16px;
+    font-size: 16px;
+}
+
+/*-- Timing chart --*/
+
+.rules{
+    margin-top: 64px;
+    border-bottom: 1px solid white;
+}
+
+.rule{
+    display: grid;
+    grid-template-columns: 220px 1fr 340px;
+    gap: 40px;
+    border-top: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.rule[data-tone="loud"]{ --tone: var(--magenta); }
+.rule[data-tone="hush"]{ --tone: white; }
+.rule[data-tone="echo"]{ --tone: #A36BFF; }
+.rule[data-tone="drop"]{ --tone: var(--green); }
+
+.rule-word{
+    align-self: center;
+    font-family: var(--font-display);
+    font-size: 72px;
+    font-weight: 700;
+    line-height: 100%;
+    color: var(--tone);
+}
+
+.rule[data-tone="hush"] .rule-word{
+    font-weight: 300;
+}
+
+.rule-chart{
+    position: relative;
+    min-height: 152px;
+    margin: 32px 0;
+}
+
+.rule-chart svg{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    stroke: var(--tone);
+    stroke-width: 2;
+}
+
+.rule-chart path{
+    vector-effect: non-scaling-stroke;
+}
+
+/* as wide as the chart, so moving it by 100% is four seconds */
+.rule-x,
+.rule-y{
+    position: absolute;
+    inset: 0;
+}
+
+.rule-x::before{
+    content: "";
+    position: absolute;
+    top: -32px;
+    bottom: -32px;
+    left: 0;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.rule-y span{
+    position: absolute;
+    left: -7px;
+    bottom: -7px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: white;
+}
+
+.rule-text{
+    padding: 28px 0;
+}
+
+.rule-text h3{
+    margin-top: 0;
+}
+
+.rule-value{
+    margin-top: 12px;
+    font-family: var(--font-display);
+    color: var(--cyan);
+}
+
+.rules-foot{
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 380px 0 260px;
+    font-size: 16px;
+}
+
+/*-- In use --*/
+
+.use-head{
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 40px;
+    align-items: end;
+}
+
+.use-head h2{
+    margin-bottom: 0;
+}
+
+.use-section figure{
+    margin: 0;
+}
+
+.use-section figcaption h3{
+    margin: 0 0 8px;
+}
+
+.venue{
+    margin-top: 64px;
+}
+
+.venue-room{
+    position: relative;
+    aspect-ratio: 1300 / 680;
+    overflow: hidden;
+}
+
+.venue-light{
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    top: 0;
+    height: 150%;
+    background: radial-gradient(closest-side, rgba(241, 7, 163, 0.5), rgba(123, 47, 247, 0.2) 55%, transparent);
+}
+
+.venue-screen{
+    position: absolute;
+    left: 11.4%;
+    right: 11.4%;
+    top: 11.6%;
+    height: 59.8%;
+    border: 1px solid white;
+}
+
+.venue .poster[data-word="loud"] .poster-word{
+    top: 5cqh;
+}
+
+.venue-rig,
+.venue-people{
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: auto;
+}
+
+.venue-rig{ top: 0; }
+.venue-people{ bottom: -1px; }
+
+.venue figcaption{
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 40px;
+    margin-top: 24px;
+}
+
+.pocket{
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 40px;
+    margin-top: 96px;
+}
+
+.pocket-left{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 80px;
+}
+
+.pocket figcaption{
+    max-width: 400px;
+    margin-top: 48px;
+}
+
+.ticket{
+    display: grid;
+    grid-template-columns: 1fr 200px;
+    width: 96%;
+    height: 340px;
+    margin-top: 32px;
+    transform: rotate(-4deg);
+}
+
+.ticket-main{
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+}
+
+.ticket-stub{
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 20px;
+    border-radius: 14px;
+    border-left: 3px dashed var(--bg);
+    background: white;
+    color: var(--bg);
+    font-weight: 400;
+}
+
+.ticket-stub p{
+    font-size: 14px;
+}
+
+.ticket-stub .ticket-title{
+    margin-bottom: 12px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 26px;
+    line-height: 105%;
+}
+
+.barcode{
+    display: flex;
+    gap: 3px;
+    flex: 1;
+    min-height: 32px;
+    margin-top: 16px;
+}
+
+.barcode i{
+    flex-basis: 0;
+    background: var(--bg);
+}
+
+.band{
+    display: flex;
+    height: 92px;
+    border: 1px solid white;
+    border-radius: 12px 46px 46px 12px;
+    overflow: hidden;
+    transform: rotate(2.5deg);
+}
+
+.band-print{
+    position: relative;
+    flex: 1;
+}
+
+.band-holes{
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 0 36px 0 24px;
+    background: white;
+}
+
+.band-holes i{
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bg);
+}
+
+.phone-figure{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.phone{
+    box-sizing: border-box;
+    width: 340px;
+    height: 700px;
+    padding: 12px;
+    border: 1px solid white;
+    border-radius: 52px;
+}
+
+.phone-screen{
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 40px;
+    background: #161616;
+}
+
+.phone-poster{
+    position: relative;
+    flex: 1;
+}
+
+.phone-panel{
+    padding: 24px 24px 20px;
+}
+
+.phone-title{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 120%;
+}
+
+.phone-volume{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-top: 20px;
+    font-size: 16px;
+}
+
+.phone-volume output{
+    font-family: var(--font-display);
+}
+
+.phone-volume input{
+    flex: 1 0 100%;
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    accent-color: var(--cyan);
+    cursor: pointer;
+}
+
+.pocket .phone-figure figcaption{
+    width: 340px;
+    margin-top: 32px;
+}
+
+/*-- What we learned --*/
+
+.learned-grid{
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    gap: 40px 80px;
+    align-items: start;
+}
+
+.learned-head{
+    position: sticky;
+    top: 128px;
+}
+
+.learned > div{
+    padding: 28px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.learned > div:first-child{
+    padding-top: 0;
+    border-top: none;
+}
+
+.learned h3{
+    margin-top: 0;
+}
+
+@media (max-width: 1100px){
+    .picks{ gap: 12px; }
+    .picks .btn{ width: 104px; }
+    .desk{ gap: 24px; }
+    .desk-number b{ font-size: 64px; }
+    .knob{ width: 132px; height: 132px; }
+
+    .rule{ grid-template-columns: 130px 1fr 270px; gap: 24px; }
+    .rule-word{ font-size: 46px; }
+    .rules-foot{ margin: 12px 294px 0 154px; }
+
+    .ticket{ grid-template-columns: 1fr 160px; height: 230px; }
+    .ticket-stub{ padding: 16px; }
+    .ticket-stub .ticket-title{ font-size: 21px; }
+    .band-holes i:nth-child(n+4){ display: none; }
+    .phone{ width: 290px; height: 600px; border-radius: 46px; }
+    .phone-screen{ border-radius: 34px; }
+    .pocket .phone-figure figcaption{ width: 290px; }
+    .learned-grid{ column-gap: 40px; }
+}
+
+@media (max-width: 768px){
+    .wall{ aspect-ratio: 5 / 4; }
+    .case-picture figcaption{ text-align: center; }
+
+    .idea-section{ text-align: center; }
+    .idea-columns{ grid-template-columns: 1fr; gap: 24px; width: auto; margin-top: 40px; }
+
+    .demo-section{ padding: 0 0 80px; }
+    .stage{ height: clamp(360px, 56svh, 620px); margin-top: 32px; }
+    .poster-top, .poster-low{ left: 16px; right: 16px; font-size: 15px; }
+    .poster-top{ top: 18px; }
+    .poster-low{ bottom: 18px; }
+    .stage .poster[data-word="loud"] .poster-word{ top: 48px; }
+
+    .desk{ grid-template-columns: 1fr auto; gap: 12px 24px; margin-top: 16px; }
+    .desk-picks{ order: 3; grid-column: 1 / -1; text-align: center; }
+    .picks{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .picks .btn{ width: 100%; }
+    .desk-number{ justify-self: center; }
+    .help{ text-align: center; }
+
+    .rules-head .logo-and-section,
+    .idea-section .logo-and-section,
+    .use-head .logo-and-section,
+    .learned-head .logo-and-section{
+        justify-content: center;
+    }
+
+    .rules{ margin-top: 40px; }
+    .rule{ grid-template-columns: 1fr; gap: 0; padding: 24px 0 32px; text-align: center; }
+    .rule-word{ font-size: 56px; }
+    .rule-chart{ min-height: 112px; }
+    .rule-text{ padding: 8px 0 0; }
+    .rules-foot{ display: none; }
+
+    .use-head{ grid-template-columns: 1fr; gap: 24px; text-align: center; }
+    .use-section figcaption{ text-align: center; }
+    .venue{ margin-top: 40px; }
+    .venue-room{ margin: 0 -16px; }
+    .venue figcaption{ display: block; }
+    .pocket{ grid-template-columns: 1fr; gap: 64px; margin-top: 64px; }
+    .pocket-left{ gap: 64px; }
+    .pocket figcaption{ max-width: none; margin-top: 32px; }
+    .ticket{ grid-template-columns: 1fr 128px; width: 100%; height: 190px; margin-top: 12px; }
+    .ticket-stub{ padding: 12px; }
+    .ticket-stub .ticket-title{ font-size: 18px; margin-bottom: 8px; }
+    .band{ height: 68px; }
+    .band-holes{ gap: 12px; padding: 0 24px 0 14px; }
+
+    .learned-grid{ grid-template-columns: 1fr; gap: 48px; text-align: center; }
+    .learned-head{ position: static; }
+}
+
+/*-- Phone on its side: the poster and its controls fit on one screen --*/
+
+@media (max-height: 500px) and (min-width: 560px){
+    .stage{ height: max(190px, calc(100svh - 158px)); margin-top: 24px; }
+    .stage .poster-top{ top: 14px; font-size: 14px; }
+    .stage .poster-low{ bottom: 14px; font-size: 14px; }
+    .stage .poster[data-word="loud"] .poster-word{ top: 40px; }
+
+    .desk{ grid-template-columns: 1fr auto auto; gap: 20px; margin-top: 12px; }
+    .desk-picks{ order: 0; grid-column: auto; text-align: left; }
+    .picks{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+    .picks .btn{ width: 100%; }
+    .desk-picks p{ min-height: 48px; font-size: 16px; }
+    .desk-number b{ font-size: 48px; }
+    .knob{ width: 108px; height: 108px; }
+}
+
+/* taller than the screen would hide its last lines while it sticks */
+@media (max-height: 560px){
+    .learned-head{ position: static; }
+}
+
+/*-- Very wide screens --*/
+
+@media (min-width: 1800px){
+    .stage .poster-top, .stage .poster-low{ left: 48px; right: 48px; font-size: 24px; }
+}

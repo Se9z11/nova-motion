@@ -11,28 +11,34 @@ Nova Motion is not a real company. All work on the site is self-initiated and la
 
 | Path | What is there |
 |------|---------------|
-| `/` | Hero, motion, craft, process and call to action |
+| `/` | Live light hero, the four concepts, one playable idea, services, process and notes |
 | `/studio/` | Approach, principles and services |
-| `/work/` | Three concept projects |
+| `/work/` | Four concept projects |
 | `/work/prism/` | Landing animation: a scroll-driven product story |
 | `/work/orbit/` | Brand motion: a logo that plays in four moods |
 | `/work/console/` | Interactive prototype: a playable control surface |
+| `/work/volume/` | Kinetic type: festival posters that react to a volume knob |
+| `/lab/` | Small motion toys: curves, waves, springs, type and light |
+| `/notes/` | Three short articles with live figures |
 | `/process/` | Concept, design, refine, handoff and FAQ |
 | `/contact/` | Contact form through Netlify Forms |
 | `/privacy/`, `404.html` | Privacy policy and error page |
 
 ## Structure
 
-- `css/style.css` and `js/script.js` are shared by every page: menu, footer, type, buttons, reveals and light effects.
+- `css/style.css` and `js/script.js` are shared by every page: menu, footer, type, buttons, reveals and page transitions.
+- `js/light.js` draws the ribbons of light in WebGL, with no library. Each page has its own colors and shape.
 - Each page can add one stylesheet, and one script when it has its own demo.
 - `assets/` holds compressed media. Videos have a phone and a desktop size.
 - `design/` keeps the original layouts and the animation plan.
 
 ## Motion rules
 
-- Only `transform` and `opacity` are animated.
+- On the page itself only `transform` and `opacity` are animated. Light and trails are drawn on canvas.
 - Endless loops pause when they are off screen.
-- Videos load when they come close to the viewport.
+- One video plays at a time, the one that fills most of the screen. Videos are recordings of the real demos, at 60 fps.
+- Drawn light runs at 30 pictures a second and at most one million pixels. Every loop stops off screen and rests after about ten seconds without input.
+- `js/mark.js` draws the 3D logo on the home page, only while the scroll or the pointer moves it.
 - `prefers-reduced-motion` turns all of it off, and the page still works without JavaScript.
 
 ## Run it

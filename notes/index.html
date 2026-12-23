@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes | Nova Motion</title>
+    <meta name="description" content="Short articles on how the motion on this site is made, with live examples.">
+    <link rel="canonical" href="https://novamotion.netlify.app/notes/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Notes | Nova Motion">
+    <meta property="og:description" content="Short articles on how the motion on this site is made, with live examples.">
+    <meta property="og:image" content="https://novamotion.netlify.app/assets/images/og-cover.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#0A0A0A">
+    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Space+Grotesk:wght@300..700&display=swap">
+    <style>@media (prefers-reduced-motion: no-preference){ @view-transition{ navigation: auto; } }</style>
+    <script>document.documentElement.classList.add("js")</script>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/notes.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js" defer></script>
+    <script src="/js/script.js" defer></script>
+    <script src="/js/light.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="navbar">
+        <a class="logo" href="/" aria-label="Nova Motion, home">
+            <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+            <span>.Nova Motion</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="nav-links" id="site-nav" aria-label="Main">
+            <a href="/work/">.work</a>
+            <a href="/studio/">.studio</a>
+            <a href="/process/">.process</a>
+            <a href="/lab/">.lab</a>
+            <a href="/notes/" aria-current="page">.notes</a>
+            <a class="btn" href="/contact/">contact</a>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="page-hero">
+            <canvas class="light" data-light="notes" aria-hidden="true"></canvas>
+            <div class="container" data-intro>
+                <div class="logo-and-section">
+                    <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+                    <span>.notes</span>
+                </div>
+                <h1 data-split>.how it moves, written down</h1>
+                <p class="lead">Short notes on the motion in this site. Open one and play with the examples.</p>
+            </div>
+        </section>
+
+        <section class="section notes-index">
+            <div class="container">
+                <article class="note-lead" data-reveal>
+                    <div class="frame">
+                        <div class="cover cover-lines" data-clip>
+                            <img src="/assets/images/note-light-lines.webp" srcset="/assets/images/note-light-lines-640.webp 640w, /assets/images/note-light-lines.webp 1600w" sizes="(max-width: 1364px) 100vw, 1300px" width="1600" height="900" alt="Magenta and cyan ribbons of light, uncovered by a window that slides from the left">
+                            <div class="cover-window" aria-hidden="true"><img src="/assets/images/note-light-lines.webp" srcset="/assets/images/note-light-lines-640.webp 640w, /assets/images/note-light-lines.webp 1600w" sizes="(max-width: 1364px) 100vw, 1300px" width="1600" height="900" alt=""></div>
+                        </div>
+                    </div>
+                    <div class="lead-text">
+                        <h2><a href="/notes/light-lines/">.drawing a line without drawing it</a></h2>
+                        <div>
+                            <p>Two boxes slide in opposite directions, and a finished picture looks like it is being drawn. With an x-ray slider that shows how it is done.</p>
+                            <p class="note-meta"><span>3 minute read</span><span>December 2026</span></p>
+                            <span class="btn" aria-hidden="true">read note</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="story" data-reveal>
+                    <div class="story-text">
+                        <h2><a href="/notes/timing/">.the same move, four feelings</a></h2>
+                        <p>One disc and one distance. Change the clock and it becomes a machine, a cup set down or a toy.</p>
+                        <p class="note-meta"><span>4 minute read</span><span>December 2026</span></p>
+                    </div>
+                    <div class="frame">
+                        <div class="cover cover-timing" data-clip>
+                            <img src="/assets/images/note-timing.webp" srcset="/assets/images/note-timing-640.webp 640w, /assets/images/note-timing.webp 1600w" sizes="(max-width: 768px) 100vw, 760px" width="1600" height="900" loading="lazy" alt="A white disc shown at eight moments of one move, over green light">
+                            <div class="cover-discs" aria-hidden="true"><i style="--a:0;--b:0;--i:0"></i><i style="--a:0.143;--b:0.46;--i:1"></i><i style="--a:0.286;--b:0.74;--i:2"></i><i style="--a:0.429;--b:0.893;--i:3"></i><i style="--a:0.571;--b:0.966;--i:4"></i><i style="--a:0.714;--b:0.993;--i:5"></i><i style="--a:0.857;--b:1;--i:6"></i><i style="--a:1;--b:1;--i:7"></i></div>
+                        </div>
+                    </div>
+                </article>
+                <article class="story story-flip" data-reveal>
+                    <div class="story-text">
+                        <h2><a href="/notes/less-motion/">.when motion is turned off</a></h2>
+                        <p>What this site does when a visitor asks for less movement, taken from the code.</p>
+                        <p class="note-meta"><span>4 minute read</span><span>December 2026</span></p>
+                    </div>
+                    <div class="frame">
+                        <div class="cover cover-less" data-clip>
+                            <img src="/assets/images/note-less-motion.webp" srcset="/assets/images/note-less-motion-640.webp 640w, /assets/images/note-less-motion.webp 1600w" sizes="(max-width: 768px) 100vw, 760px" width="1600" height="900" loading="lazy" alt="The same cyan light twice: smeared by movement on the left, sharp and still on the right">
+                            <div class="cover-half" aria-hidden="true"><img src="/assets/images/note-less-motion-long.webp" srcset="/assets/images/note-less-motion-long-640.webp 640w, /assets/images/note-less-motion-long.webp 1600w" sizes="(max-width: 768px) 100vw, 760px" width="1600" height="900" loading="lazy" alt=""></div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="particle-field" aria-hidden="true"></div>
+            <div class="container" data-reveal>
+                <h2>got a motion problem?</h2>
+                <p>Describe it in two lines. It might become the next note.</p>
+                <div class="buttons-wrapper">
+                    <a class="btn" href="/contact/">start project</a>
+                    <a class="btn btn-solid" href="/contact/?type=quote">get quote &gt;</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-start">
+                <p class="footer-line-big">We make things move. Then we make them stop at the right moment.</p>
+            </div>
+            <div class="links-wrapper">
+                <p class="footer-title">Studio</p>
+                <a href="/studio/">About</a>
+                <a href="/studio/#services">Services</a>
+                <a href="/process/">Process</a>
+                <a href="/contact/">Contact</a>
+            </div>
+            <div class="links-wrapper">
+                <p class="footer-title">Work</p>
+                <a href="/work/prism/">Prism</a>
+                <a href="/work/orbit/">Orbit</a>
+                <a href="/work/console/">Console</a>
+                <a href="/work/volume/">Volume</a>
+            </div>
+            <div class="links-wrapper">
+                <p class="footer-title">Explore</p>
+                <a href="/lab/">Lab</a>
+                <a href="/notes/">Notes</a>
+                <a href="https://github.com/Se9z11/nova-motion" target="_blank" rel="noopener">Source code</a>
+            </div>
+        </div>
+        <p class="footer-mark" aria-hidden="true">.nova motion</p>
+        <div class="footer-wrapper">
+            <div class="policy-div">
+                <p>© 2026 Nova Motion</p>
+                <a href="/privacy/">Privacy policy</a>
+            </div>
+            <p>A concept studio, designed and built by Aleksandar.</p>
+        </div>
+    </footer>
+</body>
+</html>

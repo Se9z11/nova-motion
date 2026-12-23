@@ -16,11 +16,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Space+Grotesk:wght@300..700&display=swap">
+    <style>@media (prefers-reduced-motion: no-preference){ @view-transition{ navigation: auto; } }</style>
+    <script>document.documentElement.classList.add("js")</script>
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/orbit.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js" defer></script>
     <script src="/js/script.js" defer></script>
+    <script src="/js/light.js" defer></script>
     <script src="/js/orbit.js" defer></script>
 </head>
 <body>
@@ -36,26 +40,24 @@
             <span></span>
         </button>
         <nav class="nav-links" id="site-nav" aria-label="Main">
-            <a href="/studio/">.studio</a>
             <a href="/work/" aria-current="true">.work</a>
+            <a href="/studio/">.studio</a>
             <a href="/process/">.process</a>
+            <a href="/lab/">.lab</a>
+            <a href="/notes/">.notes</a>
             <a class="btn" href="/contact/">contact</a>
         </nav>
     </header>
 
     <main id="main">
         <section class="page-hero">
-            <div class="blobs" aria-hidden="true">
-                <div class="blob blob-1"></div>
-                <div class="blob blob-2"></div>
-                <div class="blob blob-3"></div>
-            </div>
+            <canvas class="light" data-light="orbit" aria-hidden="true"></canvas>
             <div class="container" data-intro>
                 <div class="logo-and-section">
-                        <img src="/assets/images/logo.svg" width="59" height="23" alt="">
-                        <span>.work</span>
-                    </div>
-                <h1>.orbit</h1>
+                    <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+                    <span>.work</span>
+                </div>
+                <h1 data-split>.orbit</h1>
                 <p class="lead">A motion identity concept for an imaginary audio brand, built on rings and rhythm.</p>
                 <div><span class="label">concept project</span></div>
             </div>
@@ -78,7 +80,7 @@
                         <img src="/assets/images/logo.svg" width="59" height="23" alt="">
                         <span>.the idea</span>
                     </div>
-                    <h2 class="shine">.a logo that listens</h2>
+                    <h2 data-split>.a logo that listens</h2>
                 </div>
                 <div data-reveal="right">
                     <p class="content-p">Orbit is an imaginary audio brand. Music changes with the room and the hour, so a logo with one fixed animation would be wrong most of the day.</p>
@@ -95,7 +97,7 @@
                         <img src="/assets/images/logo.svg" width="59" height="23" alt="">
                         <span>.live demo</span>
                     </div>
-                    <h2 class="shine">.one mark, four moods</h2>
+                    <h2 data-split>.one mark, four moods</h2>
                     <p class="content-p">Pick a mood. Change your mind halfway through, the rings will follow from wherever they are.</p>
                 </div>
                 <div class="stage frame" data-clip role="img" aria-label="The Orbit logo: a core with four broken rings around it, next to the word orbit">
@@ -153,7 +155,7 @@
                         <img src="/assets/images/logo.svg" width="59" height="23" alt="">
                         <span>.in use</span>
                     </div>
-                    <h2 class="shine">.same beat, smaller rooms</h2>
+                    <h2 data-split>.same beat, smaller rooms</h2>
                     <p class="content-p">These three follow the mood you picked above. <a class="text-link" href="#demo">Pick another one</a> and look again.</p>
 
                     <div class="use">
@@ -219,7 +221,7 @@
                     <img src="/assets/images/logo.svg" width="59" height="23" alt="">
                     <span>.motion notes</span>
                 </div>
-                <h2 class="shine">.four rules for the rings</h2>
+                <h2 data-split>.four rules for the rings</h2>
                 <div class="notes-grid">
                     <figure class="rhythm" data-reveal>
                         <svg viewBox="0 0 572 372" fill="none" role="img" aria-label="Four seconds of each mood. Calm swells once, bright four times, loud eight times in sharp peaks, sleep barely moves.">
@@ -273,11 +275,11 @@
                         <img src="/assets/images/logo.svg" width="59" height="23" alt="">
                         <span>.what was built</span>
                     </div>
-                    <h2 class="shine">.one drawing, six sizes</h2>
+                    <h2 data-split>.one drawing, six sizes</h2>
                 </div>
                 <div data-reveal>
                     <p class="content-p">One page of HTML and CSS. The mark is inline SVG, drawn from plain arcs, and used at six sizes. The poster and the player are HTML with the same SVG inside.</p>
-                    <p class="content-p">GSAP eases between moods and runs the replay. One loop moves every mark on the page, using transform and opacity only, and rests when they are off screen.</p>
+                    <p class="content-p">GSAP eases between moods and runs the replay. One loop moves every mark on the page, using transform and opacity only, and rests when they are off screen or when nobody has touched the page for ten seconds.</p>
                     <p>There is no client, no app and no sound here. With reduced motion turned on, each mood becomes its own still pose.</p>
                 </div>
             </div>
@@ -292,7 +294,7 @@
                         <p>A studio controller you can drag, tap and play.</p>
                         <span class="btn" aria-hidden="true">open console</span>
                     </div>
-                    <div class="frame"><img src="/assets/images/card-prototype-960.webp" srcset="/assets/images/card-prototype-480.webp 480w, /assets/images/card-prototype-960.webp 960w, /assets/images/card-prototype-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 860px" width="1600" height="1067" loading="lazy" alt="Dark control interface with teal outlines"></div>
+                    <div class="frame"><img src="/assets/images/cover-console-960.webp" srcset="/assets/images/cover-console-480.webp 480w, /assets/images/cover-console-960.webp 960w, /assets/images/cover-console-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 860px" width="1600" height="1000" loading="lazy" alt="The Console demo, a grid of lit pads and two dials"></div>
                 </div>
             </div>
         </section>
@@ -300,8 +302,8 @@
         <section class="cta-section">
             <div class="particle-field" aria-hidden="true"></div>
             <div class="container" data-reveal>
-                <h2>let's create something breathtaking</h2>
-                <p>Ready to transform your vision into a powerful visual narrative? We're here to make it happen.</p>
+                <h2>how does your logo move?</h2>
+                <p>If the answer is that it fades in, we should talk.</p>
                 <div class="buttons-wrapper">
                     <a class="btn" href="/contact/">start project</a>
                     <a class="btn btn-solid" href="/contact/?type=quote">get quote &gt;</a>
@@ -312,38 +314,31 @@
 
     <footer>
         <div class="footer-grid">
-            <div class="footer-brand">
-                <a class="logo" href="/" aria-label="Nova Motion, home">
-                    <img src="/assets/images/logo.svg" width="59" height="23" alt="">
-                    <span>.Nova Motion</span>
-                </a>
+            <div class="footer-start">
+                <p class="footer-line-big">We make things move. Then we make them stop at the right moment.</p>
             </div>
             <div class="links-wrapper">
-                <p class="footer-title">Company</p>
-                <a href="/studio/">Studio</a>
+                <p class="footer-title">Studio</p>
+                <a href="/studio/">About</a>
                 <a href="/studio/#services">Services</a>
                 <a href="/process/">Process</a>
                 <a href="/contact/">Contact</a>
             </div>
             <div class="links-wrapper">
                 <p class="footer-title">Work</p>
-                <a href="/work/">All work</a>
                 <a href="/work/prism/">Prism</a>
                 <a href="/work/orbit/">Orbit</a>
                 <a href="/work/console/">Console</a>
+                <a href="/work/volume/">Volume</a>
             </div>
             <div class="links-wrapper">
-                <p class="footer-title">Connect</p>
-                <a href="mailto:hello@novamotion.example">Email</a>
-                <a href="https://github.com/Se9z11/nova-motion" target="_blank" rel="noopener">GitHub</a>
-            </div>
-            <div class="footer-start">
-                <p class="footer-title">Start a project</p>
-                <p>Tell us what should move. A few lines are enough to start.</p>
-                <a class="btn" href="/contact/">contact</a>
+                <p class="footer-title">Explore</p>
+                <a href="/lab/">Lab</a>
+                <a href="/notes/">Notes</a>
+                <a href="https://github.com/Se9z11/nova-motion" target="_blank" rel="noopener">Source code</a>
             </div>
         </div>
-        <div class="footer-line"></div>
+        <p class="footer-mark" aria-hidden="true">.nova motion</p>
         <div class="footer-wrapper">
             <div class="policy-div">
                 <p>© 2026 Nova Motion</p>

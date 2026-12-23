@@ -14,9 +14,10 @@
 
 .approach h2{
     grid-column: 1 / -1;
-    max-width: 760px;
+    max-width: 10em;
     margin: 0 0 32px;
-    font-size: 64px;
+    font-size: clamp(48px, 7vw, 112px);
+    line-height: 1.04;
 }
 
 .approach-text p{
@@ -87,17 +88,16 @@
 }
 
 .service .frame{
-    aspect-ratio: 3 / 2;
+    aspect-ratio: 8 / 5;
 }
 
-/* the middle service swaps sides and sits a little smaller */
+/* the middle service swaps sides */
 .service-flip{
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 5fr 7fr;
 }
 
 .service-flip .frame{
     order: 2;
-    aspect-ratio: 1;
 }
 
 .service-flip .service-text{
@@ -151,7 +151,6 @@
 
 @media (max-width: 1100px){
     .approach, .about, .service{ column-gap: 40px; }
-    .approach h2{ font-size: 48px; }
     .service-text h3{ font-size: 28px; }
 }
 
@@ -161,7 +160,7 @@
     }
 
     .approach{ text-align: center; }
-    .approach h2{ font-size: 32px; margin: 0; }
+    .approach h2{ max-width: none; font-size: 44px; margin: 0; }
     .approach video{ grid-row: 2; aspect-ratio: 16 / 9; }
     .approach-text{ padding: 0 16px; }
 
@@ -174,7 +173,7 @@
         margin-top: 64px;
     }
 
-    .service-flip .frame{ order: 0; aspect-ratio: 3 / 2; }
+    .service-flip .frame{ order: 0; }
 
     .service-text{
         max-width: none;

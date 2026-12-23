@@ -37,7 +37,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 600px;
+    --stage: 600px;
+    --mark: 440px;
+    --word: 144px;
+    height: var(--stage);
     margin-top: 64px;
 }
 
@@ -63,8 +66,8 @@
 
 .orbit-mark{
     flex: none;
-    width: 440px;
-    height: 440px;
+    width: var(--mark);
+    height: var(--mark);
     overflow: visible;
 }
 
@@ -72,7 +75,7 @@
     display: flex;
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: 144px;
+    font-size: var(--word);
     line-height: 120%;
 }
 
@@ -335,10 +338,8 @@
 }
 
 @media (max-width: 1100px){
-    .stage{ height: 480px; }
+    .stage{ --stage: 480px; --mark: 340px; --word: 104px; }
     .lockup{ gap: 40px; }
-    .orbit-mark{ width: 340px; height: 340px; }
-    .wordmark{ font-size: 104px; }
     .moods .btn{ width: 120px; }
     .readout{ grid-template-columns: 1fr; }
     .uses-grid, .notes-grid{ column-gap: 40px; }
@@ -353,7 +354,7 @@
     .built-grid,
     .uses-grid,
     .notes-grid{
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 0;
     }
 
@@ -363,11 +364,9 @@
         text-align: center;
     }
 
-    .stage{ height: 380px; margin-top: 40px; }
+    .stage{ --stage: 380px; --mark: 260px; --word: 56px; margin-top: 40px; }
     .stage-light{ left: 50%; }
     .lockup{ flex-direction: column; gap: 4px; }
-    .orbit-mark{ width: 260px; height: 260px; }
-    .wordmark{ font-size: 56px; }
 
     .controls{ flex-direction: column; margin-top: 18px; }
     .moods{ display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
@@ -401,4 +400,33 @@
     .rhythm text{ font-size: 22px; }
     .rhythm figcaption{ text-align: center; }
     .notes{ margin-top: 48px; gap: 32px; text-align: center; }
+}
+
+/* Low screens: the mark and the mood buttons fit on one screen */
+@media (min-width: 769px) and (max-height: 800px){
+    .stage{
+        --fit: max(240px, calc(100vh - 190px));
+        height: min(var(--stage), var(--fit));
+        margin-top: 40px;
+    }
+
+    .orbit-mark{
+        width: min(var(--mark), calc(var(--fit) * 0.74));
+        height: min(var(--mark), calc(var(--fit) * 0.74));
+    }
+
+    .wordmark{ font-size: min(var(--word), calc(var(--fit) * 0.24)); }
+}
+
+/* A phone on its side: the poster is never taller than the screen */
+@media (min-width: 769px) and (max-height: 647px){
+    .poster{ top: 20px; height: calc(100vh - 40px); min-height: 0; }
+    .poster-mark{ top: -110px; right: -150px; width: 440px; height: 440px; }
+    .poster-text{ left: 24px; bottom: 20px; }
+    .poster-word{ margin-bottom: 4px; font-size: 64px; }
+}
+
+/* no single word on the last line */
+.section-content .content-p{
+    text-wrap: balance;
 }

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drawing a line without drawing it | Nova Motion</title>
+    <meta name="description" content="How the light lines on this site draw themselves with two transforms and no SVG stroke animation.">
+    <link rel="canonical" href="https://novamotion.netlify.app/notes/light-lines/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Drawing a line without drawing it | Nova Motion">
+    <meta property="og:description" content="How the light lines on this site draw themselves with two transforms and no SVG stroke animation.">
+    <meta property="og:image" content="https://novamotion.netlify.app/assets/images/og-cover.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#0A0A0A">
+    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Space+Grotesk:wght@300..700&display=swap">
+    <style>@media (prefers-reduced-motion: no-preference){ @view-transition{ navigation: auto; } }</style>
+    <script>document.documentElement.classList.add("js")</script>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/notes.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js" defer></script>
+    <script src="/js/script.js" defer></script>
+    <script src="/js/light.js" defer></script>
+    <script src="/js/notes.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="navbar">
+        <a class="logo" href="/" aria-label="Nova Motion, home">
+            <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+            <span>.Nova Motion</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="nav-links" id="site-nav" aria-label="Main">
+            <a href="/work/">.work</a>
+            <a href="/studio/">.studio</a>
+            <a href="/process/">.process</a>
+            <a href="/lab/">.lab</a>
+            <a href="/notes/" aria-current="true">.notes</a>
+            <a class="btn" href="/contact/">contact</a>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="page-hero">
+            <canvas class="light" data-light="notes" aria-hidden="true"></canvas>
+            <div class="container" data-intro>
+                <div class="logo-and-section">
+                    <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+                    <span>.notes</span>
+                </div>
+                <h1 data-split>.drawing a line without drawing it</h1>
+                <p class="lead">Two boxes slide in opposite directions. Your eye does the rest.</p>
+            </div>
+        </section>
+
+        <article class="note note-lines">
+            <div class="line" aria-hidden="true"><img src="/assets/images/line-purple.svg" width="1431" height="656" alt=""></div>
+            <div class="container">
+                <section class="note-part">
+                    <p class="note-meta"><span>3 minute read</span><span>December 2026</span></p>
+                    <div class="prose">
+                        <p>Scroll most of the pages here and a ribbon of light draws itself across the background. There is one behind this text. It looks like a pen following a path, but there is no pen. The picture is complete before you arrive. We only uncover it.</p>
+                        <p>The ribbon is an ordinary SVG file: eight strokes under a soft blur. The trick never needs to know that. It would work just as well with a photograph.</p>
+                    </div>
+                </section>
+                <section class="note-part">
+                    <h2 data-split>.a window, not a pen</h2>
+                    <div class="prose">
+                        <p>Lay a sheet of black card over a photograph and cut a hole in the card. Slide the card, and the hole shows a different part of the photograph. The photograph has not moved.</p>
+                        <p>Our line has the same two parts. The outer box is the hole. It starts one full width off the screen and slides in as you scroll. The picture lives inside that box, so it would normally ride along. We push it the other way by exactly the same distance.</p>
+                        <p>The two slides cancel out. Measured against the page, the light never moves. Only the edge of the window travels across it, and your eye reads that edge as the tip of a pen.</p>
+                    </div>
+                </section>
+                <figure class="note-figure figure-xray">
+                    <div class="stage is-xray" data-clip style="--p:.55" aria-hidden="true">
+                        <div class="lw ">
+                            <img class="lw-ghost" src="/assets/images/line-green.svg" width="1440" height="656" alt="">
+                            <div class="lw-window"><img src="/assets/images/line-green.svg" width="1440" height="656" alt=""></div>
+                            <div class="lw-screen"><span>your screen</span></div>
+                            <div class="lw-picture"><span>picture, stays put</span></div>
+                            <div class="lw-box"><span>window, slides</span></div>
+                        </div>
+                    </div>
+                    <div class="figure-bar">
+                        <figcaption>Drag the slider, which stands in for your scroll. Then turn on the x-ray to see the part that is normally hidden outside the screen.</figcaption>
+                        <div class="figure-controls"><label class="scrub"><span>scroll progress</span><input type="range" min="0" max="100" value="55" step="1"></label><button class="btn js-xray" type="button" aria-pressed="true">x-ray</button></div>
+                    </div>
+                </figure><section class="note-part">
+                    <h2 data-split>.forget one and it falls apart</h2>
+                    <div class="prose">
+                        <p>Leave out the second slide and the illusion is gone. The whole ribbon flies in from the side like a banner. Nothing is being drawn any more. Something is just arriving.</p>
+                        <p>The two slides also have to match at every moment, not only at the start and the end. Both follow the same stretch of scroll and both use no easing. If only one of them were eased, the light would drift and then hurry back.</p>
+                    </div>
+                </section>
+                <figure class="note-figure figure-pair">
+                    <div class="panels">
+                        <div class="panel-side"><div class="stage" data-clip aria-hidden="true"><div class="lw is-single"><div class="lw-window"><img src="/assets/images/line-purple.svg" width="1431" height="656" alt=""></div></div></div><p><strong>one slide</strong> the ribbon arrives</p></div>
+                        <div class="panel-side"><div class="stage" data-clip aria-hidden="true"><div class="lw "><div class="lw-window"><img src="/assets/images/line-purple.svg" width="1431" height="656" alt=""></div></div></div><p><strong>two slides</strong> the ribbon is drawn</p></div>
+                    </div>
+                    <div class="figure-bar">
+                        <figcaption>The same picture, box and duration. The only difference is the slide inside the box.</figcaption>
+                        <div class="figure-controls"><button class="btn js-pair" type="button">replay</button></div>
+                    </div>
+                </figure><section class="note-part">
+                    <h2 data-split>.the real code</h2>
+                    <div class="prose">
+                        <p>This is the animation as it runs on this site, straight from our shared script.</p>
+                        <div class="note-code">
+                        <p class="code-name">js/script.js</p>
+                        <pre data-clip tabindex="0" role="region" aria-label="Code that animates the light lines"><code>document.querySelectorAll(".line").forEach((line) =&gt; {
+  const side = line.dataset.from === "right" ? 1 : -1;
+  const scrollTrigger = {
+    trigger: line.parentElement,
+    start: "top 90%",
+    end: "bottom 60%",
+    scrub: true,
+    invalidateOnRefresh: true
+  };
+  gsap.timeline({ scrollTrigger })
+    .fromTo(line, { xPercent: 100 * side }, { xPercent: 0, ease: "none" }, 0)
+    .fromTo(line.firstElementChild,
+      { x: () =&gt; -side * line.offsetWidth },
+      { x: 0, ease: "none" }, 0);
+});</code></pre>
+                        </div>
+                        <p>The box moves by 100 percent of itself. The picture cannot use a percentage of its own, because it is not as wide as the box. The box is 115 percent of the screen width, the picture is 100, and on phones the picture is 300 so the curve keeps some size. So we measure the box in pixels with <code>offsetWidth</code> and give the picture that number.</p>
+                        <p>It is written as a function on purpose. With <code>invalidateOnRefresh</code>, ScrollTrigger throws the old value away and measures again after the window changes size. For lines that come from the right, <code>side</code> flips both directions.</p>
+                    </div>
+                </section>
+                <section class="note-part">
+                    <h2 data-split>.a softer edge</h2>
+                    <div class="prose">
+                        <p>A window with a hard edge looks like a shutter. So the outer box also wears a mask that fades out its leading end.</p>
+                        <div class="note-code">
+                        <p class="code-name">css/style.css</p>
+                        <pre data-clip tabindex="0" role="region" aria-label="Styles of the light line"><code>.line{
+    position: absolute;
+    top: 5%;
+    left: 0;
+    width: 115vw;
+    overflow: hidden;
+    z-index: -5;
+    pointer-events: none;
+    /* the extra 15vw is a soft leading edge that ends up off screen */
+    -webkit-mask-image: linear-gradient(90deg, black 87%, transparent);
+    mask-image: linear-gradient(90deg, black 87%, transparent);
+}
+
+.line img{
+    display: block;
+    width: 100vw;
+    max-width: none;
+    height: auto;
+}</code></pre>
+                        </div>
+                        <p>The numbers fit together. 87 percent of 115 is 100, so the fade takes up only the extra 15. Halfway through, it is the glowing tip of the line. At the end it rests just past the edge of the screen, and the light runs all the way to the side at full strength.</p>
+                    </div>
+                </section>
+                <section class="note-part">
+                    <h2 data-split>.why not animate the stroke</h2>
+                    <div class="prose">
+                        <p>The usual recipe is <code>stroke-dashoffset</code>. You give the stroke one dash as long as the whole path, then pull that dash into view. It is a good technique, and for a thin icon we would use it too.</p>
+                        <p>But the offset is part of how the stroke is painted, so the browser has to paint the line again at every step. Here that means eight strokes and the blur on top of them. When we recorded both versions in Chrome, it logged paint work on every frame for the stroke. For the two slides it did so only a handful of times during the whole move.</p>
+                        <p>The trick has a limit. The window opens in one straight direction, so it suits a ribbon that crosses the page from side to side. A line that loops back on itself would be uncovered in the wrong order. For that one, use the stroke.</p>
+                        <p>And if a visitor asks for less movement, none of this runs. The window is simply open, and the line is there.</p>
+                    </div>
+                </section>
+            </div>
+        </article>
+
+        <section class="section">
+            <div class="container">
+                <div class="next-row" data-reveal>
+                    <div class="next-text">
+                        <p>next note</p>
+                        <h2><a href="/notes/less-motion/">.when motion is turned off</a></h2>
+                        <p>What this site does when a visitor asks for less movement, taken from the code.</p>
+                        <span class="btn" aria-hidden="true">read note</span>
+                    </div>
+                    <div class="frame">
+                        <div class="cover cover-less" data-clip>
+                            <img src="/assets/images/note-less-motion.webp" srcset="/assets/images/note-less-motion-640.webp 640w, /assets/images/note-less-motion.webp 1600w" sizes="(max-width: 768px) 100vw, 860px" width="1600" height="900" loading="lazy" alt="The same cyan light twice: smeared by movement on the left, sharp and still on the right">
+                            <div class="cover-half" aria-hidden="true"><img src="/assets/images/note-less-motion-long.webp" srcset="/assets/images/note-less-motion-long-640.webp 640w, /assets/images/note-less-motion-long.webp 1600w" sizes="(max-width: 768px) 100vw, 860px" width="1600" height="900" loading="lazy" alt=""></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-start">
+                <p class="footer-line-big">We make things move. Then we make them stop at the right moment.</p>
+            </div>
+            <div class="links-wrapper">
+                <p class="footer-title">Studio</p>
+                <a href="/studio/">About</a>
+                <a href="/studio/#services">Services</a>
+                <a href="/process/">Process</a>
+                <a href="/contact/">Contact</a>
+            </div>
+            <div class="links-wrapper">
+                <p class="footer-title">Work</p>
+                <a href="/work/prism/">Prism</a>
+                <a href="/work/orbit/">Orbit</a>
+                <a href="/work/console/">Console</a>
+                <a href="/work/volume/">Volume</a>
+            </div>
+            <div class="links-wrapper">
+                <p class="footer-title">Explore</p>
+                <a href="/lab/">Lab</a>
+                <a href="/notes/">Notes</a>
+                <a href="https://github.com/Se9z11/nova-motion" target="_blank" rel="noopener">Source code</a>
+            </div>
+        </div>
+        <p class="footer-mark" aria-hidden="true">.nova motion</p>
+        <div class="footer-wrapper">
+            <div class="policy-div">
+                <p>© 2026 Nova Motion</p>
+                <a href="/privacy/">Privacy policy</a>
+            </div>
+            <p>A concept studio, designed and built by Aleksandar.</p>
+        </div>
+    </footer>
+</body>
+</html>

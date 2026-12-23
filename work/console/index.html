@@ -16,11 +16,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Space+Grotesk:wght@300..700&display=swap">
+    <style>@media (prefers-reduced-motion: no-preference){ @view-transition{ navigation: auto; } }</style>
+    <script>document.documentElement.classList.add("js")</script>
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/console.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js" defer></script>
     <script src="/js/script.js" defer></script>
+    <script src="/js/light.js" defer></script>
     <script src="/js/console.js" defer></script>
 </head>
 <body>
@@ -36,26 +40,24 @@
             <span></span>
         </button>
         <nav class="nav-links" id="site-nav" aria-label="Main">
-            <a href="/studio/">.studio</a>
             <a href="/work/" aria-current="true">.work</a>
+            <a href="/studio/">.studio</a>
             <a href="/process/">.process</a>
+            <a href="/lab/">.lab</a>
+            <a href="/notes/">.notes</a>
             <a class="btn" href="/contact/">contact</a>
         </nav>
     </header>
 
     <main id="main">
         <section class="page-hero">
-            <div class="blobs" aria-hidden="true">
-                <div class="blob blob-1"></div>
-                <div class="blob blob-2"></div>
-                <div class="blob blob-3"></div>
-            </div>
+            <canvas class="light" data-light="console" aria-hidden="true"></canvas>
             <div class="container" data-intro>
                 <div class="logo-and-section">
-                        <img src="/assets/images/logo.svg" width="59" height="23" alt="">
-                        <span>.work</span>
-                    </div>
-                <h1>.console</h1>
+                    <img src="/assets/images/logo.svg" width="59" height="23" alt="">
+                    <span>.work</span>
+                </div>
+                <h1 data-split>.console</h1>
                 <p class="lead">A prototype concept for an imaginary studio controller, made to be touched.</p>
                 <div><span class="label">concept project</span></div>
             </div>
@@ -82,7 +84,7 @@
                     <img src="/assets/images/logo.svg" width="59" height="23" alt="">
                     <span>.the idea</span>
                 </div>
-                <h2 class="shine">.a picture of a knob tells you nothing</h2>
+                <h2 data-split>.a picture of a knob tells you nothing</h2>
                 <div class="idea-columns">
                     <p>Console is an imaginary studio controller. On paper it is a grid and two dials. Whether it feels right depends on things a flat design can't show: how far a knob turns, how fast a pad answers, what happens when you stop halfway.</p>
                     <p>So we built the smallest version you can play. One bar, four sounds, eight steps. It works with a finger, a mouse or a keyboard, because a real controller doesn't ask which hand you use.</p>
@@ -97,7 +99,7 @@
                         <img src="/assets/images/logo.svg" width="59" height="23" alt="">
                         <span>.live demo</span>
                     </div>
-                    <h2 class="shine">.press play, then change it</h2>
+                    <h2 data-split>.press play, then change it</h2>
                     <p class="content-p">Nothing makes a sound until you press play. Switch steps on and off while it runs, and turn the knobs.</p>
                 </div>
                 <div class="console">
@@ -219,7 +221,7 @@
                         <img src="/assets/images/logo.svg" width="59" height="23" alt="">
                         <span>.motion notes</span>
                     </div>
-                    <h2 class="shine">.what makes it feel quick</h2>
+                    <h2 data-split>.what makes it feel quick</h2>
                     <p class="content-p">Four decisions, with the numbers that are running in the demo above.</p>
                 </div>
                 <div class="notes" data-stagger>
@@ -262,7 +264,7 @@
                         <img src="/assets/images/logo.svg" width="59" height="23" alt="">
                         <span>.what was built</span>
                     </div>
-                    <h2 class="shine">.four sounds, no sound files</h2>
+                    <h2 data-split>.four sounds, no sound files</h2>
                     <p class="content-p">A working prototype in HTML, CSS and JavaScript. The knobs are SVG, the hits are GSAP, and only transform and opacity move.</p>
                     <p class="content-p">Kick, clap, hat and bell are made in the browser with Web Audio, from a few oscillators and a bit of noise.</p>
                     <p>It is not a product and there is no hardware behind it. It doesn't save your pattern, and it stops when you scroll away or switch tabs.</p>
@@ -281,11 +283,11 @@
                 <div class="next-row" data-reveal>
                     <div class="next-text">
                         <p>next concept</p>
-                        <h2><a href="/work/prism/">.prism</a></h2>
-                        <p>A landing page told through one beam of light.</p>
-                        <span class="btn" aria-hidden="true">open prism</span>
+                        <h2><a href="/work/volume/">.volume</a></h2>
+                        <p>Festival posters where the letters react to the volume.</p>
+                        <span class="btn" aria-hidden="true">open volume</span>
                     </div>
-                    <div class="frame"><img src="/assets/images/card-landing-960.webp" srcset="/assets/images/card-landing-480.webp 480w, /assets/images/card-landing-960.webp 960w, /assets/images/card-landing-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 860px" width="1600" height="900" loading="lazy" alt="Columns of blue and violet light falling onto a curved grid"></div>
+                    <div class="frame"><img src="/assets/images/cover-volume-960.webp" srcset="/assets/images/cover-volume-480.webp 480w, /assets/images/cover-volume-960.webp 960w, /assets/images/cover-volume-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 860px" width="1600" height="1000" loading="lazy" alt="A Volume poster set in large type"></div>
                 </div>
             </div>
         </section>
@@ -293,8 +295,8 @@
         <section class="cta-section">
             <div class="particle-field" aria-hidden="true"></div>
             <div class="container" data-reveal>
-                <h2>let's create something breathtaking</h2>
-                <p>Ready to transform your vision into a powerful visual narrative? We're here to make it happen.</p>
+                <h2>want to feel it before you build it?</h2>
+                <p>Describe the screen. We will make the part you can touch.</p>
                 <div class="buttons-wrapper">
                     <a class="btn" href="/contact/">start project</a>
                     <a class="btn btn-solid" href="/contact/?type=quote">get quote &gt;</a>
@@ -305,38 +307,31 @@
 
     <footer>
         <div class="footer-grid">
-            <div class="footer-brand">
-                <a class="logo" href="/" aria-label="Nova Motion, home">
-                    <img src="/assets/images/logo.svg" width="59" height="23" alt="">
-                    <span>.Nova Motion</span>
-                </a>
+            <div class="footer-start">
+                <p class="footer-line-big">We make things move. Then we make them stop at the right moment.</p>
             </div>
             <div class="links-wrapper">
-                <p class="footer-title">Company</p>
-                <a href="/studio/">Studio</a>
+                <p class="footer-title">Studio</p>
+                <a href="/studio/">About</a>
                 <a href="/studio/#services">Services</a>
                 <a href="/process/">Process</a>
                 <a href="/contact/">Contact</a>
             </div>
             <div class="links-wrapper">
                 <p class="footer-title">Work</p>
-                <a href="/work/">All work</a>
                 <a href="/work/prism/">Prism</a>
                 <a href="/work/orbit/">Orbit</a>
                 <a href="/work/console/">Console</a>
+                <a href="/work/volume/">Volume</a>
             </div>
             <div class="links-wrapper">
-                <p class="footer-title">Connect</p>
-                <a href="mailto:hello@novamotion.example">Email</a>
-                <a href="https://github.com/Se9z11/nova-motion" target="_blank" rel="noopener">GitHub</a>
-            </div>
-            <div class="footer-start">
-                <p class="footer-title">Start a project</p>
-                <p>Tell us what should move. A few lines are enough to start.</p>
-                <a class="btn" href="/contact/">contact</a>
+                <p class="footer-title">Explore</p>
+                <a href="/lab/">Lab</a>
+                <a href="/notes/">Notes</a>
+                <a href="https://github.com/Se9z11/nova-motion" target="_blank" rel="noopener">Source code</a>
             </div>
         </div>
-        <div class="footer-line"></div>
+        <p class="footer-mark" aria-hidden="true">.nova motion</p>
         <div class="footer-wrapper">
             <div class="policy-div">
                 <p>© 2026 Nova Motion</p>
