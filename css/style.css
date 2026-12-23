@@ -243,9 +243,7 @@ h1, h2{
     position: absolute;
     inset: 0 -32px;
     z-index: -1;
-    background: rgba(10, 10, 10, 0.82);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
+    background: rgba(10, 10, 10, 0.94);
     opacity: 0;
     transition: opacity 0.35s ease;
 }
@@ -527,6 +525,13 @@ a.card:hover .frame img{
     opacity: 1;
 }
 
+/* still picture for computers without a graphics card */
+.light.is-picture{
+    background:
+        linear-gradient(to top, var(--bg) 8%, transparent 45%),
+        url("/assets/images/note-light-lines.webp") center / cover;
+}
+
 /* keeps the words readable where light passes behind them */
 .light + .container{
     position: relative;
@@ -548,37 +553,36 @@ a.card:hover .frame img{
     pointer-events: none;
 }
 
+/* a soft mask looks like blur here and costs almost nothing */
 .blob{
     position: absolute;
-    border-radius: 50%;
+    -webkit-mask-image: radial-gradient(closest-side, black, rgba(0, 0, 0, 0.45) 45%, rgba(0, 0, 0, 0.1) 78%, transparent);
+    mask-image: radial-gradient(closest-side, black, rgba(0, 0, 0, 0.45) 45%, rgba(0, 0, 0, 0.1) 78%, transparent);
 }
 
 .blob-1{
-    width: 500px;
-    height: 500px;
-    top: 4%;
-    left: 0;
+    width: 760px;
+    height: 760px;
+    top: -140px;
+    left: -130px;
     background: linear-gradient(90deg, rgba(123, 47, 247, 1) 0%, rgba(241, 7, 163, 1) 100%);
-    filter: blur(70px);
     opacity: 0.7;
 }
 
 .blob-2{
-    width: 320px;
-    height: 320px;
-    top: 8%;
-    left: 45%;
+    width: 620px;
+    height: 620px;
+    top: -80px;
+    left: 35%;
     background: linear-gradient(90deg, rgba(0, 255, 128, 1) 0%, rgba(21, 7, 166, 1) 100%);
-    filter: blur(100px);
 }
 
 .blob-3{
-    width: 260px;
-    height: 260px;
-    top: 5%;
-    right: 25%;
+    width: 600px;
+    height: 600px;
+    top: -110px;
+    right: 8%;
     background: linear-gradient(90deg, rgba(161, 0, 255, 1) 0%, rgba(7, 241, 15, 1) 100%);
-    filter: blur(120px);
 }
 
 .background-petals{
@@ -897,13 +901,6 @@ footer{
 
     .line[data-from="right"] img{
         margin-left: -85vw;
-    }
-
-    /* soft masks look the same as blur here and cost the phone far less */
-    .blob{
-        filter: none;
-        -webkit-mask-image: radial-gradient(closest-side, black 10%, transparent 100%);
-        mask-image: radial-gradient(closest-side, black 10%, transparent 100%);
     }
 
     .blob-1{ width: 640px; height: 640px; top: -40px; left: -200px; }

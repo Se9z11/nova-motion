@@ -56,26 +56,44 @@ if (HTMLScriptElement.supports?.("speculationrules")) {
 }
 
 // === IN VIEW HELPER ===
-// Runs onEnter near the viewport and onLeave off screen, so hidden loops cost nothing
+// Runs onEnter on screen and onLeave off screen, so hidden loops cost nothing
 function whileInView(element, onEnter, onLeave) {
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => (entry.isIntersecting ? onEnter() : onLeave()));
-  }, { rootMargin: "200px" });
+  });
   observer.observe(element);
   return () => observer.disconnect();
 }
 
-// === LAZY VIDEO ===
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  document.querySelectorAll("video[data-video]").forEach((video) => {
-    whileInView(video, () => {
-      if (!video.src) {
-        const size = window.innerWidth <= 768 ? 640 : 1280;
-        video.src = `/assets/videos/${video.dataset.video}-${size}.mp4`;
-      }
-      video.play().catch(() => {});
-    }, () => video.pause());
+// === VIDEO ===
+// Only one video plays at a time: the one that fills most of the screen.
+// A file is requested the first time its video wins
+const videos = new Map();
+
+function updateVideos() {
+  let best = null;
+  videos.forEach((area, video) => {
+    if (area > 0 && !("covered" in video.dataset) && (!best || area > videos.get(best))) best = video;
   });
+  videos.forEach((area, video) => {
+    if (video !== best) return video.pause();
+    if (!video.src) {
+      const size = window.innerWidth <= 768 ? 640 : 1280;
+      video.src = `/assets/videos/${video.dataset.video}-${size}.mp4`;
+    }
+    if (video.paused) video.play().catch(() => {});
+  });
+}
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const { width, height } = entry.intersectionRect;
+      videos.set(entry.target, entry.intersectionRatio >= 0.2 ? width * height : 0);
+    });
+    updateVideos();
+  }, { threshold: [0, 0.2, 0.4, 0.6, 0.8, 1] });
+  document.querySelectorAll("video[data-video]").forEach((video) => observer.observe(video));
 }
 
 // === ANIMATIONS ===
@@ -100,32 +118,22 @@ function startAnimations() {
     const cleanups = [];
     const phone = conditions.phone;
 
-    // --- Blobs and petals: endless drift, paused off screen ---
-    function drift(element, range, vars) {
-      let tween;
-      const move = () => {
-        tween = gsap.to(element, {
-          x: gsap.utils.random(-range, range),
-          y: gsap.utils.random(-range, range),
-          ease: "sine.inOut",
-          onComplete: move,
-          ...vars()
-        });
-      };
-      move();
-      cleanups.push(whileInView(element.parentElement, () => tween.resume(), () => tween.pause()));
-      cleanups.push(() => tween.kill());
+    // --- Background light: moved by the scroll only, so it rests when you do ---
+    function floatWithScroll(element, travel, turn) {
+      gsap.fromTo(element, { y: travel, rotation: `-=${turn}` }, {
+        y: -travel,
+        rotation: `+=${turn * 2}`,
+        ease: "none",
+        scrollTrigger: { trigger: element.parentElement, start: "top bottom", end: "bottom top", scrub: 1 }
+      });
     }
 
-    document.querySelectorAll(".blob").forEach((blob) => {
-      drift(blob, phone ? 80 : 200, () => ({ duration: gsap.utils.random(3, 6) }));
+    document.querySelectorAll(".petal").forEach((petal, i) => {
+      floatWithScroll(petal, (phone ? 50 : 110) * (1 + (i % 3) * 0.5), 60);
     });
 
-    document.querySelectorAll(".petal").forEach((petal) => {
-      drift(petal, phone ? 80 : 200, () => ({
-        duration: gsap.utils.random(3, 10),
-        rotation: gsap.utils.random(-360, 0)
-      }));
+    document.querySelectorAll(".blob").forEach((blob) => {
+      gsap.from(blob, { x: gsap.utils.random(-160, 160), y: 120, duration: 5, ease: "power2.out" });
     });
 
     // --- Titles: every line rises out of its own mask, once ---
@@ -226,18 +234,27 @@ function startAnimations() {
       cleanups.push(() => listeners.abort());
 
       document.querySelectorAll(".btn").forEach((button) => {
-        const pull = (event) => {
-          const box = button.getBoundingClientRect();
+        let box;
+        button.addEventListener("pointerenter", () => {
+          // Measured once and without the lean the button may still have
+          const { left, top, width, height } = button.getBoundingClientRect();
+          box = {
+            x: left + width / 2 - Number(gsap.getProperty(button, "x")),
+            y: top + height / 2 - Number(gsap.getProperty(button, "y"))
+          };
+        }, { signal });
+        button.addEventListener("pointermove", (event) => {
+          if (!box) return;
           gsap.to(button, {
-            x: (event.clientX - box.left - box.width / 2) * 0.18,
-            y: (event.clientY - box.top - box.height / 2) * 0.35,
+            x: (event.clientX - box.x) * 0.18,
+            y: (event.clientY - box.y) * 0.35,
             duration: 0.4,
-            ease: "power3.out"
+            ease: "power3.out",
+            overwrite: "auto"
           });
-        };
-        button.addEventListener("pointermove", pull, { signal });
+        }, { signal });
         button.addEventListener("pointerleave", () => {
-          gsap.to(button, { x: 0, y: 0, duration: 0.9, ease: "elastic.out(1, 0.4)" });
+          gsap.to(button, { x: 0, y: 0, duration: 0.9, ease: "elastic.out(1, 0.4)", overwrite: "auto" });
         }, { signal });
       });
 
@@ -291,12 +308,6 @@ function startAnimations() {
           { x: 0, ease: "none" }, 0);
     });
 
-    // --- Soft pulse ---
-    document.querySelectorAll("[data-pulse]").forEach((element) => {
-      const pulse = gsap.to(element, { opacity: 0.7, duration: 2, ease: "sine.inOut", repeat: -1, yoyo: true });
-      cleanups.push(whileInView(element, () => pulse.resume(), () => pulse.pause()));
-    });
-
     // --- Parallax: data-parallax is the travel in px, desktop only ---
     if (!phone) {
       document.querySelectorAll("[data-parallax]").forEach((element) => {
@@ -309,28 +320,22 @@ function startAnimations() {
       });
     }
 
-    // --- Particles ---
+    // --- Particles: near ones travel further than far ones ---
     document.querySelectorAll(".particle-field").forEach((field) => {
-      const tweens = [];
-      for (let i = 0; i < (phone ? 30 : 100); i++) {
+      const particles = Array.from({ length: phone ? 16 : 36 }, () => {
         const particle = document.createElement("div");
         particle.className = "particle";
         particle.style.left = gsap.utils.random(0, 100) + "%";
-        particle.style.top = gsap.utils.random(0, 100) + "%";
-        field.appendChild(particle);
-        tweens.push(gsap.to(particle, {
-          x: gsap.utils.random(-40, 40),
-          y: gsap.utils.random(-40, 40),
-          opacity: gsap.utils.random(0, 0.5),
-          duration: gsap.utils.random(2, 6),
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut"
-        }));
-      }
-      cleanups.push(whileInView(field,
-        () => tweens.forEach((tween) => tween.resume()),
-        () => tweens.forEach((tween) => tween.pause())));
+        particle.style.top = gsap.utils.random(0, 120) + "%";
+        particle.style.opacity = gsap.utils.random(0.2, 0.9);
+        return particle;
+      });
+      field.append(...particles);
+      gsap.to(particles, {
+        y: () => gsap.utils.random(-260, -40),
+        ease: "none",
+        scrollTrigger: { trigger: field, start: "top bottom", end: "bottom top", scrub: 1 }
+      });
       cleanups.push(() => field.replaceChildren());
     });
 
